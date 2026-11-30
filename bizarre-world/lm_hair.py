@@ -79,8 +79,8 @@ class Tousled(Style):
         return th + 0.22 * (self.ytop - y) + 0.035 * np.sin(4 * y + 2 * th)
 
     def detail(self, th, y, r0):
-        amp = 0.03 + 0.035 * _ss(1.4, 0.0, y)
-        return amp * _ridge(TWO_PI * self.g(th, y) / 0.36, 0.8) + 0.05 * _ss(0.9, 0.0, np.abs(th)) * _ss(0.6, 1.1, y) * (1.4 - y)
+        amp = 0.02 + 0.02 * _ss(1.4, 0.0, y)
+        return amp * _ridge(TWO_PI * self.g(th, y) / 0.7, 0.8) + 0.05 * _ss(0.9, 0.0, np.abs(th)) * _ss(0.6, 1.1, y) * (1.4 - y)
 
     def edge(self, th):
         base = _band(th, 0.74, -0.12, -0.7)
@@ -99,8 +99,8 @@ class Swept(Style):
         # strands run front-to-back over the top, combed back on the sides and fan down the back; the
         # field's pole sits below the nape (outside the piece) so there is no whorl on the back of the head
         psi = np.arctan2(x, y + 1.0) + 0.02 * np.sin(2.5 * z)
-        amp = 0.03 + 0.015 * _ss(1.3, 0.2, y)
-        d = amp * _ridge(TWO_PI * psi / 0.13, 0.75)
+        amp = 0.02 + 0.01 * _ss(1.3, 0.2, y)
+        d = amp * _ridge(TWO_PI * psi / 0.3, 0.75)
         # front quiff: volume above the forehead, swept to the right of the part
         d += 0.16 * np.exp(-((th + 0.15) / 0.75) ** 2) * np.exp(-((y - 1.05) / 0.32) ** 2)
         # side part: a crisp valley on top
@@ -121,7 +121,7 @@ class Updo(Style):
         psi = np.arctan2(x, y + 1.0)
         wave = 0.05 * np.sin(4.0 * z + 1.5 * y)                     # permed waves running back
         amp = 0.04
-        return amp * _ridge(TWO_PI * (psi + wave) / 0.14, 0.75) + 0.06 * np.exp(-((y - 0.8) / 0.3) ** 2) * (np.abs(th) > 0.6)
+        return amp * _ridge(TWO_PI * (psi + wave) / 0.3, 0.75) + 0.06 * np.exp(-((y - 0.8) / 0.3) ** 2) * (np.abs(th) > 0.6)
 
     def edge(self, th):
         return _band(th, 0.84, 0.05, -0.62, fw=0.7) - 0.06 * _ridge(TWO_PI * th / 0.25, 3.0) * _ss(0.8, 1.4, np.abs(th))
@@ -237,7 +237,7 @@ def _orient(Q, outward, drop=0.3):
     return Q
 
 
-def _add(sc, Q_local, M, color, owner, parent, smooth_id, flat, gloss=0.62, bias=0.05):
+def _add(sc, Q_local, M, color, owner, parent, smooth_id, flat, gloss=0.22, bias=0.05):
     R, t = M[:3, :3], M[:3, 3]
     Pw = Q_local @ R.T + t
     par = np.zeros(6)
