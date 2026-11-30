@@ -1,0 +1,52 @@
+--- a/r3d2.py	2026-11-30 22:06:15.823110004 +0000
++++ b/r3d2.py	2026-11-30 22:06:15.855128426 +0000
+@@ -152,6 +152,39 @@
+     return _MC[k]
+ 
+ 
++# ================================================================ smooth sculpted meshes (type 5)
++# A type-5 prim is a radial surface r(theta, y) in its own local frame (hair pieces). Its faces are only the
++# coverage/depth proxy; the shading normal is looked up per pixel from a precomputed (theta, y) normal grid,
++# so the piece shades like one smooth moulded part (no facets, no stacked balls).
++SMOOTH_GRIDS = {}
++
++
++def register_smooth(key, grid, y0, y1):
++    """grid: (ny, nth, 3) local normals over theta in [-pi, pi) x y in [y0, y1]. Returns the id stored in par[0]."""
++    if key not in SMOOTH_GRIDS:
++        SMOOTH_GRIDS[key] = (len(SMOOTH_GRIDS) + 1, np.asarray(grid, np.float32), float(y0), float(y1))
++    return SMOOTH_GRIDS[key][0]
++
++
++def smooth_normals(ids, L):
++    out = L.copy()
++    byid = {v[0]: v for v in SMOOTH_GRIDS.values()}
++    for gid in np.unique(ids.astype(np.int64)):
++        if gid not in byid:
++            continue
++        _, g, y0, y1 = byid[gid]
++        m = ids.astype(np.int64) == gid
++        q = L[m]
++        ny, nt = g.shape[:2]
++        th = (np.arctan2(q[:, 0], q[:, 2]) + np.pi) / (2 * np.pi) * nt
++        yy = np.clip((q[:, 1] - y0) / (y1 - y0) * (ny - 1), 0, ny - 1.001)
++        t0 = np.floor(th).astype(np.int64) % nt; t1 = (t0 + 1) % nt; ft = (th - np.floor(th))[:, None]
++        j0 = np.floor(yy).astype(np.int64); fy = (yy - j0)[:, None]
++        n_ = (g[j0, t0] * (1 - ft) + g[j0, t1] * ft) * (1 - fy) + (g[j0 + 1, t0] * (1 - ft) + g[j0 + 1, t1] * ft) * fy
++        out[m] = n_ / (np.linalg.norm(n_, axis=1, keepdims=True) + 1e-9)
++    return out
++
++
+ # ================================================================ materials
+ MAT_PLASTIC, MAT_STUDS, MAT_BRICK, MAT_HAIR, MAT_GLASS, MAT_MATTE, MAT_GRASS, MAT_TILE = 0, 1, 2, 3, 4, 5, 6, 7
+ 
+@@ -637,6 +670,9 @@
+             fb = np.zeros_like(qb); fb[np.arange(len(qb)), ax] = np.sign(qb[np.arange(len(qb)), ax])
+             nb = np.where((dn > 1e-4)[:, None], dd / np.maximum(dn, 1e-9)[:, None], fb)
+             nL[c4] = np.stack([nb[:, 0] / kk, nb[:, 1] - qb[:, 0] * ky * nb[:, 0] / kk, nb[:, 2]], 1)
++        c5 = typ == 5
++        if c5.any():
++            nL[c5] = smooth_normals(PPAR[pid[c5], 0], Lc[c5])
+         Nw = np.einsum("kji,kj->ki", Mi[:, :, :3], nL)
+         N[ia] = nrm(Nw)
+     if flatn.any():

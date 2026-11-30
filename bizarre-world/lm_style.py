@@ -23,6 +23,7 @@ import math
 import numpy as np
 
 import mfig
+import lm_hair  # noqa: F401  (moulded hair pieces, patches mfig.hair)
 
 _C = mfig.C
 INK = (28, 22, 20)
@@ -277,16 +278,16 @@ def _fig(*a, prints=(), **kw):
 
 CAST = {
     # narrator, 11: mustard hoodie, messy brown hair, freckles. Silhouette: wavy hair + hood.
-    "tiko": _fig("tiko", _C("#F2A20C"), _C("#2D4C8C"), "wavy", _C("#5A3018"), brows=_C("#4A2410"),
+    "tiko": _fig("tiko", _C("#F2A20C"), _C("#2D4C8C"), "lm_tousled", _C("#6B3A1E"), brows=_C("#4A2410"),
                  hood=True, torso_print=("hoodie",), hips=_C("#2D4C8C"), feet=_C("#2D4C8C"), splay=20.0, prints=("freckles",)),
     # the time-stopper: teal cardigan, white bun, round glasses, eye bags. Silhouette: bun + skirt.
-    "grandma": _fig("grandma", _C("#1E8C8A"), _C("#3A3F58"), "bun", _C("#E6E6EC"), brows=_C("#A0A0AA"), skirt=_C("#2E6E73"),
+    "grandma": _fig("grandma", _C("#1E8C8A"), _C("#3A3F58"), "lm_updo", _C("#E6E6EC"), brows=_C("#A0A0AA"), skirt=_C("#2E6E73"),
                     torso_print=("cardigan",), face_extra=("glasses", "wrinkles"), feet=_C("#5A3A24"), prints=("bags",)),
     # dad: tired office worker, stubble, shirt + tie. Silhouette: flat hair, square.
-    "dad": _fig("dad", _C("#E9E4D8"), _C("#2F3644"), "flat", _C("#2E1C12"), brows=_C("#2E1C12"), torso_print=("shirt_tie",),
+    "dad": _fig("dad", _C("#E9E4D8"), _C("#2F3644"), "lm_swept", _C("#3B2416"), brows=_C("#2E1C12"), torso_print=("shirt_tie",),
                 feet=_C("#2A2A2E"), prints=("stubble", "bags")),
     # sister, 6: short legs, pigtails, braces. Silhouette: pigtails + short legs.
-    "sister": _fig("sister", _C("#C7354F"), _C("#F2F0EA"), "pigtails", _C("#2B1D14"), brows=_C("#2B1D14"), short=True,
+    "sister": _fig("sister", _C("#C7354F"), _C("#F2F0EA"), "lm_bob", _C("#1E1A18"), brows=_C("#2B1D14"), short=True,
                    torso_print=("star",), face_extra=("cheeks", "lashes"), feet=_C("#C7354F"), prints=("dimples",)),
     # recurring antagonist pool (same rig, own prints)
     "bully": _fig("bully", _C("#3B3F48"), _C("#4E5B72"), "capback", _C("#1A1A1E"), brows=_C("#1A1A1E"), torso_print=("jacket",),

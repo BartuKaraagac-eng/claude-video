@@ -131,6 +131,9 @@ Nach deiner Freigabe gilt **Design Lock**: Die Besetzung wird nie wieder veränd
 | Datei | Inhalt |
 |---|---|
 | `lm_style.py` | Gesichtsausdrücke, Druck-Details, Besetzung, Stop-Motion-Timing, Handkamera, Kamera-Grammatik |
+| `lm_hair.py` | Gegossene Haarteile (eine Schale mit Strähnen statt Kugeln): `lm_tousled`, `lm_swept`, `lm_updo` (mit Dutt), `lm_bob`, `lm_long` |
+| `patches/r3d2_smooth_mesh.patch` | Renderer-Erweiterung für glatt schattierte Haarteile, vorher anwenden: `patch -p1 < patches/r3d2_smooth_mesh.patch` im Code-Ordner |
+| `out/hair_turnaround.png` | Haare von vorn, 50°, 130°, hinten |
 | `sheets.py` | Rendert die Freigabe-Sheets: `python3 sheets.py <EP001_V5_2_code> faces tiko` oder `... cast` |
 | `out/faces_tiko.png` | 30 Ausdrücke |
 | `out/cast_lineup.png` | Neue Besetzung |

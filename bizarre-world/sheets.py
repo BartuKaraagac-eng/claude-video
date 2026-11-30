@@ -63,7 +63,7 @@ def cast_shot(args):
     cam = Cam((0, cy + 1.5, 26.0), (0, cy, 0), fov=26, ap=0.15)
     img = render(sc, cam, _light())
     h, w = img.shape[:2]
-    img = img[int(h * 0.12):int(h * 0.88)]
+    img = img[int(h * 0.05):int(h * 0.88)]
     img = cv2.resize(img, (360, int(360 * img.shape[0] / w)), interpolation=cv2.INTER_AREA)
     cv2.putText(img, f"{who}  {yaw:+.0f}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (30, 30, 34), 2, cv2.LINE_AA)
     return img
