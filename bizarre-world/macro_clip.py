@@ -21,7 +21,8 @@ DARK = np.array([0.012, 0.012, 0.018])
 
 
 def frame(k):
-    t = k / FPS
+    tc = k / FPS                       # camera clock: on ones (smooth)
+    t = lm_style.on_twos(tc)           # characters on twos, no motion blur (LEGO Movie rule)
     sc = Scene()
     sc.add("box", (200, 2, 120, 0.1), Mt(0, -1, 0), (92, 56, 32), 0.45, layer=0)              # wooden desk
     sc.add("box", (200, 120, 2, 0.1), Mt(0, 50, -40), (26, 24, 30), 0.2, layer=0, mat=MAT_MATTE)  # dark wall
@@ -30,6 +31,10 @@ def frame(k):
     sc.add("sph", (), Mt(-15, 29, -20) @ np.diag([2.2, 2.2, 2.2, 1]), (255, 236, 190), 1.0)  # bulb (bloom)
     if t < T1:                                                                       # walks in along the desk
         p = WALK.pose(t, face="yay_lines")
+        ph = math.pi * WALK.dist(t) / WALK.S                    # LEGO Movie walk: stiff scissor legs, a small hop per step,
+        p["y"] += 0.35 * abs(math.sin(ph))                      # body rocks onto the stance leg, arms swing straight
+        p["roll"] += 5.0 * math.sin(ph)
+        p["ra"], p["la"] = 1.6 * p["ra"], 1.6 * p["la"]
     else:
         x, z, yaw = WALK.at(WALK.D)
         d = t - T1
@@ -44,7 +49,7 @@ def frame(k):
         p["ra"] += key(d, [(3.0, 0), (3.35, 115), (3.5, 100)])                        # then waves
         p["rh"] = 25 * math.sin(max(0, d - 3.35) * 14) * (d > 3.35)
     mfig.build(sc, TIKO, p)
-    u = t / DUR
+    u = tc / DUR
     cam = Cam((10.0 - 7.0 * u, 5.5, 28.0 - 6.0 * u), (-6.0 + 7.0 * min(1, u * 1.6), 6.5, 0.0), fov=34, ap=0.7)          # slow push-in, shallow focus
     img = render(sc, cam, LIGHT, sky_fn=lambda c, f: DARK, bloom=0.18)
     return img
