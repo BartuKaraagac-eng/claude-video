@@ -1,0 +1,11 @@
+QC original  path=[(-26.0, 3.0), (-8.0, 2.0), (14.0, 3.5)] speed=11.0 t0=0.3 step=3
+  floor penetration: min sole y = +0.0000 (must be >= -0.02)
+  frames with both soles > 0.05 above floor: 78 / 105
+  planted-foot slide (max per pose step): 0.2803 units over 7 planted steps
+  torso lean/twist range used: lean -13.5..+0.0 deg
+
+QC cinematic  path=[(-26.0, 3.0), (-8.0, 2.0), (14.0, 3.5)] speed=11.0 t0=0.3 step=3
+  floor penetration: min sole y = +0.0000 (must be >= -0.02)
+  frames with both soles > 0.05 above floor: 54 / 105
+  planted-foot slide (max per pose step): 0.1227 units over 7 planted steps
+  torso lean/twist range used: lean -16.6..+0.0 deg
