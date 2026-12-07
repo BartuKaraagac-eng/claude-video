@@ -1,0 +1,896 @@
+{
+ "V01": {
+  "prompt": "[confident, intriguing] In this bizarre world, you can walk into other people's dreams.",
+  "dur": 4.32,
+  "words": [
+   {
+    "text": "[confident,",
+    "start": 0,
+    "end": 0.067,
+    "type": "word"
+   },
+   {
+    "text": "intriguing]",
+    "start": 0.08,
+    "end": 0.133,
+    "type": "word"
+   },
+   {
+    "text": "In",
+    "start": 0.147,
+    "end": 0.16,
+    "type": "word"
+   },
+   {
+    "text": "this",
+    "start": 0.28,
+    "end": 0.4,
+    "type": "word"
+   },
+   {
+    "text": "bizarre",
+    "start": 0.48,
+    "end": 0.96,
+    "type": "word"
+   },
+   {
+    "text": "world,",
+    "start": 1.12,
+    "end": 1.72,
+    "type": "word"
+   },
+   {
+    "text": "you",
+    "start": 1.92,
+    "end": 2,
+    "type": "word"
+   },
+   {
+    "text": "can",
+    "start": 2.12,
+    "end": 2.24,
+    "type": "word"
+   },
+   {
+    "text": "walk",
+    "start": 2.36,
+    "end": 2.48,
+    "type": "word"
+   },
+   {
+    "text": "into",
+    "start": 2.6,
+    "end": 2.72,
+    "type": "word"
+   },
+   {
+    "text": "other",
+    "start": 2.8,
+    "end": 3.04,
+    "type": "word"
+   },
+   {
+    "text": "people's",
+    "start": 3.16,
+    "end": 3.52,
+    "type": "word"
+   },
+   {
+    "text": "dreams.",
+    "start": 3.76,
+    "end": 4.4,
+    "type": "word"
+   }
+  ]
+ },
+ "V02": {
+  "prompt": "Fall asleep, and a door opens right next to your bed.",
+  "dur": 3.6,
+  "words": [
+   {
+    "text": "Fall",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "asleep,",
+    "type": "word",
+    "start": 0.32,
+    "end": 1.04
+   },
+   {
+    "text": "and",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.2
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 1.24,
+    "end": 1.28
+   },
+   {
+    "text": "door",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.68
+   },
+   {
+    "text": "opens",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.16
+   },
+   {
+    "text": "right",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.56
+   },
+   {
+    "text": "next",
+    "type": "word",
+    "start": 2.64,
+    "end": 2.8
+   },
+   {
+    "text": "to",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.92
+   },
+   {
+    "text": "your",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.04
+   },
+   {
+    "text": "bed.",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.68
+   }
+  ]
+ },
+ "V03": {
+  "prompt": "Tomorrow's my sister's birthday. She won't tell anyone what she wants.",
+  "dur": 4.16,
+  "words": [
+   {
+    "text": "Tomorrow's",
+    "type": "word",
+    "start": 0,
+    "end": 0.48
+   },
+   {
+    "text": "my",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "sister's",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.04
+   },
+   {
+    "text": "birthday.",
+    "type": "word",
+    "start": 1.32,
+    "end": 2
+   },
+   {
+    "text": "She",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "won't",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.32
+   },
+   {
+    "text": "tell",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.64
+   },
+   {
+    "text": "anyone",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.12
+   },
+   {
+    "text": "what",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.28
+   },
+   {
+    "text": "she",
+    "type": "word",
+    "start": 3.36,
+    "end": 3.44
+   },
+   {
+    "text": "wants.",
+    "type": "word",
+    "start": 3.52,
+    "end": 4.24
+   }
+  ]
+ },
+ "V04": {
+  "prompt": "Okay, she told me. \"Play with me, and I'll tell you.\" [sighs] I said, \"Later.\"",
+  "dur": 6.56,
+  "words": [
+   {
+    "text": "Okay,",
+    "type": "word",
+    "start": 0,
+    "end": 0.64
+   },
+   {
+    "text": "she",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "told",
+    "type": "word",
+    "start": 0.92,
+    "end": 1.12
+   },
+   {
+    "text": "me.",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.64
+   },
+   {
+    "text": "\"Play",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.16
+   },
+   {
+    "text": "with",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "me,",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.72
+   },
+   {
+    "text": "and",
+    "type": "word",
+    "start": 2.76,
+    "end": 2.8
+   },
+   {
+    "text": "I'll",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "tell",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.2
+   },
+   {
+    "text": "you.\"",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.52
+   },
+   {
+    "text": "[sighs]",
+    "type": "word",
+    "start": 4,
+    "end": 4.64
+   },
+   {
+    "text": "I",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.12
+   },
+   {
+    "text": "said,",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.52
+   },
+   {
+    "text": "\"Later.\"",
+    "type": "word",
+    "start": 5.92,
+    "end": 6.64
+   }
+  ]
+ },
+ "V05": {
+  "prompt": "So I waited till she was asleep.",
+  "dur": 2.24,
+  "words": [
+   {
+    "text": "So",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "I",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.72
+   },
+   {
+    "text": "waited",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.04
+   },
+   {
+    "text": "till",
+    "type": "word",
+    "start": 1.08,
+    "end": 1.2
+   },
+   {
+    "text": "she",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.36
+   },
+   {
+    "text": "was",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "asleep.",
+    "type": "word",
+    "start": 1.64,
+    "end": 2.32
+   }
+  ]
+ },
+ "V06": {
+  "prompt": "[whispers] Rule one: never let the dreamer see you.",
+  "dur": 3.44,
+  "words": [
+   {
+    "text": "[whispers]",
+    "type": "word",
+    "start": 0,
+    "end": 0.14
+   },
+   {
+    "text": "Rule",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "one:",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.44
+   },
+   {
+    "text": "never",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.84
+   },
+   {
+    "text": "let",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.08
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.16
+   },
+   {
+    "text": "dreamer",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.64
+   },
+   {
+    "text": "see",
+    "type": "word",
+    "start": 2.8,
+    "end": 2.96
+   },
+   {
+    "text": "you.",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.52
+   }
+  ]
+ },
+ "V07": {
+  "prompt": "[awed] Her dream was... big.",
+  "dur": 2.64,
+  "words": [
+   {
+    "text": "[awed]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Her",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "dream",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.88
+   },
+   {
+    "text": "was...",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.44
+   },
+   {
+    "text": "big.",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.72
+   }
+  ]
+ },
+ "V08": {
+  "prompt": "I was expecting a pony. Maybe a phone.",
+  "dur": 3.2,
+  "words": [
+   {
+    "text": "I",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "was",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.32
+   },
+   {
+    "text": "expecting",
+    "type": "word",
+    "start": 0.52,
+    "end": 0.8
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.04
+   },
+   {
+    "text": "pony.",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.84
+   },
+   {
+    "text": "Maybe",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.32
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.48
+   },
+   {
+    "text": "phone.",
+    "type": "word",
+    "start": 2.72,
+    "end": 3.28
+   }
+  ]
+ },
+ "V09": {
+  "prompt": "And right in the middle of it... she was playing. With me. [softly] A tiny me.",
+  "dur": 5.68,
+  "words": [
+   {
+    "text": "And",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "right",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "in",
+    "type": "word",
+    "start": 0.52,
+    "end": 0.56
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.72
+   },
+   {
+    "text": "middle",
+    "type": "word",
+    "start": 0.84,
+    "end": 0.96
+   },
+   {
+    "text": "of",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.12
+   },
+   {
+    "text": "it...",
+    "type": "word",
+    "start": 1.24,
+    "end": 1.92
+   },
+   {
+    "text": "she",
+    "type": "word",
+    "start": 2,
+    "end": 2.16
+   },
+   {
+    "text": "was",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "playing.",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.88
+   },
+   {
+    "text": "With",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.6
+   },
+   {
+    "text": "me.",
+    "type": "word",
+    "start": 3.68,
+    "end": 4
+   },
+   {
+    "text": "[softly]",
+    "type": "word",
+    "start": 4.56,
+    "end": 4.613
+   },
+   {
+    "text": "A",
+    "type": "word",
+    "start": 4.627,
+    "end": 4.64
+   },
+   {
+    "text": "tiny",
+    "type": "word",
+    "start": 4.72,
+    "end": 5.12
+   },
+   {
+    "text": "me.",
+    "type": "word",
+    "start": 5.2,
+    "end": 5.76
+   }
+  ]
+ },
+ "V10": {
+  "prompt": "[sad, sincere] Because the real one always says \"later.\"",
+  "dur": 2.8,
+  "words": [
+   {
+    "text": "[sad,",
+    "start": 0,
+    "end": 0.032,
+    "type": "word"
+   },
+   {
+    "text": "sincere]",
+    "start": 0.04,
+    "end": 0.072,
+    "type": "word"
+   },
+   {
+    "text": "Because",
+    "start": 0.08,
+    "end": 0.4,
+    "type": "word"
+   },
+   {
+    "text": "the",
+    "start": 0.48,
+    "end": 0.56,
+    "type": "word"
+   },
+   {
+    "text": "real",
+    "start": 0.64,
+    "end": 0.8,
+    "type": "word"
+   },
+   {
+    "text": "one",
+    "start": 0.96,
+    "end": 1.2,
+    "type": "word"
+   },
+   {
+    "text": "always",
+    "start": 1.28,
+    "end": 1.68,
+    "type": "word"
+   },
+   {
+    "text": "says",
+    "start": 1.8,
+    "end": 1.92,
+    "type": "word"
+   },
+   {
+    "text": "\"later.\"",
+    "start": 2,
+    "end": 2.8,
+    "type": "word"
+   }
+  ]
+ },
+ "V11": {
+  "prompt": "[nervous] Uh-oh. Rule one.",
+  "dur": 2.24,
+  "words": [
+   {
+    "text": "[nervous]",
+    "type": "word",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Uh-oh.",
+    "type": "word",
+    "start": 0.24,
+    "end": 1.04
+   },
+   {
+    "text": "Rule",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.6
+   },
+   {
+    "text": "one.",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.24
+   }
+  ]
+ },
+ "V12": {
+  "prompt": "I didn't buy her a present. I gave her the whole day.",
+  "dur": 3.68,
+  "words": [
+   {
+    "text": "I",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "didn't",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "buy",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.72
+   },
+   {
+    "text": "her",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "a",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.04
+   },
+   {
+    "text": "present.",
+    "type": "word",
+    "start": 1.32,
+    "end": 2
+   },
+   {
+    "text": "I",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "gave",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.32
+   },
+   {
+    "text": "her",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.48
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 2.6,
+    "end": 2.72
+   },
+   {
+    "text": "whole",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.04
+   },
+   {
+    "text": "day.",
+    "type": "word",
+    "start": 3.24,
+    "end": 3.76
+   }
+  ]
+ },
+ "V13": {
+  "prompt": "We reached the moon by lunch.",
+  "dur": 2,
+  "words": [
+   {
+    "text": "We",
+    "type": "word",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "reached",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "the",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "moon",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.04
+   },
+   {
+    "text": "by",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.28
+   },
+   {
+    "text": "lunch.",
+    "type": "word",
+    "start": 1.36,
+    "end": 2.08
+   }
+  ]
+ },
+ "V14": {
+  "prompt": "Turns out... [sighs] little sisters can walk in too.",
+  "dur": 4,
+  "words": [
+   {
+    "text": "Turns",
+    "type": "word",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "out...",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.36
+   },
+   {
+    "text": "[sighs]",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.84
+   },
+   {
+    "text": "little",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.32
+   },
+   {
+    "text": "sisters",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.8
+   },
+   {
+    "text": "can",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "walk",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.2
+   },
+   {
+    "text": "in",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.36
+   },
+   {
+    "text": "too.",
+    "type": "word",
+    "start": 3.52,
+    "end": 4.08
+   }
+  ]
+ }
+}

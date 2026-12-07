@@ -55,3 +55,4 @@
 ## Resume
 `cd bizarre-world; python3 bw.py ep004 sheet out.jpg all` -> check; then `render`, `post`, `check`, `deliver`.
 - 07.12 ~12:30 UTC: HANDOFF.md written (project summary for the next chat), linked from root CLAUDE.md; SERIES.md hook rule no longer 'whispered'.
+- 07.12: user OK -> VO files + all shot renders committed (git add -f); user song stays local (user's choice).

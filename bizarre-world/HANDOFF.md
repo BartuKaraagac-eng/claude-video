@@ -48,9 +48,15 @@ Repo: `claude-video`. Arbeitszweig: `claude/character-movement-stiff-i4q2l5`. Al
 | `episodes/_template/` | Vorlage für neue Episoden |
 | `episodes/epNNN/` | `STORY.md`, `act*.py` (Shots), `shots.py`, `episode.py` (VO-Plan, SFX, Atmo, Musik), `vo/` (lokal), `out/` (lokal) |
 
-**Nur lokal, nicht im Git:** `episodes/*/vo/` (VO-MP3s und `words.json`), `episodes/*/out/` (Renders und Lieferungen),
-`assets/music/` (der Song des Nutzers) und `assets/voice/`. In einem neuen Container fehlen diese Dateien.
-Ohne die VO-Dateien und Shot-Renders können alte Episoden nicht neu gemischt werden. Neue Episoden funktionieren normal.
+**Im Git (ab 07.12., auf Wunsch des Nutzers):** `episodes/*/vo/` (VO-MP3s und `words.json`) und
+`episodes/*/out/shots/` (alle gerenderten Shots, etwa 230 MB). Damit baut `python3 bw.py ep004 post` und danach
+`deliver` jede Lieferung in wenigen Minuten neu, ohne neu zu rendern.
+
+**Nicht im Git:**
+- `assets/music/`: der Song des Nutzers. Der Nutzer hat entschieden, ihn nicht öffentlich zu machen. Die Episoden brauchen ihn nicht mehr.
+- `out/final`, `out/delivery*` und `preview`: lassen sich neu erzeugen.
+
+Diese Ordner stehen weiter in `.gitignore`. Neue Dateien dort brauchen `git add -f` und das OK des Nutzers.
 
 ## 4. Befehle
 
@@ -127,13 +133,9 @@ Die alten Lieferungen mit Nutzer-Song liegen in `out/delivery_v1_usersong/`.
 
 ## 8. Git-Stand (wichtig!)
 
-**Am 07.12. ist nichts committet.** Ungesichert sind:
-- die Engine-Änderungen (Audio v2, VO-QC, `sysui`, `motion_qc` …)
-- `episodes/ep003/`, `ep003_test/` und `ep004/`
-- `PROGRESS.md` und diese Datei
-
-Ein neuer Cloud-Container klont das Repo frisch. Diese Arbeit ist dort nur vorhanden, wenn der Nutzer Commit und Push
-freigegeben hat. Vor dem Commit prüfen, dass keine MP3-, WAV- oder MP4-Dateien und keine persönlichen Daten enthalten sind.
+Am 07.12. ist alles auf `claude/character-movement-stiff-i4q2l5` gepusht, mit OK des Nutzers: Code, Dokumentation,
+VO-Dateien und Shot-Renders. Nicht committet sind `.agents/skills/`, `.claude/` und `skills-lock.json` im Repo-Root.
+Darüber entscheidet der Nutzer noch. Jeder weitere Commit oder Push braucht wieder sein OK.
 
 ## 9. Typischer Ablauf für eine neue Episode (Kurzform des Skills)
 
