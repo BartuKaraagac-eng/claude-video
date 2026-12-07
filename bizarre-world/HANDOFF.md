@@ -28,7 +28,6 @@ Der Nutzer schreibt **Deutsch und will kurze Antworten**. Die Filme sind auf **E
   - Keine Markennamen wie „LEGO“ oder „JoJo“ in Titeln oder Thumbnails.
 - **Figuren-Designs sind gesperrt:** `engine/mfig.py`, `arm_motion.py` und `TIKO_DESIGN.md`. Die Kamera dient der Geschichte.
 - **Vor dem vollen Render:** Vorschaubogen schicken und auf OK warten.
-- **Offene Entscheidung des Nutzers:** `.agents/skills/`, `.claude/` und `skills-lock.json` im Repo-Root.
 
 ## 3. Wo alles liegt
 
@@ -134,8 +133,7 @@ Die alten Lieferungen mit Nutzer-Song liegen in `out/delivery_v1_usersong/`.
 ## 8. Git-Stand (wichtig!)
 
 Am 07.12. ist alles auf `claude/character-movement-stiff-i4q2l5` gepusht, mit OK des Nutzers: Code, Dokumentation,
-VO-Dateien und Shot-Renders. Nicht committet sind `.agents/skills/`, `.claude/` und `skills-lock.json` im Repo-Root.
-Darüber entscheidet der Nutzer noch. Jeder weitere Commit oder Push braucht wieder sein OK.
+VO-Dateien und Shot-Renders. Auch der installierte humanizer-Skill (`.agents/skills/`, `.claude/skills/`, `skills-lock.json`) ist committet. Jeder weitere Commit oder Push braucht wieder sein OK.
 
 ## 9. Typischer Ablauf für eine neue Episode (Kurzform des Skills)
 
