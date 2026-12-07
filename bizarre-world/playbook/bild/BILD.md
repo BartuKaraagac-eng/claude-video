@@ -20,3 +20,11 @@ Grundlage: 1-fps-Bögen von R01, R04 und R12, die ersten 4 s aller 15 Videos und
 - Pro VO-Satz ein Shot oder ein Kamerawechsel. Die `timeline` muss das zeigen.
 - Kurze Gesichts-Shots in Großaufnahme für Gefühlsbeats einplanen (`kit.fig_plan` mit nur einer Figur, sehr nah).
 - Hervorgehobene Untertitelwörter: Zahlen und Schlüsselwörter (→ Erweiterung von `post.py`, optional).
+
+## Meme-Gesichter (engine/faces_meme.py)
+
+`bruh` (Seitenblick) · `sus` (ein Auge zu) · `troll` · `lol` (Lachtränen) · `sob` (Tränen-Wasserfall) · `dizzy` (Spiralaugen) ·
+`ko` (X-Augen, Zunge) · `starstruck` · `money` ($-Augen) · `awkward` (Schweißtropfen) · `empty` (leer, Gloom-Linien) ·
+`rage` (Wut-Ader) · `shy` (rot).
+Einsatz: kurze Großaufnahme (≤ 1,5 s) direkt auf die Pointe, etwa 1 pro 15–20 s. Nicht in ernsten Gefühlsmomenten. Dort gelten die
+normalen Gesichter (`sad`, `terror`, `gasp`). Übergang wie gewohnt mit `face2`/`fw`.

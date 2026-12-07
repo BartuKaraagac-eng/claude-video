@@ -36,7 +36,9 @@ Younger Tiko (flashbacks) = `copy.copy(TIKO)` with uniform `.scale` (6 years 0.5
 - **Only real minifig joints:** hips, shoulders, wrists, head turn. No elbows, no knees.
 - **V8 arm system:** gestures are `gesture.Gesture` keys on top of `kit.stand`; never edit `arm_motion.py` / `mfig.py`.
 - Feet stay on the ground (no sinking, no floating); walking via `core`/`tiko_anim`.
-- Faces from the set of expressions in `mfig` (smile, grin, laugh, shock, sad, confused, determined, serious, neutral, wink …).
+- Faces from the set of expressions in `mfig` (smile, grin, laugh, shock, sad, confused, determined, serious, neutral, wink …)
+  plus the meme faces in `engine/faces_meme.py` (bruh, sus, troll, lol, sob, dizzy, ko, starstruck, money, awkward, empty,
+  rage, shy), added on top of `mfig` without changing it. Meme faces go in short face close-ups on gag and reaction beats.
   Talking: `spans=` mouth windows where the VO speaks.
 - `lean > 0` tilts the figure backwards: use `G.FWD(deg)` for leaning forward.
 

@@ -14,6 +14,7 @@ if HERE not in sys.path:
 
 import core                                  # noqa: E402
 import mfig                                  # noqa: E402
+import faces_meme                            # noqa: E402,F401  (registers meme faces, see faces_meme.py)
 import r3d2                                  # noqa: E402
 import sets3                                 # noqa: E402
 import sets_ep as SE                         # noqa: E402
