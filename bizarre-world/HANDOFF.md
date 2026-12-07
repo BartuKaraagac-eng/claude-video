@@ -1,6 +1,7 @@
 # Bizarre World – Übergabe für den nächsten Claude-Chat
 
-Stand: Mo 07.12.2026, ca. 12:30 UTC. Diese Datei zuerst lesen. Danach `SERIES.md` (Serienbibel und Ton-Regeln),
+Stand: Mo 07.12.2026, ca. 20:30 UTC. Diese Datei zuerst lesen, dann **`playbook/REGELN.md`** (Rezept aus 15 Referenz-Hits,
+verbindlich ab EP005, Agenten in `.claude/agents/bw-*`). Danach `SERIES.md` (Serienbibel und Ton-Regeln),
 `.claude/skills/make-episode/SKILL.md` (Ablauf einer Episode) und `PROGRESS.md` (Logbuch).
 
 ## 1. Worum es geht

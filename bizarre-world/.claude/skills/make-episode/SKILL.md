@@ -5,7 +5,8 @@ description: Produce a new Bizarre World episode (3D minifig-style vertical shor
 
 # Make a Bizarre World episode
 
-Work in `bizarre-world/` (this skill's project folder; `cd` there first). Read `SERIES.md` before writing anything,
+Work in `bizarre-world/` (this skill's project folder; `cd` there first). **Read `playbook/REGELN.md` first** (the recipe from
+15 reference hits; `playbook/README.md` lists the writer agents), then `SERIES.md` before writing anything,
 and use `episodes/ep004/` as the reference for every pattern (acts, shots, episode.py, VO plan, SFX).
 
 The user is the producer. Talk to them in German, briefly. Episode content (VO, captions) is English.
@@ -13,10 +14,13 @@ There is **exactly one stop**: the preview sheet (step 5). Everything before and
 unless something is blocked.
 
 ## 1. Idea → story
+- Writers' room with the agents in `.claude/agents/` (one area each, files in `episodes/epNNN/writers/`):
+  `bw-ideen` → user picks the rule → `bw-story` → `bw-hook` → `bw-erzaehltext` → `bw-pruefer` (A–D). Fix every ✘ with the
+  responsible agent, then turn the result into `STORY.md`. `python3 playbook/check_script.py` must show 0 FAIL.
 - Input: the user's idea, or none: then invent a new rule that no earlier episode used (`ls episodes/`, read their `STORY.md`).
 - `python3 bw.py new epNNN "Title"` (next free number), then fill `episodes/epNNN/STORY.md`: idea, the rule, beats along
   the SERIES.md structure, VO table, shot list (ID, duration, stage, action, camera).
-- About 15–20 VO lines, 1:30–2:15 total. Every line must be showable with our engine (minifigs, props, sets) – if a beat
+- 300–400 words, 110–140 s, grouped into 6–12 VO lines (fewer generations, fluent delivery). Every line must be showable with our engine (minifigs, props, sets) – if a beat
   needs something we can't build convincingly, rewrite the beat.
 
 ## 2. Voice-over (ElevenLabs MCP)
@@ -63,6 +67,7 @@ unless something is blocked.
 - `python3 bw.py epNNN post` → `out/final/EPNNN.mp4`, `EPNNN_clean.mp4`, `EPNNN_nomusic.mp4`, `EPNNN_nomusic_clean.mp4`,
   `captions.srt`, stems (`vo`, `music`, `sfx`, `ambience`, `mix`, `mix_nomusic` .wav) and `audio_qc.txt`. It must report
   `dead air: none`; otherwise add ambience details / SFX in the gaps and run post again (no re-render needed).
+- `python3 playbook/check_script.py --episode epNNN --runtime <s>` 0 FAIL, then `bw-pruefer` ticks `playbook/REGELN.md` E–F.
 - `python3 bw.py epNNN check` must print `CHECK OK` (frames, no-music version, dead air, VO-QC, loudness −19.5 LUFS).
 - Listen-through of the VO for pronunciation (or a transcript of `vo.wav`); report honestly if it could not be done.
 - Watch the final: a contact sheet of the finished MP4 (`deliver` makes one) plus spot checks of captions.

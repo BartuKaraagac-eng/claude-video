@@ -56,3 +56,9 @@
 `cd bizarre-world; python3 bw.py ep004 sheet out.jpg all` -> check; then `render`, `post`, `check`, `deliver`.
 - 07.12 ~12:30 UTC: HANDOFF.md written (project summary for the next chat), linked from root CLAUDE.md; SERIES.md hook rule no longer 'whispered'.
 - 07.12: user OK -> VO files + all shot renders committed (git add -f); user song stays local (user's choice).
+- 07.12 ~20:30 UTC: PLAYBOOK. User: 3 published episodes flopped (people scroll away, dry narration, gaps). Analysed 15
+  reference "In this town" hits (local Whisper small.en via sherpa-onnx + VAD, ffmpeg cut detection, frame sheets) vs EP003/EP004.
+  Key gaps: 84-111 vs ~159 words/min, 62-70 % vs ~84 % speech, 73-77 s vs ~138 s, no stakes in the hook, "bizarre" in the
+  rule line, ~4 s vs ~2 s shots. New: playbook/ (REGELN.md checklist, ideen/, hook/, erzaehltext/, storytelling/, bild/,
+  referenzen/ANALYSE.md, check_script.py), agents .claude/agents/bw-{ideen,story,hook,erzaehltext,pruefer}.md, SERIES.md
+  + make-episode skill point to the playbook. No view counts for the refs (vidIQ out of credits, sites blocked). Not committed.
