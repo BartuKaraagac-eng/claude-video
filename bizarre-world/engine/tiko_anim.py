@@ -143,18 +143,43 @@ ATTITUDE = {"confused": (9, 7), "shock": (-5, 0), "gasp": (-5, 0), "sad": (15, 7
 ONESIDED = ("confused", "smug", "villain")
 
 
-def acting(p):
-    """Delayed head reaction + settle on an expression change; one raised brow for doubt. In place, returns p."""
-    a, b, fw = p.get("face"), p.get("face2"), float(p.get("fw", 0.0) or 0.0)
-    if p.get("no_acting") or not b or b == a or fw <= 0.0:
+ATT_SCALE = 0.6      # V10.1: share of the expression's head attitude that the head keeps
+ATT_DELAY = 0.06     # the head starts to follow the face this long after the change ...
+ATT_DUR = 0.45       # ... and arrives smoothly over this time (no snap, no pop back)
+
+
+def _att(face):
+    return np.array(ATTITUDE.get(face, (0, 0)), float)
+
+
+def attitude_track(faces, t):
+    """V10.1: head attitude (pitch, roll) at time t from a face timeline [(t, face), ...]. Persistent and C1-smooth:
+    every expression change eases the head from the old attitude to the new one, it never jumps or snaps back."""
+    cur = faces[0][1]
+    acc = _att(cur)
+    for tc, f in faces[1:]:
+        if f == cur:
+            continue
+        acc = acc + (_att(f) - _att(cur)) * ease(clamp01((t - tc - ATT_DELAY) / ATT_DUR))
+        cur = f
+    return ATT_SCALE * acc
+
+
+def acting(p, faces=None, t=None):
+    """Head follows the expression (V10.1: persistent, smoothly eased attitude - fixes the head twitch of V10, where the
+    attitude was only added during the 0.18 s face blend and then dropped back). One raised brow for doubt. In place."""
+    if p.get("no_acting") or p.get("_acted"):
         return p
-    head = ease(clamp01((fw - 0.25) / 0.75))              # the head follows the face
-    settle = math.sin(math.pi * clamp01(fw)) * (1 - fw)   # small overshoot while it lands
-    pa, ra = ATTITUDE.get(a, (0, 0))
-    pb, rb = ATTITUDE.get(b, (0, 0))
-    p["hpitch"] = p.get("hpitch", 0.0) + (pb - pa) * head + 0.18 * pb * settle
-    p["hroll"] = p.get("hroll", 0.0) + (rb - ra) * head
-    if b in ONESIDED:
+    a, b, fw = p.get("face"), p.get("face2"), float(p.get("fw", 0.0) or 0.0)
+    if faces is not None and t is not None:
+        pitch, roll = attitude_track(faces, t)
+    else:                                                # no timeline known: persistent blend, still no pop
+        att = _att(a) if not b or fw <= 0 else _att(a) + (_att(b) - _att(a)) * ease(clamp01(fw))
+        pitch, roll = ATT_SCALE * att
+    p["hpitch"] = p.get("hpitch", 0.0) + float(pitch)
+    p["hroll"] = p.get("hroll", 0.0) + float(roll)
+    p["_acted"] = True
+    if b and b != a and fw > 0.0 and b in ONESIDED:
         mouth = mfig.face_params(a, b, fw)
         p["face_acting"] = {"brows": ((.13 * fw, -9 * fw), (-.045 * fw, 5 * fw)),
                             "mouth": tuple(mouth[k] for k in ("mo", "mw", "mc", "sk"))}

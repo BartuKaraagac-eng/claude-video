@@ -25,6 +25,10 @@ unless something is blocked.
 - One flow per episode (`creative_create_flow`), one `creative_generate_speech` per VO line, model `eleven_v4`,
   generations_count 1. Never call a generation twice to retry. Poll `creative_get_flow_run_status` until done; it gives the
   mp3 URL and word timings.
+- **Direct every line** (SERIES.md "Sound"): clear, confident, lively narrator; one or two audio tags per line that match
+  the beat (`[confident, playful]` hook, `[deadpan]` comedy, `[sad, sincere]` emotion, `[excited]` surprise, `[nervous]`
+  suspense). No `[whispers]`/`[quietly]` unless the scene needs it – then add the line to `VO_INTENT` with the reason.
+  Avoid "..." inside sentences (it produces artificial pauses); use commas.
 - Write all lines to a JSON list `[{"id","prompt","url","dur","words"}]` and run `python3 bw.py epNNN vo-import lines.json`.
 - Check credits first (`account_get_usage`); if the script doesn't fit, tell the user before generating.
 
@@ -33,7 +37,11 @@ unless something is blocked.
   `StreetShot`, `SchoolShot`) or your own `DShot` subclass with a **new `set_name`** for any new or changed set.
 - Acting: `kit.stand` + `G.Gesture` (V8 arms), `kit.simple` for extras, `spans=` for talking. Camera: `kit.fig_plan`.
 - New props: `P_<name>(sc, M, owner)` in the act file; move to `engine/kit.py` only if clearly reusable.
-- `shots.py` lists the acts in order; `episode.py`: `vo_plan` (anchor each VO piece to its shot), `SFX`, `AMB_KIND`, `CAPTION_LOW`.
+- `shots.py` lists the acts in order; `episode.py`: `vo_plan` (anchor each VO piece to its shot), `SFX`, `AMB_KIND`, `CAPTION_LOW`,
+  and the sound design: `MUSIC_MOOD` (mood per story beat), `MUSIC_CUES` (stop before a punchline, hit on a twist, riser into a
+  reveal), `VO_INTENT`, plus SFX for every visible action (steps, doors, cloth, status windows, magic, reactions).
+- `python3 bw.py epNNN vo-qc` right after the VO import: every `FIX` line is re-directed and regenerated (one take each)
+  or, if the delivery is dramaturgically right, declared in `VO_INTENT`.
 - `python3 bw.py epNNN timeline` – fix every "longer than its window" by lengthening shots or moving anchors.
 - Design lock (SERIES.md): never change cast designs, hair, proportions, `mfig.py`, `arm_motion.py`.
 
@@ -52,8 +60,11 @@ unless something is blocked.
   (background jobs are capped at 2 h). Render progress is visible in `episodes/epNNN/out/shots/`.
 
 ## 7. Post, check, deliver
-- `python3 bw.py epNNN post` → `out/final/EPNNN.mp4`, `EPNNN_clean.mp4`, `captions.srt` (uses `assets/music/` if present).
-- `python3 bw.py epNNN check` must print `CHECK OK` (frame counts, VO, loudness about −20 to −19 LUFS).
+- `python3 bw.py epNNN post` → `out/final/EPNNN.mp4`, `EPNNN_clean.mp4`, `EPNNN_nomusic.mp4`, `EPNNN_nomusic_clean.mp4`,
+  `captions.srt`, stems (`vo`, `music`, `sfx`, `ambience`, `mix`, `mix_nomusic` .wav) and `audio_qc.txt`. It must report
+  `dead air: none`; otherwise add ambience details / SFX in the gaps and run post again (no re-render needed).
+- `python3 bw.py epNNN check` must print `CHECK OK` (frames, no-music version, dead air, VO-QC, loudness −19.5 LUFS).
+- Listen-through of the VO for pronunciation (or a transcript of `vo.wav`); report honestly if it could not be done.
 - Watch the final: a contact sheet of the finished MP4 (`deliver` makes one) plus spot checks of captions.
 - `python3 bw.py epNNN deliver <scratchpad>/deliver_epNNN`, then send the MP4s to the user with a short German report
   (what was made, length, checks run – only claim checks that actually ran).

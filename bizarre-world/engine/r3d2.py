@@ -154,6 +154,7 @@ def mesh(kind, *a):
 
 # ================================================================ materials
 MAT_PLASTIC, MAT_STUDS, MAT_BRICK, MAT_HAIR, MAT_GLASS, MAT_MATTE, MAT_GRASS, MAT_TILE = 0, 1, 2, 3, 4, 5, 6, 7
+MAT_EMIT = 8          # V10 (EP003): self-lit surfaces (portal, glowing dream objects); colour may exceed 255 for bloom
 
 
 class Scene:
@@ -866,6 +867,10 @@ def render(sc, cam, L, sky_fn=None, shadow_center=None, freeze=0.0, colored=(), 
     if L.fog_k > 0:
         fg = 1 - np.exp(-np.maximum(s - 25, 0) * L.fog_k)
         col = col * (1 - fg[:, None]) + L.fog * fg[:, None]
+    # self-lit surfaces ignore lights, AO and fog (V10)
+    emit = mat == MAT_EMIT
+    if emit.any():
+        col[emit] = a_lin[emit]
     # ---------------- background
     img = np.zeros((H, W, 3), np.float32)
     if sky_fn is not None:

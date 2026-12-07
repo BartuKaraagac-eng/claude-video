@@ -68,7 +68,7 @@ def stand(t, g, faces, x=0.0, z=0.0, yaw=0.0, y=0.0, spans=None, sole=.62, extra
     p = core.pose(t=t, x=x, y=y, z=z, yaw=yaw, face=face, face2=face2, fw=fw, planted_knees=True, sole_y=-sole,
                   foot_pitch_r=0.0, foot_pitch_l=0.0, ankle_r=ank_r, ankle_l=ank_l, pelvis_z=.015, **s)
     p["pelvis_y"] = min(s["pelvis_y"], TA._pelvis_height(ank_r, ank_l, s["pelvis_x"], .015, target=s["pelvis_y"]))
-    p = TA.acting(p)
+    p = TA.acting(p, faces, t)
     if spans:
         p["face_acting"] = G.talk_mouth(mfig.face_params(face, face2, fw), t, spans)
     if extra:
@@ -478,7 +478,7 @@ class DShot(Shot):
 
     @lru_cache(maxsize=None)
     def parts(self, t):
-        return {f.name: (CD.figure_parts(f, p), p) for f, p in self.cast(t)}
+        return {f.name: (CD.figure_parts(f, p), p) for f, p in self.actors(t)}   # V10: frame the posed actors
 
     def plan(self, t, parts):
         raise NotImplementedError
@@ -685,8 +685,18 @@ def lively(p, t, seed, amt=1.0):
 def _actors_lively(self, t):
     out = []
     for f, p in self.cast(t):
-        if f is not TIKO and not p.get("still"):
-            p = lively(p, t, fig_seed(f.name), p.get("life", 1.0))
+        p = dict(p)
+        # V10: character-specific additive idle; authored prop contacts, locomotion and frozen poses stay untouched
+        if not p.get("still") and not p.get("hold_r") and not p.get("hold_l") and not p.get("_gait"):
+            seed = fig_seed(f.name)
+            amt = p.get("life", 1.0) * (0.28 if f is TIKO else 0.45 if f is GRANDMA else 0.65)
+            p["hy"] = p.get("hy", 0.) + amt * 4 * _hold(t, seed, 2.3)
+            p["hpitch"] = p.get("hpitch", 0.) + amt * 2 * _hold(t, seed + 3, 1.9)
+            p["hroll"] = p.get("hroll", 0.) + amt * 1.8 * _hold(t, seed + 5, 2.7)
+            if not p.get("planted_knees") and not p.get("sit") and abs(p.get("rl", 0)) + abs(p.get("ll", 0)) < 3:
+                for arm, phase in (("ra", 0), ("la", 1.7)):
+                    if abs(p.get(arm, 0)) < 15:
+                        p[arm] = p.get(arm, 0) + amt * 3 * math.sin(t * 1.6 + seed + phase)
         out.append((f, p))
     return out
 

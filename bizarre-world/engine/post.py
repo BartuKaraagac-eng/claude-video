@@ -13,6 +13,7 @@ import paths  # noqa: E402  (episode selected by bw.py)
 import shots  # noqa: E402
 import episode as EP  # noqa: E402  (episode config: VO_PLAN, SFX, ambience map, caption tweaks)
 import sounddesign as SD  # noqa: E402
+import audio2 as A2  # noqa: E402  (audio v2: ambience beds, score, v2 SFX, sidechain, loudness, gap check)
 from sounddesign import SR, secs, tvec, filt, reverb, env_ad, midi, Bus, marimba, pizz, shaker, plastic_step, whoosh, click, ting, \
     sparkle, slide_whistle_down, bird_chirp, breeze  # noqa: E402
 
@@ -54,12 +55,25 @@ def _decode(path):
     return np.frombuffer(raw, np.float32).copy()
 
 
+def _speech_rms(x):
+    h = secs(0.05)
+    m = len(x) // h
+    r = np.sqrt((x[:m * h] ** 2).reshape(m, h).mean(1))
+    act = r[r > r.max() * 0.1] if m else r
+    return float(np.sqrt(np.mean(act ** 2))) if len(act) else 1e-6
+
+
 def place_vo():
     words = json.load(open(os.path.join(VO_DIR, "words.json")))
     vo = np.zeros(secs(TOTAL + 1))
     caps = []                                         # (start, end, text) per word, absolute
+    # audio v2: gentle line leveling - each line moves halfway toward the episode's median speech level,
+    # so a whispered or shouted take keeps its character without jumping out of (or vanishing under) the mix
+    lv = {vid: _speech_rms(_decode(os.path.join(VO_DIR, vid + ".mp3"))) for vid, _ in VO_PLAN}
+    med = float(np.median(list(lv.values())))
     for vid, pieces in VO_PLAN:
         x = _decode(os.path.join(VO_DIR, vid + ".mp3"))
+        x = x * min(2.0, (med / max(lv[vid], 1e-6)) ** 0.5)
         ws = [w for w in words[vid]["words"] if w.get("type") == "word" and not w["text"].startswith("[")]
         if not ws:                                    # no alignment returned: spread the script words over the voiced span
             import re
@@ -274,9 +288,7 @@ SFX = list(EP.SFX)          # (shot, local t, kind) - kinds are the branches of 
 def build_audio(vo):
     tot = TOTAL + 0.5
     amb, mus, sfx = Bus(tot), Bus(tot), Bus(tot)
-    for sid in ORDER:
-        t0, sh = TL[sid]
-        amb.add(ambience(AMB_KIND.get(sh.set_name, "room"), sh.dur + 0.05, seed=sum(ord(c) for c in sid) * 7), t0, 1.0)
+    amb.x[:] += A2.ambience_track(TL, ORDER, AMB_KIND, tot)[:len(amb.x)]
     for k, (sid, lt, kind) in enumerate(SFX):
         T = at(sid, lt)
         s = k + 1
@@ -317,6 +329,20 @@ def build_audio(vo):
             for m, dt in notes:
                 tt = tvec(0.28)
                 sfx.add(np.sign(np.sin(2 * np.pi * midi(m) * tt)) * env_ad(len(tt), 0.01, 0.2) * 0.3, T + dt, 0.12)
+        elif kind == "chime":                                       # EP004: system window - two rising glassy notes
+            for m, dt in ((81, 0.0), (88, 0.09)):
+                tt = tvec(0.9)
+                x = (np.sin(2 * np.pi * midi(m) * tt) + 0.35 * np.sin(4 * np.pi * midi(m) * tt)) * env_ad(len(tt), 0.004, 0.8)
+                sfx.add(x * 0.5, T + dt, 0.11)
+        elif kind == "alarm":                                       # EP004: penalty - three two-tone square beeps
+            for j in range(3):
+                for m, dt in ((76, 0.0), (71, 0.16)):
+                    tt = tvec(0.15)
+                    sfx.add(np.sign(np.sin(2 * np.pi * midi(m) * tt)) * env_ad(len(tt), 0.005, 0.12) * 0.3, T + j * 0.38 + dt, 0.075)
+        elif kind == "bass":                                        # EP004: low hit under a window slam
+            tt = tvec(0.7)
+            f = 70 * np.exp(-tt * 2.5) + 38
+            sfx.add(np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(len(tt), 0.005, 0.6), T, 0.3)
         elif kind == "ting":
             sfx.add(ting(), T, 0.2)
         elif kind in ("ting2", "ting3"):
@@ -349,30 +375,28 @@ def build_audio(vo):
             r = np.random.default_rng(s)
             n = secs(0.6)
             sfx.add(filt(r.standard_normal(n), lo=300, hi=3000) * env_ad(n, 0.05, 0.35), T, 0.3)
-    # music: the channel track looped under the whole episode; without one, the synthesized fallback theme
-    mf = paths.music_file()
-    if mf:
-        mus.x += user_music_bed(mf, len(mus.x), rms_ref=MUSIC_RMS * getattr(EP, "MUSIC_GAIN", 1.0))
-    else:
-        m = music_bed(tot)
-        tm = np.arange(len(m)) / SR
-        g = np.clip(tm / 0.4, 0, 1) * np.clip((TOTAL - tm) / 1.6, 0, 1)
-        mus.x += m * g[:, None] * getattr(EP, "MUSIC_GAIN", 1.0)
-    # duck music + ambience under the voice
+        else:
+            v2 = A2.sfx_v2(kind, s)
+            if v2 is None:
+                print(f"SFX: unknown kind '{kind}' at {sid} {lt}s - skipped")
+            else:
+                sfx.add(v2[0], T, v2[1], ((k * 37) % 7) / 7 - 0.43)
+    # music (layer 2): own adaptive score by default; "none" leaves the layer empty; "user" loops assets/music
+    mode = getattr(EP, "MUSIC", "score")
+    gain = getattr(EP, "MUSIC_GAIN", 1.0)
+    if mode == "user" and paths.music_file():
+        mus.x += user_music_bed(paths.music_file(), len(mus.x), rms_ref=MUSIC_RMS * gain)
+    elif mode == "score":
+        m, _ = A2.score(TL, ORDER, at, tot, getattr(EP, "MUSIC_MOOD", {}), getattr(EP, "MUSIC_CUES", []))
+        mus.x[:len(m)] += m * gain
+    # sidechain: music ducks about 8 dB under the voice, ambience about 4 dB (fast attack, slow release, look-ahead)
     n = len(mus.x)
-    v = np.zeros(n)
-    v[:min(n, len(vo))] = np.abs(vo[:n])
-    k = secs(0.25)
-    c = np.concatenate([[0.0], np.cumsum(v)])
-    idx = np.arange(n)
-    env = (c[np.minimum(n, idx + k // 2)] - c[np.maximum(0, idx - k // 2)]) / k      # moving average (O(n))
-    duck = 1.0 - 0.55 * np.clip(env / 0.04, 0, 1)
-    mus.x *= duck[:, None]
-    amb.x *= (0.5 + 0.5 * duck)[:, None]
+    mus.x *= A2.sidechain(vo, n, -8.0)[:, None]
+    amb.x *= A2.sidechain(vo, n, -4.0)[:, None]
     vox = np.zeros((n, 2))
     vv = vo[:n] / max(1e-6, np.abs(vo).max()) * 0.8
     vox[:len(vv)] = np.stack([vv, vv], 1)
-    return dict(music=mus.x * 0.34, ambience=amb.x * 2.2, sfx=sfx.x, vo=vox)
+    return dict(music=mus.x * 0.34, ambience=amb.x * 3.0, sfx=sfx.x, vo=vox)
 
 
 def write_wav(path, x):
@@ -425,9 +449,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     with open(ass_path, "w") as f:
         f.write(head)
-        lows = [(TL[a][0], TL[b][0] + TL[b][1].dur) for a, b in getattr(EP, "CAPTION_LOW", [])]   # e.g. small figures
+        # CAPTION_LOW entries: (first shot, last shot) -> MarginV 300, or (first, last, margin_v) for a custom height
+        lows = [(TL[c[0]][0], TL[c[1]][0] + TL[c[1]][1].dur, c[2] if len(c) > 2 else 300) for c in getattr(EP, "CAPTION_LOW", [])]
         for s, e, txt in ev:
-            mv = 300 if any(l0 - 0.05 <= s < l1 for l0, l1 in lows) else 0
+            mv = next((m for l0, l1, m in lows if l0 - 0.05 <= s < l1), 0)
             f.write(f"Dialogue: 0,{ts_ass(s)},{ts_ass(e)},Cap,,0,0,{mv},,{{\\fad(40,40)}}{txt}\n")
     with open(srt_path, "w") as f:
         for i, (s, e, txt) in enumerate(ev, 1):
@@ -435,15 +460,42 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 # ================================================================ assemble
+def write_timings(path, caps):
+    """One CSV for the edit: shot starts, every VO word and every SFX cue (seconds on the episode timeline)."""
+    with open(path, "w") as f:
+        f.write("track,start_s,end_s,item\n")
+        for sid in ORDER:
+            t0, sh = TL[sid]
+            f.write(f"picture,{t0:.3f},{t0 + round(sh.dur * FPS) / FPS:.3f},{sid}\n")
+        for vid, pieces in VO_PLAN:
+            for first, anchor in pieces:
+                if anchor is not None:
+                    f.write(f"vo_piece,{anchor:.3f},,{vid}:{first}\n")
+        for s, e, w in caps:
+            f.write(f"vo_word,{s:.3f},{e:.3f},\"{w.replace(chr(34), chr(39))}\"\n")
+        for sid, lt, kind in SFX:
+            f.write(f"sfx,{at(sid, lt):.3f},,{kind}\n")
+
+
 def main(out_dir):
     os.makedirs(out_dir, exist_ok=True)
     vo, caps = place_vo()
     stems = build_audio(vo)
+    target = getattr(EP, "LOUDNESS", A2.TARGET_LUFS)
     mix = sum(stems.values())
-    pk = np.abs(mix).max()
-    g = 0.89 / pk if pk > 0.89 else 1.0
-    for k, v in list(stems.items()) + [("mix", mix)]:
-        write_wav(os.path.join(out_dir, f"{k}.wav"), np.tanh(v * g * 1.05) / np.tanh(1.05))
+    nomusic = mix - stems["music"]
+    g = A2.loudness_gain(mix, target) * 10 ** (getattr(EP, "MASTER_GAIN_DB", 0.0) / 20)
+    g_nm = A2.loudness_gain(nomusic, target) * 10 ** (getattr(EP, "MASTER_GAIN_DB", 0.0) / 20)
+    for k, v in stems.items():                    # stems at the mix gain, so they sum back to the mix (remix without re-render)
+        write_wav(os.path.join(out_dir, f"{k}.wav"), A2.soft_limit(v * g))
+    write_wav(os.path.join(out_dir, "mix.wav"), A2.soft_limit(mix * g))
+    write_wav(os.path.join(out_dir, "mix_nomusic.wav"), A2.soft_limit(nomusic * g_nm))
+    holes = A2.dead_air(nomusic * g_nm, TOTAL)
+    with open(os.path.join(out_dir, "audio_qc.txt"), "w") as f:
+        f.write(f"music mode: {getattr(EP, 'MUSIC', 'score')}\n")
+        f.write("dead air (no voice, ambience or SFX audible, >= 0.5 s): " + (", ".join(f"{a:.2f}-{b:.2f}s" for a, b in holes) or "none") + "\n")
+    print("dead air:", ", ".join(f"{a:.2f}-{b:.2f}s" for a, b in holes) or "none")
+    write_timings(os.path.join(out_dir, "timings.csv"), caps)
     ev = chunks(caps)
     ass, srt = os.path.join(out_dir, "captions.ass"), os.path.join(out_dir, "captions.srt")
     write_subs(ev, ass, srt)
@@ -459,6 +511,11 @@ def main(out_dir):
     capd = os.path.join(out_dir, f"{EP.NAME}.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", clean, "-vf", f"ass={ass}:fontsdir={FONT_DIR}", "-c:v", "libx264",
                     "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "copy", capd], check=True)
+    # versions without background music (the producer adds a sound on TikTok / Shorts): same picture, other audio
+    nm = os.path.join(out_dir, "mix_nomusic.wav")
+    for src, dst in ((capd, f"{EP.NAME}_nomusic.mp4"), (clean, f"{EP.NAME}_nomusic_clean.mp4")):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-i", nm, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                        "-c:a", "aac", "-b:a", "256k", "-shortest", os.path.join(out_dir, dst)], check=True)
     print(f"total {TOTAL:.2f}s, {len(ev)} caption events -> {capd}")
 
 

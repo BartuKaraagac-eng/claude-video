@@ -6,7 +6,7 @@ you clap", ...). Tiko lives in it as if it were normal and tells us about it.
 
 ## Format
 - **Narrator:** Tiko, first person, English, present tense, dry and warm. Short sentences, one idea per line.
-- **Hook (first 2–4 s):** the rule as one striking image, plus the line *"In this bizarre world... <rule>."* (whispered)
+- **Hook (first 2–4 s):** the rule as one striking image, plus the line *"In this bizarre world... <rule>."* (spoken clearly and confidently – never whispered, see "Sound")
 - **Structure:**
   1. Hook
   2. 3–4 quick, funny consequences of the rule (how the family copes: inventions, habits)
@@ -51,13 +51,29 @@ Younger Tiko (flashbacks) = `copy.copy(TIKO)` with uniform `.scale` (6 years 0.5
 - New props as `P_<name>(sc, M, owner=…)` functions in the episode or, if reusable, in `engine/kit.py`.
 - Lighting/skies: `L_DAY`, `L_DUSK`, `L_RAIN`, `L_IN` …, `SKY_DAY`, `SKY_DUSK`, `SKY_RAIN`, `SKY_HIGH`.
 
-## Sound
-- **Voice:** the channel owner's own voice (ElevenLabs instant voice clone in their account, model `eleven_v4`).
-  Fallback voice until the clone exists: Liam (`TX3LPaxmHKxFdv7VOQHJ`). Audio tags like `[whispers]` are allowed.
-- **Music:** the channel owner's own track in `assets/music/` (not in the repo), looped under the whole film, ducked under the VO.
-- **SFX/ambience:** synthesised in `engine/post.py` (no third-party samples).
+## Sound (audio v2 – sound is part of the staging, not an add-on)
+- **Four independent layers**, each saved as its own stem so any change is a re-mix (`bw.py epNNN post`), never a re-render:
+  1. **VO / dialogue**, 2. **music**, 3. **situational SFX**, 4. **continuous ambience**. Code: `engine/post.py` + `engine/audio2.py`.
+- **Narrator:** clear, natural, confident and lively. No constant whispering, no mysterious over-emphasis, no artificial
+  breath pauses, no monotone melody. The delivery follows the beat: comedy = dry/playful timing, emotion = sincere and
+  warm (voiced, not breathy), surprise = bright and quick, suspense = tight and low. **Whispering only where the story needs
+  it** (e.g. sneaking past a sleeper) – then declared in `VO_INTENT`. The hook line is never whispered.
+- **Voice:** the channel owner's own voice (ElevenLabs instant voice clone, model `eleven_v4`). Fallback until the clone
+  exists: Liam (`TX3LPaxmHKxFdv7VOQHJ`). Direction via audio tags: `[confident, playful]`, `[deadpan]`, `[excited]`,
+  `[sad, sincere]`, `[nervous]`, `[commanding]` …; `[whispers]` only with a matching `VO_INTENT`.
+- **Music:** own adaptive score by default (`MUSIC = "score"`): a mood per shot (`MUSIC_MOOD`: light, warm, tense, mystic,
+  epic, rest), crossfaded; cues (`MUSIC_CUES`) for deliberate pauses (`stop`), accents on twists (`hit`) and builds (`riser`);
+  ducked about 8 dB under the voice. The owner's own track (`assets/music/`) only with `MUSIC = "user"`.
+  **Every episode is also exported without music** (`EPNNN_nomusic.mp4`, `EPNNN_nomusic_clean.mp4`) so the owner can add a
+  sound directly in TikTok / YouTube Shorts.
+- **SFX/ambience:** synthesised (no third-party samples). Ambience per set (`AMB_KIND`: room, kitchen, night, morning,
+  garage, city, street, yard, evening, school, wind, dream, rain), crossfaded at cuts, with small details (creaks, clock,
+  crickets, birds, clinks). SFX for steps, doors, cloth, magic, status windows (`ui_open`/`ui_close`), reactions, impacts.
+  **No unintended acoustic holes:** `post` reports dead air in the no-music mix; it must say `none`.
+- **QC before export:** `bw.py epNNN vo-qc` (whisper, monotone, artificial pauses, rate, level per line) and `check`
+  (frames, no-music version, dead air, VO-QC, loudness). Pronunciation: listen-through / transcript of every line.
 - **Captions:** burned in (Inter Display ExtraBold, word by word from the VO timings) plus a clean version and an SRT.
-- Loudness: about −20 to −19 LUFS integrated.
+- Loudness: every finished mix is normalised to −19.5 LUFS integrated (`LOUDNESS`), soft-limited below −1 dBFS.
 
 ## Legal & branding
 - Only own or licensed material: own engine, own music, own voice. No third-party voices, music, characters or logos.

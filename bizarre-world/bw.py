@@ -7,6 +7,8 @@
   python3 bw.py ep003 sheet out.jpg [S01:0.5 ...|all]   preview contact sheet (the producer approves this)
   python3 bw.py ep003 render [S01 S02 ...|all] [--procs 4]
   python3 bw.py ep003 post [out_dir]           VO placement, SFX, ambience, music, mix, captions, final MP4s
+  python3 bw.py ep003 motion-qc [S01 ...]      QC before rendering: head twitch, head whips, elbow range (V10.1)
+  python3 bw.py ep003 vo-qc                    VO QC before export: whisper, monotone, artificial pauses, rate, level
   python3 bw.py ep003 check                    QC: frame counts, VO coverage, final length, loudness
   python3 bw.py ep003 deliver <dir>            copy finished files (+ contact sheet) into a delivery folder
 """
@@ -119,8 +121,28 @@ def cmd_check():
         lufs = [l for l in r.stderr.splitlines() if l.strip().startswith("I:")]
         if lufs:
             print("loudness:", lufs[-1].strip(), "(target about -20 to -19 LUFS)")
+        nm = paths.out_dir("final", EP.NAME + "_nomusic.mp4")
+        if os.path.exists(nm):
+            got = frames(nm)
+            print(f"no-music version: {got} frames" + ("" if got == total else f"  <-- expected {total}"))
+            ok &= got == total
+        else:
+            ok = False
+            print("no-music version: missing (run post)")
+        aq = paths.out_dir("final", "audio_qc.txt")
+        if os.path.exists(aq):
+            dead = [l for l in open(aq) if l.startswith("dead air")]
+            print(dead[0].strip() if dead else "dead air: ?")
+            ok &= bool(dead) and dead[0].strip().endswith("none")
     else:
         print("final: not built yet")
+    import vo_qc
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):
+        vo_ok = vo_qc.main()
+    print("vo-qc:", "ok (see out/final/vo_qc.txt)" if vo_ok else "lines to fix - run: python3 bw.py <ep> vo-qc")
+    ok &= vo_ok
     print("CHECK OK" if ok else "CHECK FAILED")
     return ok
 
@@ -129,9 +151,19 @@ def cmd_deliver(dst):
     import episode as EP
     os.makedirs(dst, exist_ok=True)
     fin = paths.out_dir("final")
-    for f in (f"{EP.NAME}.mp4", f"{EP.NAME}_clean.mp4"):
+    for f in (f"{EP.NAME}.mp4", f"{EP.NAME}_clean.mp4", f"{EP.NAME}_nomusic.mp4", f"{EP.NAME}_nomusic_clean.mp4"):
         shutil.copy2(os.path.join(fin, f), dst)
+    for f in ("vo_qc.txt", "audio_qc.txt"):
+        if os.path.exists(os.path.join(fin, f)):
+            shutil.copy2(os.path.join(fin, f), os.path.join(dst, f"{EP.NAME}_{f}"))
     shutil.copy2(os.path.join(fin, "captions.srt"), os.path.join(dst, f"{EP.NAME}.srt"))
+    stems = os.path.join(dst, "audio_stems")
+    os.makedirs(stems, exist_ok=True)
+    for k in ("music", "ambience", "sfx", "vo", "mix", "mix_nomusic"):
+        if os.path.exists(os.path.join(fin, f"{k}.wav")):
+            shutil.copy2(os.path.join(fin, f"{k}.wav"), os.path.join(stems, f"{EP.NAME}_{k}.wav"))
+    if os.path.exists(os.path.join(fin, "timings.csv")):
+        shutil.copy2(os.path.join(fin, "timings.csv"), os.path.join(dst, f"{EP.NAME}_timings.csv"))
     sheet = os.path.join(dst, f"{EP.NAME}_kontaktbogen.jpg")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(fin, f"{EP.NAME}.mp4"), "-vf", "fps=1/4,scale=216:-1,tile=11x3",
                     "-frames:v", "1", sheet], check=True)
@@ -159,6 +191,12 @@ def main(argv):
     elif cmd == "post":
         import post
         post.main(rest[0] if rest else paths.out_dir("final"))
+    elif cmd == "motion-qc":
+        import motion_qc
+        sys.exit(0 if motion_qc.main(rest) else 1)
+    elif cmd == "vo-qc":
+        import vo_qc
+        sys.exit(0 if vo_qc.main(rest) else 1)
     elif cmd == "check":
         sys.exit(0 if cmd_check() else 1)
     elif cmd == "deliver":
