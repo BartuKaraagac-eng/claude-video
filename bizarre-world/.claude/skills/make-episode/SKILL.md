@@ -1,0 +1,75 @@
+---
+name: make-episode
+description: Produce a new Bizarre World episode (3D minifig-style vertical short) end to end - idea, script, voice-over in the channel owner's cloned voice, shot code, preview sheet for approval, render, sound, captions, QC and delivery. Use when the user asks for a new episode, a new Folge, or gives an idea for a bizarre world.
+---
+
+# Make a Bizarre World episode
+
+Work in `bizarre-world/` (this skill's project folder; `cd` there first). Read `SERIES.md` before writing anything,
+and use `episodes/ep004/` as the reference for every pattern (acts, shots, episode.py, VO plan, SFX).
+
+The user is the producer. Talk to them in German, briefly. Episode content (VO, captions) is English.
+There is **exactly one stop**: the preview sheet (step 5). Everything before and after runs without asking,
+unless something is blocked.
+
+## 1. Idea → story
+- Input: the user's idea, or none: then invent a new rule that no earlier episode used (`ls episodes/`, read their `STORY.md`).
+- `python3 bw.py new epNNN "Title"` (next free number), then fill `episodes/epNNN/STORY.md`: idea, the rule, beats along
+  the SERIES.md structure, VO table, shot list (ID, duration, stage, action, camera).
+- About 15–20 VO lines, 1:30–2:15 total. Every line must be showable with our engine (minifigs, props, sets) – if a beat
+  needs something we can't build convincingly, rewrite the beat.
+
+## 2. Voice-over (ElevenLabs MCP)
+- Voice: `creative_list_voices` and pick the channel owner's clone (their own voice, named by them; ask once which one
+  if several personal voices exist). Only if no clone exists yet, use Liam `TX3LPaxmHKxFdv7VOQHJ` and say so in the report.
+- One flow per episode (`creative_create_flow`), one `creative_generate_speech` per VO line, model `eleven_v4`,
+  generations_count 1. Never call a generation twice to retry. Poll `creative_get_flow_run_status` until done; it gives the
+  mp3 URL and word timings.
+- **Direct every line** (SERIES.md "Sound"): clear, confident, lively narrator; one or two audio tags per line that match
+  the beat (`[confident, playful]` hook, `[deadpan]` comedy, `[sad, sincere]` emotion, `[excited]` surprise, `[nervous]`
+  suspense). No `[whispers]`/`[quietly]` unless the scene needs it – then add the line to `VO_INTENT` with the reason.
+  Avoid "..." inside sentences (it produces artificial pauses); use commas.
+- Write all lines to a JSON list `[{"id","prompt","url","dur","words"}]` and run `python3 bw.py epNNN vo-import lines.json`.
+- Check credits first (`account_get_usage`); if the script doesn't fit, tell the user before generating.
+
+## 3. Shots
+- `act1.py`, `act2.py`, … one class per shot, based on the stages in `engine/stages.py` (`YardShot`, `DiningShot`,
+  `StreetShot`, `SchoolShot`) or your own `DShot` subclass with a **new `set_name`** for any new or changed set.
+- Acting: `kit.stand` + `G.Gesture` (V8 arms), `kit.simple` for extras, `spans=` for talking. Camera: `kit.fig_plan`.
+- New props: `P_<name>(sc, M, owner)` in the act file; move to `engine/kit.py` only if clearly reusable.
+- `shots.py` lists the acts in order; `episode.py`: `vo_plan` (anchor each VO piece to its shot), `SFX`, `AMB_KIND`, `CAPTION_LOW`,
+  and the sound design: `MUSIC_MOOD` (mood per story beat), `MUSIC_CUES` (stop before a punchline, hit on a twist, riser into a
+  reveal), `VO_INTENT`, plus SFX for every visible action (steps, doors, cloth, status windows, magic, reactions).
+- `python3 bw.py epNNN vo-qc` right after the VO import: every `FIX` line is re-directed and regenerated (one take each)
+  or, if the delivery is dramaturgically right, declared in `VO_INTENT`.
+- `python3 bw.py epNNN timeline` – fix every "longer than its window" by lengthening shots or moving anchors.
+- Design lock (SERIES.md): never change cast designs, hair, proportions, `mfig.py`, `arm_motion.py`.
+
+## 4. Self-check before showing anything
+- Render single frames of critical moments (`bw.py epNNN sheet /tmp/x.jpg S05:1.2 ...`) and look at them yourself:
+  framing, faces not under the caption zone, hands/props connected, no clipping, nobody floating.
+- Fix and repeat until it's clean.
+
+## 5. STOP – preview sheet
+- `python3 bw.py epNNN sheet episodes/epNNN/out/preview.jpg` (start/middle/end of every shot).
+- Send it to the user with: title, the rule, a 3–4 line summary, total length, which voice was used, and the VO script.
+- Wait for "OK"/"Freigabe" or changes. Apply changes, send a new sheet. **Do not start the full render without approval.**
+
+## 6. Render
+- `python3 bw.py epNNN render S01 S02 ... --procs 4` in the background, in batches that finish within about 1.5 h
+  (background jobs are capped at 2 h). Render progress is visible in `episodes/epNNN/out/shots/`.
+
+## 7. Post, check, deliver
+- `python3 bw.py epNNN post` → `out/final/EPNNN.mp4`, `EPNNN_clean.mp4`, `EPNNN_nomusic.mp4`, `EPNNN_nomusic_clean.mp4`,
+  `captions.srt`, stems (`vo`, `music`, `sfx`, `ambience`, `mix`, `mix_nomusic` .wav) and `audio_qc.txt`. It must report
+  `dead air: none`; otherwise add ambience details / SFX in the gaps and run post again (no re-render needed).
+- `python3 bw.py epNNN check` must print `CHECK OK` (frames, no-music version, dead air, VO-QC, loudness −19.5 LUFS).
+- Listen-through of the VO for pronunciation (or a transcript of `vo.wav`); report honestly if it could not be done.
+- Watch the final: a contact sheet of the finished MP4 (`deliver` makes one) plus spot checks of captions.
+- `python3 bw.py epNNN deliver <scratchpad>/deliver_epNNN`, then send the MP4s to the user with a short German report
+  (what was made, length, checks run – only claim checks that actually ran).
+
+## Rules
+- Never commit or push without the user's OK; the repo is public. Never commit voice samples, music or renders.
+- Only own or licensed material; no third-party voices/music; no LEGO/JoJo branding in titles.
+- Keep earlier versions: re-renders write new files, back up a delivered episode before changing it.
