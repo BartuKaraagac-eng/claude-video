@@ -14,6 +14,22 @@ Grundlage: 1-fps-Bögen von R01, R04 und R12, die ersten 4 s aller 15 Videos und
 | **Detail-Inserts:** Gegenstände aus der Saat (Uhr, Pfannkuchen, Spiegel, Foto) groß zeigen, damit die Auszahlung später sitzt | R12, R13, R01 | – |
 | **Untertitel:** ein Wort, groß, gelb mit dunkler Kontur, Bildmitte. Schlüsselwörter größer und farbig („MINE“) | 15 von 15 | ein Wort, weiß |
 
+## Kamera und Perspektive (gemessen mit optischem Fluss, `cv2.calcOpticalFlowFarneback`)
+
+| Wert | Referenzen | EP003 / EP004 |
+|---|---|---|
+| Anteil der Zeit mit bewegter Kamera | **51 %** (15–78 %) | 35 % / 18 % |
+| Kamera-Geschwindigkeit (Bildbreiten pro Sekunde, Median) | 0,031 | 0,019 / 0,014 |
+| Einstellungsgröße (aus den Bildbögen von R01, R04, R12 und dem Bogen von EP004) | meist **weit**: Luftaufnahme der Stadt, Figur klein in großem Raum, die Welt aus dem Text ist das Bild | meist **nah**: Kopf und Oberkörper einer Figur füllen etwa 70 % der Bildhöhe, vom Set sieht man wenig |
+| Blickwinkel | sehr wechselnd: Vogelperspektive, Untersicht, Schnitt auf Großaufnahme nur für Emotion | fast durchgehend Augenhöhe, 15° versetzt (SERIES.md „Kamera“) |
+
+- Beim Zählen der EP004-Shots stehen etwa 14 von 19 in Nahaufnahme. In den Referenzen trägt die **Welt** (Schnecke, Zug,
+  Stadt) die Geschichte, die Figur ist die Randnotiz. Bei uns ist es umgekehrt.
+- Das passt zu „viel Text ohne Bild“: Wenn der Satz „Hundert Türen“ sagt, zeigt unser Bild einen Kopf.
+- **Folgerung:** Pro Folge mindestens jeder dritte Shot eine Totale oder Luftaufnahme, die genannte Orte und Zahlen zeigt.
+  Nahaufnahmen nur für Gefühl und Pointe. Kamera in mindestens der Hälfte der Shots bewegt (Schwenk, Fahrt, Push-in).
+  Einzel-Figur-Regel „70 % Bildhöhe“ nur für diese Gefühls-Shots.
+
 ## Konsequenz für unsere Engine (Renderzeit beachten)
 
 - Mehr kurze Shots statt weniger langer: Inserts (Objekt, Zahl, Gesicht) sind billig, weil sie kleine Sets mit wenigen Frames brauchen.

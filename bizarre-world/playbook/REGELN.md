@@ -23,6 +23,7 @@ Mit **[auto]** markierte Regeln prüft `python3 playbook/check_script.py`.
 - [ ] C4 **[auto]** 2–5 kurze Zitate, dazu Lautwörter und Zahlen.
 - [ ] C5 Ich-Erzähler Tiko, ein Bild pro Satz, Rollen statt Namen.
 - [ ] C6 Kein Flüstern ohne Grund, kein „…“ mitten im Satz. Tempo zügig.
+- [ ] C7 Stimme hell (F0 um 180–220 Hz), Tempo ≈ 3 Wörter pro Sprechsekunde (Referenz 3,04, wir bisher 2,4–2,7).
 
 ## D. Storytelling
 - [ ] D1 Laufzeit 110–140 s (Referenz-Median 138 s).
@@ -38,6 +39,7 @@ Mit **[auto]** markierte Regeln prüft `python3 playbook/check_script.py`.
 - [ ] E1 Durchschnittlicher Shot ≤ 2,5 s. Kein Bild steht über 4 s still.
 - [ ] E2 Jeder VO-Satz hat ein eigenes, wörtlich passendes Bild. Zahlen erscheinen als Objekte.
 - [ ] E3 Gefühlsbeats in Großaufnahme. Das Licht wechselt mit der Stimmung.
+- [ ] E4 Mindestens jeder dritte Shot eine Totale oder Luftaufnahme der Welt, Kamera in ≥ 50 % der Zeit bewegt (Referenz 51 %, EP004 18 %).
 
 ## F. Abschluss (zusätzlich zu `bw.py check`)
 - [ ] F1 `python3 playbook/check_script.py --episode epNNN --runtime <s>` meldet 0 FAIL.

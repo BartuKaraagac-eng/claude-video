@@ -14,6 +14,22 @@ Prüfung mit `python3 playbook/check_script.py script.txt --seconds <Ziel>`.
 | Längste Pause | meist < 2 s | mehrere Sekunden | **≤ 1,2 s**, nur an 1–2 bewussten Stellen |
 | Satzlänge (Median) | 6 Wörter | 3 | **5–8** |
 
+## Stimme (gemessen am 07.12.2026: 15 Referenzen gegenüber EP003/EP004, `pyin`-Tonhöhe auf den Sprachstellen)
+
+| Wert | Referenzen (Median, Spanne) | EP003 / EP004 | Abstand |
+|---|---|---|---|
+| Grundton (F0) | **191 Hz** (166–287) | 125 / 123 Hz | etwa **7 Halbtöne tiefer** |
+| Sprechtempo (Wörter pro Sprechsekunde) | **3,04** (2,76–4,02) | 2,67 / 2,38 | Referenzen **1,14–1,28× schneller** |
+| Tonhöhen-Schwankung | 6,3 Halbtöne | 4,6 / 6,8 | gleich, nur EP003 flacher |
+
+- Das Tempo stimmt mit dem Eindruck „1,2–1,3×“ überein. Die Stimmen sind aber **zusätzlich** höher: Ein Tempo-Plus per
+  Resampling hebt nur etwa 3–4 Halbtöne, der Rest ist eine von Natur aus hellere Stimme (jung, eher Kind oder Jugendlicher).
+- Unsere Liam-Stimme klingt wie ein tiefer, ruhiger Erwachsener. Tiko ist 10 und soll nach Kind klingen.
+- Grenzen der Messung: gemessen sind nur die ersten 70 s je Video. Ob die Referenzen zusätzlich beschleunigt wurden, lässt
+  sich aus der Aufnahme nicht trennen.
+- **Folgerung:** Stimme mit Grundton um 180–220 Hz wählen, Text auf Tempo ≈ 3 Wörter pro Sprechsekunde regeln, und erst
+  danach (falls nötig) in `post` um 1,1× beschleunigen. Vorher eine Stimme probehören (`creative_list_voices`), nicht blind generieren, wegen der Credits.
+
 ## Stil
 
 - **Ich-Erzähler Tiko,** Vergangenheit für die Geschichte („Last week, …“) und Gegenwart für die Regel.
