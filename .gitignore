@@ -18,3 +18,6 @@ htmlcov/
 # planning docs (local only)
 docs/superpowers/
 /V[0-9]*_*.md
+
+# local secrets (Experiential Labs key etc.)
+.env
