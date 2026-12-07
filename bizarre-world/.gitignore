@@ -1,0 +1,10 @@
+# renders, voice and music stay local (channel owner's own recordings; repo is public)
+episodes/*/out/
+episodes/*/vo/
+assets/music/
+assets/voice/
+*.mp3
+*.wav
+*.mp4
+__pycache__/
+*.pyc
