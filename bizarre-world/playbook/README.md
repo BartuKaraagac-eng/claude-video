@@ -10,6 +10,7 @@ Entstanden am 07.12.2026 aus 15 erfolgreichen „In this town“-Videos und dem 
 | `erzaehltext/ERZAEHLTEXT.md` | Tempo, Stil, Bausteine, ElevenLabs-Regie | `bw-erzaehltext` |
 | `storytelling/STORYTELLING.md` | 10 Beats, Wendungen, Ende-Typen | `bw-story` |
 | `bild/BILD.md` | Shot für Shot: Schnittrhythmus, Bebilderung, Licht | Hauptsession (Shots) |
+| `figuren/FIGUREN.md` | wiederkehrende Rollen und Archetypen, unser Cast | `bw-story` und Hauptsession |
 | `referenzen/ANALYSE.md` | Messwerte und Kurzanalyse R01–R15 | nur bei neuer Analyse |
 | `referenzen/transkripte/` | volle Transkripte und Hook-Bogen (nur lokal, nicht im Git) | – |
 | `check_script.py` | automatische Prüfung von Skript oder fertiger VO | – |
