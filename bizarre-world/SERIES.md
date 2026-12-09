@@ -5,16 +5,15 @@ engine (`engine/`). Every episode shows a **different world with one bizarre rul
 you clap", ...). Tiko lives in it as if it were normal and tells us about it.
 
 ## Format
-- **Narrator:** Tiko, first person, English, present tense, dry and warm. Short sentences, one idea per line.
-- **Hook (first 2–4 s):** the rule as one striking image, plus the line *"In this bizarre world... <rule>."* (spoken clearly and confidently – never whispered, see "Sound")
-- **Structure:**
-  1. Hook
-  2. 3–4 quick, funny consequences of the rule (how the family copes: inventions, habits)
-  3. Tiko's problem, tied to the rule
-  4. Escalation
-  5. Low point, a small emotional moment (a family memory, Grandma)
-  6. Twist that uses the rule cleverly
-  7. Payoff and a closing gag
+- **Recipe:** `playbook/` (from 15 reference hits, 07.12.2026) is binding. Read `playbook/REGELN.md` before every episode
+  and tick it off at the end. Where this file and the playbook differ, the playbook wins.
+- **Narrator:** Tiko, first person, English; rule in present tense, story in past tense. Lively, about 160 words per minute,
+  speech for at least 82 % of the runtime, sentences of 5–8 words (`playbook/erzaehltext/`).
+- **Hook (first 10 s):** first word at 0.0 s: *"In this town, <rule>."* (not "bizarre"), then cost/number, then danger or
+  mystery; frame 0 is a moving wide shot of the town under the rule (`playbook/hook/`). Never whispered.
+- **Structure:** the 10 beats in `playbook/storytelling/STORYTELLING.md` (rule, cost and mystery, 3–5 gags, Tiko the odd
+  one out, plants, trouble at 20–40 %, escalation, discovery at about 60 %, twist from plants only, payoff and an ending type:
+  cliffhanger, relief plus gag, or tear twist). 110–140 s.
 - **No end title.** The film ends on the gag image.
 - **VO lines** are 1–3 sentences, numbered V01, V02, …, each anchored to the shot it describes.
 - Each episode is a self-contained story. No "previously on", no running continuity apart from the cast.
@@ -37,7 +36,9 @@ Younger Tiko (flashbacks) = `copy.copy(TIKO)` with uniform `.scale` (6 years 0.5
 - **Only real minifig joints:** hips, shoulders, wrists, head turn. No elbows, no knees.
 - **V8 arm system:** gestures are `gesture.Gesture` keys on top of `kit.stand`; never edit `arm_motion.py` / `mfig.py`.
 - Feet stay on the ground (no sinking, no floating); walking via `core`/`tiko_anim`.
-- Faces from the set of expressions in `mfig` (smile, grin, laugh, shock, sad, confused, determined, serious, neutral, wink …).
+- Faces from the set of expressions in `mfig` (smile, grin, laugh, shock, sad, confused, determined, serious, neutral, wink …)
+  plus the meme faces in `engine/faces_meme.py` (bruh, sus, troll, lol, sob, dizzy, ko, starstruck, money, awkward, empty,
+  rage, shy), added on top of `mfig` without changing it. Meme faces go in short face close-ups on gag and reaction beats.
   Talking: `spans=` mouth windows where the VO speaks.
 - `lean > 0` tilts the figure backwards: use `G.FWD(deg)` for leaning forward.
 
