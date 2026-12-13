@@ -29,6 +29,7 @@ unless something is blocked.
 - One flow per episode (`creative_create_flow`), one `creative_generate_speech` per VO line, model `eleven_v4`,
   generations_count 1. Never call a generation twice to retry. Poll `creative_get_flow_run_status` until done; it gives the
   mp3 URL and word timings.
+- **Voice target (playbook C7):** bright voice (about 180–220 Hz), about 3 words per speech second; the post-processing route (tempo/pitch via ffmpeg) is parked, so pick a naturally brighter voice from `creative_list_voices`.
 - **Direct every line** (SERIES.md "Sound"): clear, confident, lively narrator; one or two audio tags per line that match
   the beat (`[confident, playful]` hook, `[deadpan]` comedy, `[sad, sincere]` emotion, `[excited]` surprise, `[nervous]`
   suspense). No `[whispers]`/`[quietly]` unless the scene needs it – then add the line to `VO_INTENT` with the reason.
@@ -47,7 +48,14 @@ unless something is blocked.
 - `python3 bw.py epNNN vo-qc` right after the VO import: every `FIX` line is re-directed and regenerated (one take each)
   or, if the delivery is dramaturgically right, declared in `VO_INTENT`.
 - `python3 bw.py epNNN timeline` – fix every "longer than its window" by lengthening shots or moving anchors.
+- **Camera check while building shots (playbook E4):** at least every third shot is a wide/aerial shot of the world the text names,
+  the camera moves in at least half of the shots, close-ups only on feeling and punchline; average shot ≤ 2.5 s (`bw.py epNNN timeline`).
 - Design lock (SERIES.md): never change cast designs, hair, proportions, `mfig.py`, `arm_motion.py`.
+
+## 3b. Reference comparison (every episode AND every correction pass – never wait to be asked)
+- `bash playbook/ref_sheets.sh <folder with the 15 reference mp4s> <latest cut.mp4> <scratchpad>/refs`, then look at ALL 15 sheets
+  next to our own and tick `playbook/referenzen/ANALYSE.md` section 5 (world, interiors, light, captions, inserts, faces, camera,
+  ending, body language). Everything missing goes into the same pass. Rule H in `playbook/REGELN.md`.
 
 ## 4. Self-check before showing anything
 - Render single frames of critical moments (`bw.py epNNN sheet /tmp/x.jpg S05:1.2 ...`) and look at them yourself:
@@ -55,7 +63,10 @@ unless something is blocked.
 - Fix and repeat until it's clean.
 
 ## 5. STOP – preview sheet
-- `python3 bw.py epNNN sheet episodes/epNNN/out/preview.jpg` (start/middle/end of every shot).
+- **Draft + independent QC first (REGELN F4):** `python3 bw.py epNNN render all --procs 4 --draft 0.5` (low-res, about 2.6x faster),
+  then `python3 bw.py epNNN qc-sheet`, then agent `bw-qc` (writes `writers/6_qc.md`). Fix every MUSS item, repeat until
+  `FREIGABE: JA`. The full render refuses to start without it.
+- `python3 bw.py epNNN sheet episodes/epNNN/out/preview.jpg` (start/middle/end of every shot) **plus** the draft MP4 for the user.
 - Send it to the user with: title, the rule, a 3–4 line summary, total length, which voice was used, and the VO script.
 - Wait for "OK"/"Freigabe" or changes. Apply changes, send a new sheet. **Do not start the full render without approval.**
 
@@ -68,6 +79,8 @@ unless something is blocked.
   `captions.srt`, stems (`vo`, `music`, `sfx`, `ambience`, `mix`, `mix_nomusic` .wav) and `audio_qc.txt`. It must report
   `dead air: none`; otherwise add ambience details / SFX in the gaps and run post again (no re-render needed).
 - `python3 playbook/check_script.py --episode epNNN --runtime <s>` 0 FAIL, then `bw-pruefer` ticks `playbook/REGELN.md` E–F.
+- `python3 playbook/vo_luecken.py episodes/epNNN`: speech coverage 90–95 %, 2.8–3.2 words per speech second, at most 2 pauses
+  over 0.6 s (REGELN I). The voice leads, the shots follow: plan the VO timeline first, then derive the shot lengths. No blanket x1.25.
 - `python3 bw.py epNNN check` must print `CHECK OK` (frames, no-music version, dead air, VO-QC, loudness −19.5 LUFS).
 - Listen-through of the VO for pronunciation (or a transcript of `vo.wav`); report honestly if it could not be done.
 - Watch the final: a contact sheet of the finished MP4 (`deliver` makes one) plus spot checks of captions.

@@ -1,0 +1,23 @@
+EP006 Teil 2 - Check des Erzaehltexts, V2 nach 5_pruefung.md (wirklich gelaufen, 12.12.2026). V1-Check liegt in 4_check_v1.txt.
+Befehl: python3 playbook/check_script.py episodes/ep006/writers/4_skript.txt --seconds 82
+
+PASS rule line: 'In this town, levels only go down.'
+PASS stake/number in the first 15 % (cost, count or danger)
+PASS 224 words in 82 s = 164 wpm (refs median 155, min 140)
+PASS median sentence 5 words (refs 5-8; under 4 sounds choppy, over 9 drags)
+PASS trouble line ('One day...') at 25 %
+PASS idea line ('That's when I realized...') at 75 %
+PASS 4 quoted lines (refs: 2-5 short quotes, read by the narrator)
+PASS last line: '"They have found you."'
+
+SUMMARY: 0 FAIL, 0 WARN, 8 PASS
+
+Hinweise (ehrlich):
+- 224 Woerter (V1: 240), 23 VO-Zeilen, 1.277 Zeichen Text, mit Tags ca. 1.685 Zeichen.
+- Umgesetzt aus 5_pruefung.md: C5 (Rolle "a level-fifty bully" statt "Axel"), D2 (Regel-Gag "Bump a lamppost? Minus one." bei ca. 8-10 s,
+  passend zu Frame 0 mit Rempler), D6 ("?" in V05 eingefuehrt, Saat "Dark shapes watched from afar.", neue Tagesaufgabe in V15),
+  Z4 (kein "same shove/milk", Hut mit Rueckbezug, "or stay here", "A vanished man ... No hat."), Vorschlaege 1-11 und 13 im Text bzw. als Bildnotiz.
+  Zusaetzlich D3: "Except me." in V18.
+- Nicht umgesetzt (nicht meine Datei): Vorschlag 12, 1_beats.md auf 79/80/81 angleichen. C7 (Stimme Adam, F0) ist Nutzervorgabe, erst nach der VO messbar.
+- Laufzeit gerechnet, nicht gemessen: 0,30 s pro Wort (160 wpm, x1.25) plus 0,3 s je Zeile = ca. 74 s plus 0,6 s Pause vor V23, Ziel 82 s.
+- Keine Begriffe der Vorlage, kein "bizarre", kein Fluestern. Aussprache und echte Dauer ungeprueft (keine Stimme erzeugt).

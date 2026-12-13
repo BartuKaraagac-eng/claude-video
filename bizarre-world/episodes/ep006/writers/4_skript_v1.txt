@@ -1,0 +1,85 @@
+# EP006 Teil 2 "The Weakest Human" - VO Tiko, eleven_v4 (Stimme Adam, Tempo x1.25 in der Nachbearbeitung). Ein Satz pro Zeile.
+# Regie-Tags stehen als #-Zeilen ueber jeder VO-Zeile (der Check ignoriert #-Zeilen). Beim Generieren den Tag vor den Text setzen.
+# Kein Fluestern in dieser Folge (keine Szene braucht es). Hook V01-V03 nie fluestern. Geraeusche (Klonk, Platsch, Glockenschlag) nur als SFX, nicht gesprochen.
+# Hook-Bild (Beat 1, Vorgriff Rathausplatz): Abzeichen rollt 79 -> 80 -> 81 und ueberholt die 80 des Buergermeisters. Hoechstens 81, nicht 82,
+# damit Beat 9 ("Eighty-one. Past the mayor.") genau dasselbe Bild einloest.
+# === HOOK (Beat 1-2, 0-8 s), Variante B ===
+# V01 [confident, matter-of-fact]
+In this town, levels only go down.
+Mine was one.
+# V02 [deadpan]
+Hit zero, and you vanish.
+# V03 [amazed, a little breathless]
+So why is mine going up?
+# === KEHRSEITE (Beat 3) ===
+# V04 [lively, quick]
+Last night, my floor swallowed me.
+I landed in a town hanging upside down.
+Every clock said midnight.
+Lost levels rained down like coins.
+# V05 [uneasy, sincere]
+The man who vanished stood there.
+Gray. Level zero. No hat.
+# === SCHULD (Beat 4) ===
+# V06 [tense]
+Then one red window appeared.
+# V07 [reading aloud, cold]
+"Pay your debt. Or stay."
+# V08 [tense, fast]
+A hundred sit-ups, a hundred push-ups, five kilometers.
+The gray man couldn't see it.
+# === ESKALATION + MECHANIK (Beat 5) ===
+# V09 [urgent, fast]
+Then a clock grew legs and chased me.
+I owed five kilometers. I ran fifty.
+# V10 [reading aloud, surprised]
+"Overpaid. Plus nine."
+# V11 [amazed, then confident]
+My question mark became a ten.
+Only goes down? Not if you pay extra.
+# === RUECKKEHR (Beat 6) ===
+# V12 [lively, warm]
+At sunrise, the ground spat me out next to his hat.
+# V13 [amused, dry]
+My dog saw my ten and stopped looking smug.
+My sister dropped her spoon.
+# V14 [shouting, excited, imitating a little girl]
+"Your number moved!"
+# === AXEL (Beat 7) ===
+# V15 [confident, playful]
+At school, Axel, level fifty, tried the same shove.
+I didn't move.
+Same milk, but I was already down, doing push-ups.
+# V16 [deadpan]
+He slipped into his own locker.
+Fifty became forty-nine.
+Me? Twenty-five.
+# === ENTDECKUNG (Beat 8) ===
+# V17 [curious, then realizing]
+Then I noticed something strange.
+Nobody else could see my windows.
+So nobody pays extra.
+That's why it only goes down.
+# === AUFSTIEG (Beat 9) ===
+# V18 [determined, energetic]
+So I paid extra on purpose.
+Laps through town, my dog beside me, my sister counting.
+Fifty. Eighty-one. Past the mayor.
+# V19 [dry, amused]
+He sneezed, and nobody cheered.
+# V20 [triumphant]
+At 11:59, I hit ninety-nine.
+# === KIPP (Beat 10) ===
+# V21 [warm, happy]
+My sister stuck her tongue out, grinning.
+# V22 [tense, short]
+Then the clock struck midnight.
+# V23 [reading aloud, cold, slow]
+"They have found you."
+# === NOTIZEN (Aenderungen gegenueber 1_beats.md / 2_hook.md) ===
+# - Hook Variante B woertlich. Hook-Bild 7,9-10 s: Abzeichen bleibt bei 81 (2_hook.md sah 81 -> 82 vor), sonst passt Beat 9 nicht.
+# - Beat 9: "Fifty. Eighty-one. Past the mayor." statt "Fifty. Eighty." Damit sagt der Text dieselbe Zahl wie der Vorgriff (79 -> 81).
+# - Beat 3: Gag-Satz "Lost levels rained down like coins." ergaenzt (Beispiel-Gag aus 1_beats.md). Hutmann ohne Zeitangabe ("The man who vanished").
+# - Beat 4: Stoerung als "Then one red window appeared." (Check-Muster), "just for me" steckt im Bild und in "The gray man couldn't see it."
+# - Beat 6: Hut aufheben nur im Bild (kein eigener Satz). Beat 7: "Clang" nur SFX, die sinkende "1" nur im Bild.
+# - Beat 10: Gemaelde-Augen und "MAX"-Fenster nur im Bild, nicht gesprochen. Kein Tiko-Satz nach der Meldung: Schnitt auf Schwarz direkt nach "They have found you."

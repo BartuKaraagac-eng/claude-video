@@ -1,0 +1,68 @@
+# EP006 Teil 2 "The Weakest Human" - VO Tiko. V5 (13.12., Tempo-Ueberarbeitung): 90-95 % Sprechanteil, ~3 Woerter/Sprechsekunde,
+# KEINE x1,25-Beschleunigung mehr (sie hat die Sprechzeit auf 66 % gedrueckt). Eine Zeile = ein VO-Stueck (ID im #-Kommentar).
+# Bewusste Pausen nur: nach "Sixty-five." (Hoehepunkt) und vor dem Klick am Ende. Sonst Satz an Satz.
+# === HOOK E01-E04 ===
+# V01 [confident, matter-of-fact]
+In this town, hit level zero and you vanish.
+# V02 [deadpan]
+Nobody comes back to say where.
+# V03 [dry, a little scared]
+Well, it's here. And crowded.
+# V04 [tense, quick]
+But I wasn't zero.
+# V05 [tense, fast]
+Everyone else was. I ran.
+# === MUETZE F01-F03 ===
+# V06 [out of breath, quick]
+I tripped. My cap went flying.
+# V07 [sincere, a little confused]
+I said thanks. To a monster.
+# V08 [urgent]
+Then the ground tore open.
+# === RUECKKEHR R01-R05 ===
+# V09a [lively, relieved]
+I woke up by my controller.
+# V09b [uneasy]
+Then one blue window came back.
+# V09c [determined]
+Last time I skipped it. Not this time.
+# V10c [determined]
+I was done being dead last.
+# V10a [amazed]
+Midnight. Level two.
+# V10b [amazed, quick]
+Levels don't go up here. Mine did.
+# === MONTAGE M01-M08 ===
+# V11a [playful, quick]
+Day two: push-up forty-one. Face, meet carpet.
+# V11b [playful]
+Day three: rain, puddle, level five.
+# V11c [deadpan, funny]
+Day five: arms gone. My sister fed me. "One dollar."
+# V12a [smug]
+Day seven: thirteen. Finally beat the dog.
+# V12b [smug]
+Day twelve: twenty-eight. My sister's tongue went back in.
+# V12c [building]
+Day eighteen: forty. Adults started waving.
+# V13a [proud]
+Day twenty-four: fifty-two. Axel's shove became a pat.
+# V13b [proud, big]
+Day thirty. Sixty-five.
+# === GESELLSCHAFT C01-C03 ===
+# V14a [amused, a little dry]
+Kids who laughed at me saved me a seat.
+# V14b [flat]
+Axel ate alone.
+# === BUERGERMEISTER B01-B02 ===
+# V15a [uneasy, low]
+Then I noticed the mayor wasn't clapping.
+# V15b [uneasy]
+He sneezed. Nobody said "Bless you."
+# === KONTROLLRAUM K01-K03 ===
+# V16a [tense, low]
+Under town hall, screens tracked every level.
+# V16b [tense]
+One red line said "Anomaly." It was me.
+# V17 [cold, flat]
+He only had to change one number.

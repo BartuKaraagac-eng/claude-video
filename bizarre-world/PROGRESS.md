@@ -62,3 +62,21 @@
   rule line, ~4 s vs ~2 s shots. New: playbook/ (REGELN.md checklist, ideen/, hook/, erzaehltext/, storytelling/, bild/,
   referenzen/ANALYSE.md, check_script.py), agents .claude/agents/bw-{ideen,story,hook,erzaehltext,pruefer}.md, SERIES.md
   + make-episode skill point to the playbook. No view counts for the refs (vidIQ out of credits, sites blocked). Not committed.
+- 07.12 ~21:10 UTC: Voice post-processing PARKED by the user. ffmpeg/rubberband tests on EP004 V01-V07 (1.2x tempo, +4 st pitch;
+  variants C, C2 padded, C3 +2/+4 split, C4 compressor) all still crack at the start (user's ear). Cause is in the TTS take
+  itself: rough "In" onset, next word 2.3x louder. Nothing of this is wired into post.py. Voice stays Liam as delivered.
+  Measured reference voice for later: F0 ~191 Hz, ~3.0 words per speech second (playbook/erzaehltext/ERZAEHLTEXT.md).
+
+## 2026-12-12 – EP005 V4 (Final Polishing)
+- V3 gesichert (delivery_v3, shots_v3, code_v3). Fehlerliste aus dem V3-Render mit Zeitstempeln.
+- Straße mit Details (street5_v4b), Hook-Badge 2→1→0, S03 3/4-Winkel, Crowd-Badges am eigenen Kopf (Koch 22), S11-Übergänge geblendet.
+- 39–51 s: S17 C3 Nahe, S18 Swipe-Spur, S18B Mützen-Insert + Nahe, S20 näher, S21 Uhr-Insert + Grinsen. S23/S24/S25 Arme dezent.
+- SFX ausgedünnt. bw-qc: NEIN (Koch-Level) → 2 Nachprüfungen → JA. Voller Render, post, CHECK OK, deliver. Nichts committet.
+
+## 13.12.2026 – EP006 Tempo-Überarbeitung (Skript V5, nur Skript und VO-Timing)
+- Pausenanalyse Entwurf V4: 66 % Sprache, 4,6 W/s (x1,25), 21 s Pausen. Bericht: `episodes/ep006/writers/7_vo_timing.md`.
+- Skript V5: 185 Wörter, Platzhalter-VO mit Tempo 0,92 (2,99 W/s), 91 % Sprache, Pausen > 0,6 s nur nach „Sixty-five.“ und am Ende.
+- Neue VO-Anker in `episode.py`, Schnittliste für den Bild-Schritt; Shotlängen noch nicht geändert, kein Render.
+- Timing-Vorschau aus alten Entwurfs-Shots: `out/preview/EP006_timing_v5_nurStimme.mp4`.
+- Dauerhaft: `playbook/REGELN.md` Abschnitt I (Storytelling und Voiceover), C2/C7/F2 angepasst, Werkzeug `playbook/vo_luecken.py`, Skill Schritt 7.
+- Backups: `writers/4_skript_v4_vor_tempo.txt`, `writers/4_skript_elevenlabs_v4_vor_tempo.md`, `vo_v4_placeholder/`, `out/episode_v5_vor_tempo.py.txt`.

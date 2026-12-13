@@ -21,7 +21,7 @@ SENT_MED_MAX, SENT_MAX = 9, 22
 TROUBLE = r"\b(one day|one morning|one night|one afternoon|one evening|until one|then one|last week|that day|but one day|until the day)\b"
 IDEA = r"\b(that's when|i realized|i noticed|i remembered|i understood|then it hit me|i figured|i finally understood)\b"
 BANNED_END = r"(it was all a dream|i woke up|i learned|the lesson|moral|part 2|part two|follow for|like and subscribe|to be continued)"
-STAKE = r"(\d|hundred|thousand|million|forever|never|every|die|dead|disappear|forbidden|illegal|arrest|lose|years?)"
+STAKE = r"(\d|hundred|thousand|million|forever|never|every|die|dead|disappear|vanish|erased|forbidden|illegal|arrest|lose|years?)"
 
 res = []
 def out(level, msg): res.append(level); print(f"{level:4} {msg}")

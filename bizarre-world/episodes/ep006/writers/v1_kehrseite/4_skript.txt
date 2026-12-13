@@ -1,0 +1,93 @@
+# EP006 Teil 2 "The Weakest Human" - VO Tiko, eleven_v4 (Stimme Adam, Tempo x1.25 in der Nachbearbeitung). Ein Satz pro Zeile.
+# V2 (12.12., nach 5_pruefung.md). V1 liegt in 4_skript_v1.txt.
+# Regie-Tags stehen als #-Zeilen ueber jeder VO-Zeile (der Check ignoriert #-Zeilen). Beim Generieren den Tag vor den Text setzen.
+# Kein Fluestern in dieser Folge (keine Szene braucht es). Hook V01-V03 nie fluestern. Geraeusche (Klonk, Platsch, Glockenschlag) nur als SFX.
+# Hook-Bild (Beat 1, Vorgriff Rathausplatz): Abzeichen rollt 79 -> 80 -> 81 und ueberholt die 80 des Buergermeisters. Hoechstens 81,
+# damit Beat 9 ("Eighty-one. Past the mayor.") dasselbe Bild einloest. Frame 0 mit rotem Rempler (Mann am Laternenpfahl, 34 -> 33), passend zu V04.
+# === HOOK (Beat 1-2), Variante B ===
+# V01 [confident, matter-of-fact]
+In this town, levels only go down.
+Mine was level one.
+# V02 [deadpan]
+Hit zero, and you vanish.
+# V03 [amazed, a little breathless]
+So why is mine going up?
+# === REGEL-GAG (D2, ca. 8-11 s) ===
+# V04 [dry, quick]
+Bump a lamppost? Minus one.
+# === KEHRSEITE (Beat 3) ===
+# V05 [lively, quick]
+Last night, my level became a question mark.
+Then my floor swallowed me.
+I landed in an upside-down town.
+# V06 [uneasy, sincere]
+A vanished man stood there.
+Level zero. No hat.
+Dark shapes watched from afar.
+# === SCHULD (Beat 4) ===
+# V07 [tense]
+Then one red window appeared.
+# V08 [reading aloud, cold]
+"Pay your debt, or stay here."
+# V09 [tense, fast]
+A hundred sit-ups, a hundred push-ups, five kilometers.
+He couldn't see it.
+# === ESKALATION + MECHANIK (Beat 5) ===
+# V10 [urgent, fast]
+Then a clock grew legs and chased me.
+I owed five kilometers. I ran fifty.
+# V11 [reading aloud, surprised]
+"Overpaid. Plus nine."
+# V12 [amazed, then confident]
+My question mark became a ten.
+Only goes down? Not if you pay extra.
+# === RUECKKEHR (Beat 6) ===
+# V13 [lively, warm]
+At sunrise, I landed next to the vanished man's hat.
+My dog stopped looking smug.
+# V14 [excited, high-pitched]
+My sister gasped, "Your number moved!"
+# === SCHULE (Beat 7) ===
+# V15 [confident, playful]
+At school, a level-fifty bully shoved me.
+I didn't move.
+A new window: more push-ups.
+He threw milk. I was already down, doing them.
+# V16 [deadpan]
+He slipped into his own locker.
+Fifty became forty-nine.
+Me? Twenty-five.
+# === ENTDECKUNG (Beat 8) ===
+# V17 [curious, then realizing]
+Then I noticed something strange.
+Nobody else sees my windows.
+So nobody pays extra.
+# === AUFSTIEG (Beat 9) ===
+# V18 [determined, energetic]
+Except me.
+I paid extra on purpose.
+Laps through town, dog beside me.
+Eighty-one. Past the mayor.
+# V19 [dry, amused]
+He sneezed, and nobody cheered.
+# V20 [triumphant]
+One minute to midnight. Ninety-nine.
+# === KIPP (Beat 10) ===
+# V21 [warm, happy]
+My sister stuck her tongue out, grinning.
+# V22 [tense, short]
+Midnight.
+# PAUSE mindestens 0,6 s Stille (nur Glockenschlag als SFX), dann V23. Nach V23 Schnitt auf Schwarz ohne Nachhall.
+# V23 [reading aloud, cold, slow]
+"They have found you."
+# === NOTIZEN (Aenderungen gegenueber 1_beats.md / 2_hook.md / V1) ===
+# - Hook Variante B, einzige Aenderung: "Mine was level one." (statt "Mine was one."). Hook-Bild bleibt bei 81 (2_hook.md sah 81 -> 82 vor).
+# - D2: neuer Regel-Gag V04 (Laternenpfahl, minus eins) direkt nach dem Hook. Frame 0 zeigt den Rempler (aus Hook-Variante C).
+# - Beat 3: "?" jetzt eingefuehrt (V05). Saat fuer "They" im Text: "Dark shapes watched from afar." Muenz-Gag und "Every clock said midnight" nur noch im Bild (Laenge).
+# - Beat 4: "Or stay" geklaert als "or stay here", der Mann ohne Hut steht als Beispiel dafuer.
+# - Beat 6: Hut mit Rueckbezug ("the vanished man's hat"), Ausspucken am Bordstein nur im Bild; Loeffel nur im Bild, Zitat der Schwester mit "gasped".
+# - Beat 7: Rolle "a level-fifty bully" statt "Axel", ohne Teil-1-Bezuege ("same shove/milk" raus). Neue Tagesaufgabe gesagt: "A new window: more push-ups."
+# - Beat 8: gestrafft, "That's why it only goes down." gestrichen (steht schon in V12, Bild: Schulhof mit fallenden Zahlen).
+# - Beat 9: "Except me. I paid extra on purpose." (D3). Schwester zaehlt nur im Bild, "Fifty." gestrichen. "One minute to midnight. Ninety-nine." statt "At 11:59".
+# - Beat 10: "Then the clock struck midnight." -> "Midnight." (Glockenschlag als SFX). Gemaelde-Augen und "MAX" nur im Bild. 0,6 s Stille vor "They have found you.", kein Tiko-Satz danach.
+# - Nicht von mir geaendert: 1_beats.md (Zahlen 25/27 in Beat 1, 2, 9 muessen auf 79/80/81 angeglichen werden, Vorschlag 12 aus 5_pruefung.md).

@@ -1,0 +1,14 @@
+EP006 Teil 2 (Neufassung V3, 12.12.) - Check des Erzaehltexts (wirklich gelaufen)
+Befehl: python3 playbook/check_script.py episodes/ep006/writers/4_skript.txt --seconds 72
+Ergebnis: 0 FAIL, 0 WARN, 8 PASS (201 Woerter, 168 wpm bei 72 s)
+- Regelzeile PASS ("In this town, hit level zero and you vanish."), Zahl/Gefahr vorn PASS
+- Tempo 168 wpm (>= 140) PASS, Satzmedian 4 PASS (Check-Grenze 4-9; REGELN C3 will 5-8, die Montage mit Tag-Zahlen drueckt den Median)
+- Stoerung ("Then one blue window") bei 25 % PASS, Entdeckung ("Then I noticed") bei 83 % PASS (knapp unter 85 %)
+- 3 Zitate PASS ("One dollar.", "Bless you.", "Anomaly."), letzter Satz "He only had to change one number." (7 Woerter) PASS
+Hinweise (ehrlich):
+- Wortzahl 201 liegt 1 Wort ueber dem Wunsch 180-200. Kuerzung bei Bedarf: "The dog held my feet." (-5).
+- Zeiten sind gerechnet (3 Woerter/s nach x1,25), nicht gemessen. Keine Stimme erzeugt, Aussprache ungeprueft.
+- Hook V01-V04 woertlich aus 2_hook.md Variante C. Anschluss gekuerzt auf "All zeros. I ran." (4 Woerter), fertig bei ca. 11,0 s.
+- Kobold-Moment: ca. 1,5 s ohne VO (bewusste Pause, C2 erlaubt 1-2). Zweite Luecke ca. 1,2 s bei Tag 18.
+- Keine verbotenen Begriffe (Solo Leveling, Shadow Monarch, Daily Quest, Penalty Zone, Arise, bizarre, quest, Marken) - per grep geprueft.
+- Der Check prueft nur Text-Regeln, nicht Ton/Floskeln; D1 (110-140 s) gilt hier nicht, Nutzer-Vorgabe 65-75 s.

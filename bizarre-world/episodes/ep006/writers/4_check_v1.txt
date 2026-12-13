@@ -1,0 +1,22 @@
+EP006 Teil 2 - Check des Erzaehltexts (wirklich gelaufen, 12.12.2026)
+Befehl: python3 playbook/check_script.py episodes/ep006/writers/4_skript.txt --seconds 82
+
+PASS rule line: 'In this town, levels only go down.'
+PASS stake/number in the first 15 % (cost, count or danger)
+PASS 240 words in 82 s = 176 wpm (refs median 155, min 140)
+PASS median sentence 5 words (refs 5-8; under 4 sounds choppy, over 9 drags)
+PASS trouble line ('One day...') at 22 %
+PASS idea line ('That's when I realized...') at 71 %
+PASS 4 quoted lines (refs: 2-5 short quotes, read by the narrator)
+PASS last line: '"They have found you."'
+
+SUMMARY: 0 FAIL, 0 WARN, 8 PASS
+
+Hinweise (ehrlich):
+- 240 Woerter, 23 VO-Zeilen (V01-V23), ca. 1.340 Zeichen Text, mit Tags ca. 1.800 Zeichen.
+- 176 wpm bei 82 s liegt ueber dem Referenz-Median (155), aber in der Referenz-Spanne (143-210). Geschaetzt (nicht gemessen):
+  Adam ca. 2,6-2,7 Woerter/s, mit x1.25 ca. 3,3 W/s -> ca. 72-74 s Sprechzeit, Sprechanteil ca. 88-90 %. Wenig Luft fuer Pausen;
+  wenn der Take laenger wird, zuerst "Lost levels rained down like coins." oder "Gray." streichen.
+- Erste Fassung hatte 1 WARN (Stoerung bei 19-20 %). Behoben durch den Gag-Satz in Beat 3 und kleine Kuerzungen danach.
+- Keine Begriffe der Vorlage (Shadow Monarch, Solo Leveling, Daily Quest, Penalty Zone, Arise), kein "bizarre", kein Fluestern.
+- Aussprache und echte Dauer ungeprueft (keine Stimme erzeugt).

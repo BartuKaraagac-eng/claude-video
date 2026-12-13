@@ -129,12 +129,12 @@ def window(img, title, lines, centre, k, style="blue", width=820, size=44):
 
 
 @_bgr
-def badge(img, cam, head_world, level, gold=False, lift=1.6, size=48, alpha=1.0):
+def badge(img, cam, head_world, level, gold=False, lift=1.6, size=48, alpha=1.0, style=None):
     """Level badge above a head. head_world: top of the head (world); lift: world units above it."""
     (x, y), z = cam.world_to_screen(np.asarray(head_world, float) + np.array([0.0, lift, 0.0]))
     if z <= 0.2 or alpha <= 0:
         return img
-    S = STYLES["gold" if gold else "blue"]
+    S = STYLES[style or ("gold" if gold else "blue")]
     H, W = img.shape[:2]
     f = font(size)
     txt = f"Lv.{level}"

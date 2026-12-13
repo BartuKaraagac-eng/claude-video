@@ -19,7 +19,8 @@ import cast_ext                              # noqa: E402,F401  (12 archetype fi
 import r3d2                                  # noqa: E402
 import sets3                                 # noqa: E402
 import sets_ep as SE                         # noqa: E402
-import gesture as G                          # noqa: E402
+import gesture as G
+import motion as M                          # noqa: E402
 import tiko_anim as TA                       # noqa: E402
 import cam_director as CD                    # noqa: E402
 from core import Shot, Cam, Mt, My, Mx, Mz, Ms, ease, clamp01, key, FPS, W, H  # noqa: E402,F401
@@ -82,7 +83,11 @@ def simple(t, faces, x=0.0, z=0.0, yaw=0.0, y=0.0, **kw):
     """Plain minifig pose (short figures / seated / extras): only real minifig joints."""
     face, face2, fw = G.face_at(faces, t)
     p = core.pose(t=t, x=x, y=y, z=z, yaw=yaw, face=face, face2=face2, fw=fw, **kw)
-    core.idle(p, t, seed=int(abs(x * 7 + z * 3)) % 7, amt=0.6)   # deterministic across workers
+    # V12: coordinated breathing + weight shift (no sines); glances come from DShot.actors (persona of the figure)
+    free = not p.get("sit") and not (p.get("hold_r") or p.get("hold_l"))
+    M.life(p, t, "default", seed=int(abs(x * 7 + z * 3)) % 7, amt=0.6, glances=False, whole=True,
+           arms=tuple(a for a in ("ra", "la") if free and abs(p.get(a, 0)) < 15), body=not (p.get("hold_r") or p.get("hold_l")))
+    p["_idle"] = True
     return p
 
 
@@ -688,17 +693,17 @@ def _actors_lively(self, t):
     out = []
     for f, p in self.cast(t):
         p = dict(p)
-        # V10: character-specific additive idle; authored prop contacts, locomotion and frozen poses stay untouched
-        if not p.get("still") and not p.get("hold_r") and not p.get("hold_l") and not p.get("_gait"):
-            seed = fig_seed(f.name)
-            amt = p.get("life", 1.0) * (0.28 if f is TIKO else 0.45 if f is GRANDMA else 0.65)
-            p["hy"] = p.get("hy", 0.) + amt * 4 * _hold(t, seed, 2.3)
-            p["hpitch"] = p.get("hpitch", 0.) + amt * 2 * _hold(t, seed + 3, 1.9)
-            p["hroll"] = p.get("hroll", 0.) + amt * 1.8 * _hold(t, seed + 5, 2.7)
-            if not p.get("planted_knees") and not p.get("sit") and abs(p.get("rl", 0)) + abs(p.get("ll", 0)) < 3:
-                for arm, phase in (("ra", 0), ("la", 1.7)):
-                    if abs(p.get(arm, 0)) < 15:
-                        p[arm] = p.get(arm, 0) + amt * 3 * math.sin(t * 1.6 + seed + phase)
+        # V12: one coordinated life layer per character (motion.life + motion.PERSONAS) instead of independent head holds
+        # and sine arm sway; Act poses bring their own (_life); authored prop contacts, locomotion and frozen poses stay
+        # holding a prop: only head and eyes live (the hand stays on the prop); arms sway only when they hang free
+        # (standing, not seated / kneeling, legs at rest, arm below 15 deg) - authored and resting arms stay put
+        if not p.get("still") and not p.get("_gait") and not p.get("_life"):
+            holds = bool(p.get("hold_r") or p.get("hold_l"))
+            free = (not holds and not p.get("planted_knees") and not p.get("sit")
+                    and abs(p.get("rl", 0)) + abs(p.get("ll", 0)) < 3)
+            arms = tuple(a for a in ("ra", "la") if free and abs(p.get(a, 0)) < 15)
+            M.life(p, t, M.persona_of(f), seed=fig_seed(f.name), amt=p.get("life", 1.0), breath=not p.get("_idle"),
+                   arms=arms, body=not holds)
         out.append((f, p))
     return out
 

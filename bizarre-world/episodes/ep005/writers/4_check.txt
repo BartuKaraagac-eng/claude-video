@@ -1,0 +1,13 @@
+EP005 Teil 1 - Check des Erzähltexts (wirklich gelaufen)
+Befehl: python3 playbook/check_script.py episodes/ep005/writers/4_skript.txt --seconds 80
+Ergebnis: 0 FAIL, 0 WARN, 8 PASS (197 Woerter, 148 wpm bei 80 s)
+- Regelzeile PASS, Zahl/Gefahr vorn PASS, Tempo 148 wpm (>=140) PASS, Satzmedian 5 PASS
+- Stoerung ("That day") bei 39 % PASS, Entdeckung ("I noticed") bei 56 % PASS, 4 Zitate PASS
+- Letzter Satz: "I had exactly one level left." PASS (kein verbotenes Ende)
+Hinweise (ehrlich):
+- Ohne --seconds meldet der Check nur WARN beim Tempo; mit 75 s waeren es 158 wpm, mit 85 s 139 wpm (FAIL). 85 s Bild braucht >= 198 Woerter.
+- Die Regie-Tags stehen als #-Zeilen im Skript (der Check wuerde Inline-Tags als Text zaehlen und die Regelzeile als FAIL melden). Beim Generieren Tags vor die VO-Zeile setzen; Hook nie fluestern.
+- Hook-Zeilen 1-3 (V01-V03) unveraendert aus 2_hook.md; V03 "Mine is level one. Guess who's next?" gesetzt.
+- Cliffhanger-Meldung im Wortlaut aus 2_hook.md: "TIME IS UP. YOUR DEBT IS DUE. WE ARE COLLECTING."
+- Wortzahl liegt bei 197 statt der gewuenschten 165-200 am oberen Rand (Minimum fuer 80 s bei check: 187). Tempo-Pruefung ist nur 'wpm', nicht die echte Sprechdauer; Aussprache und echte Dauer sind ungeprueft (keine Stimme erzeugt).
+- Keine Begriffe aus fremden Werken verwendet.

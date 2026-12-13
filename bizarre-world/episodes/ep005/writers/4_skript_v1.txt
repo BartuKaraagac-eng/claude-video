@@ -1,0 +1,38 @@
+# EP005 Teil 1 "The Weakest Human" - VO Tiko, eleven_v4. Ein Satz pro Zeile. Tags stehen als #-Zeilen ueber dem Block (der Check ignoriert #-Zeilen).
+# Regie-Tags, die beim Generieren vor die jeweilige VO-Zeile gesetzt werden. Hook V01-V03 NIE fluestern.
+# HOOK  V01 [confident, matter-of-fact] | V02 [deadpan] | V03 [dry, a little scared]
+In this town, everyone is born with a level.
+It only goes down.
+Hit zero, and you vanish.
+Mine is level one.
+Guess who's next?
+# WELT  V04 [confident, playful] | V05 [amused] | V06 [dry, quick] | V07 [deadpan, then a small sigh]
+The higher your level, the more people love you.
+Our mayor is level eighty.
+When he sneezes, the whole square cheers, "Bless you!"
+My sister is level twenty-seven.
+Even my dog is level twelve.
+He knows it.
+Me? The weakest human in town.
+# AXEL  V08 [dry] | V09 [tense, clipped] | V10 [sad, sincere]
+Then there's Axel, level fifty, green jacket, big grin.
+That day, he started with a shove. Thud!
+Then a carton of milk, right over my head. Splash!
+Then the locker. Slam!
+"Nice level, loser."
+Nobody helps a level one.
+# QUEST  V11 [hushed but clear, curious] | V12 [tense] | V13 [playful, careless]
+In the dark, I noticed a blue glow.
+"One hundred sit-ups, one hundred push-ups, five kilometers. Deadline: midnight."
+I swiped it away like an ad.
+I had games to play.
+# IGNORIEREN  V14 [lively] | V15 [confident, smug]
+My dog whined. I pushed him off.
+At 11:59, I grinned. What's the worst that could happen?
+# CLIFFHANGER  V16 [tense, short] | V17 [urgent] | V18 [quiet, sincere]
+Midnight. Darkness.
+A red window appeared.
+"TIME IS UP. YOUR DEBT IS DUE. WE ARE COLLECTING."
+My badge flipped from one to a question mark.
+The floor opened. My dog bit my hoodie, and I fell anyway.
+I had exactly one level left.

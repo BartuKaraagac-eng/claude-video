@@ -1,0 +1,61 @@
+# EP006 Teil 2 "The Weakest Human" - VO Tiko. V6 (13.12.): erzaehlt wie einem Freund, nicht wie ein Trailer.
+# Laengere und kuerzere Saetze gemischt, Uebergaenge in der Sprache, Humor aus der Situation. Kein Nies-Witz mehr.
+# Tempo ~3 Woerter/Sprechsekunde, keine x1,25-Beschleunigung. Eine Zeile = ein VO-Stueck (ID im #-Kommentar).
+# Bewusste Pausen nur: nach "sixty-five" (Hoehepunkt) und vor dem Klick am Ende. Sonst Satz an Satz.
+# === HOOK E01-E04 ===
+# V01 [confident, matter-of-fact]
+In this town, hit level zero and you vanish.
+# V02 [casual, a bit dark]
+Nobody comes back to say where.
+# V03 [dry]
+Turns out they all end up here, and it's packed.
+# V04 [nervous, quick]
+I wasn't zero, but everyone around me was.
+# V05 [quick]
+So I ran.
+# === MUETZE F01-F03 ===
+# V06 [out of breath]
+I tripped, and my cap went flying.
+# V07 [a little embarrassed]
+One of them brought it back, and I actually thanked it.
+# V08 [urgent]
+Then the ground tore open.
+# === RUECKKEHR R01-R05 ===
+# V09a [relieved, quick]
+I woke up next to my controller,
+# V09b [uneasy]
+and that blue window was back.
+# V09c [determined]
+Last time I ignored it, I fell. Not this time.
+# V10a [amazed]
+At midnight, I went up to level two.
+# V10b [amazed, quiet pride]
+Nobody's level goes up here, but mine just did.
+# === MONTAGE M01-M08 ===
+# V11a [honest, tired]
+That first week was brutal.
+# V11c [amused]
+By day five, my sister was spoon-feeding me. "A dollar a bite," she said.
+# V12a [growing confidence]
+But by day seven, I'd passed the dog,
+# V12b [amused]
+and my sister stopped making faces.
+# V12c [warm]
+Even the mailman waved,
+# V13a [proud]
+and Axel's shoves turned into pats.
+# V13b [proud, big]
+On day thirty, my badge said sixty-five.
+# === GESELLSCHAFT C01-C03 ===
+# V14a [warm, a little dry]
+Kids who laughed at me saved me a seat. Axel ate alone.
+# === BUERGERMEISTER B01-B02 ===
+# V15a [uneasy, low]
+Then I noticed the mayor wasn't clapping.
+# === KONTROLLRAUM K01-K03 ===
+# V16a [low, serious]
+Later I found out a room under town hall tracks every level,
+# V16b [tense]
+and mine was the red one.
+# V17 [cold, flat]
+And the mayor only had to change one number.

@@ -6,8 +6,11 @@
 - Vergleich mit EP003 und EP004 (`vo/words.json`) und mit dem Leitfaden von ViewGum (30 Transkripte, CC BY 4.0, github.com/viewgum/in-this-town-story-skill).
 
 **Grenzen der Analyse:**
-- Für die Referenzen gibt es **keine Aufrufzahlen**, denn vidIQ hatte keine Credits und TikTok sowie Blogs sind aus dem Container gesperrt.
-- Die „Flop“-Seite sind deshalb **die eigenen 3 veröffentlichten Folgen** (EP002–EP004 mit wenig Reichweite) und die Fehlerbilder aus den Leitfäden.
+- **Reichweite (Angabe des Nutzers, 07.12.2026):** Alle 15 Referenzen haben **über 1 Mio. Aufrufe**, einige mehrere 100.000 Likes. Genaue Zahlen je Video fehlen.
+- **Eigene Folgen:** YouTube Shorts im Schnitt **1.300–1.800 Aufrufe, 12–20 Likes** (Like-Quote ≈ 1 %). TikTok (die letzten beiden Folgen): **≈ 200 Aufrufe, ≈ 21 Likes** (Quote ≈ 10 %, sehr kleine Stichprobe).
+- Die „Flop“-Seite sind deshalb **die eigenen 3 veröffentlichten Folgen** (EP002–EP004) und die Fehlerbilder aus den Leitfäden.
+- **TikTok Studio, ein eigenes Video (#animation #lego #storytime, Screenshot 07.12. 17:07):** 981 Aufrufe in den ersten 3 Stunden, 356 „Engaged Views“, **38,0 % bis zum Ende angesehen, 62,0 % weggewischt**, 0 neue Follower, 0 Hype-Punkte. Bindungskurve noch nicht verfügbar (bis zu 2 Tage). Laufzeit und Folge nicht angegeben.
+- **Grenze:** Es sind nur Gewinner-Videos ausgewertet (Survivorship Bias). Die Merkmale sind bei allen Gewinnern vorhanden, aber nicht bewiesen als Ursache. Zwischen den 15 lässt sich nichts ranken, weil alle über 1 Mio. liegen. Kontoalter, Followerzahl, Posting-Rhythmus und Titel sind nicht erfasst.
 - Die vollen Transkripte liegen lokal in `referenzen/transkripte/`. Sie sind nicht im Git, weil es fremde Texte sind.
 
 ## 1. Messwerte
@@ -81,3 +84,21 @@
 - Lautwörter und Ausrufe („BOOM!“, „Stop right there!“): 10 von 15.
 - Kurze, wörtlich zitierte Rufe, gelesen vom Erzähler: 14 von 15.
 - Cliffhanger oder offenes letztes Bild: 8 von 15. Ein „part 2“ wird nie angekündigt.
+
+## 5. Bildvergleich R01–R15 gegen EP005 V2 (11.12.2026, Kontaktbögen 1 Bild / 2 s, `ref_sheets.sh`)
+
+Was **alle oder fast alle** Referenzen im Bild haben und EP005 noch fehlt oder schwächer ist:
+
+| # | Referenzen | EP005 V2 | Maßnahme |
+|---|---|---|---|
+| 1 | **Welt ist voll:** Skyline oder Berge im Hintergrund, Himmel mit Wolken, Fassaden in vielen Farben mit Fenstern, Schildern, Markisen, Bäume, Laternen, Autos (R01, R05, R08, R14, R15) | Straße mit gleichförmigen hellen Wänden, leerer Himmel, wenig Tiefe | Hintergrund-Skyline, bunte Fassaden mit Details, Laternen, Wolken |
+| 2 | **Innenräume bewohnt:** Lampen mit warmem Licht, Regale, Teppiche, Bilder, Fenster mit Außenwelt (R02, R12, R13) | Zimmer und Flur geometrisch, eine Lichtfarbe | Lampe mit Lichtkegel, Regal, Teppich, Fensterblick, mehr Materialien |
+| 3 | **Licht erzählt:** Tag bei der Regel, Abendrot oder Orange bei der Störung (R01 ab 54 s, R12, R15), blaue Nacht im Geheimnis, Rot bei Gefahr (R04, R02) | Tag, dann Nacht-Blau und Rot; Heimweg im gleichen Mittagslicht | Heimweg im Abendlicht, Übergang Tag → Abend → Nacht |
+| 4 | **Untertitel:** genau **ein Wort**, gelb, dicke dunkle Kontur, Bildmitte, Schlüsselwörter größer (15 von 15) | 2–3 Wörter, weiß, Farbwörter | ein Wort, gelb, Schlüsselwörter größer und farbig |
+| 5 | **Inserts groß:** Uhr, Handy-Kontostand, Kalender, Schlüssel, Buchseite füllen das Bild (R02, R07, R09, R11, R12, R14) | Uhr 23:59 klein auf dem Nachttisch | Inserts bildfüllend (Uhr 23:59 → 00:00, Quest-Fenster) |
+| 6 | **Gefühl = Gesicht bildfüllend,** oft mit Tränen, großen Augen, Schweiß; Reaktionen über Blicke, nicht über Arme (R04, R11, R12, R13) | Gefühl oft in der Halbtotale mit Armgeste | Großaufnahmen an Gefühlsbeats, Arme ruhig, Augen spielen |
+| 7 | **Kamera fliegt:** Luftaufnahmen, Untersicht auf Monster und Autoritäten, schnelle Fahrten (alle) | besser seit V2, Monster-Szene kurz | Monster länger, Untersicht |
+| 8 | **Ende:** letztes Bild steht kurz, oft Texttafel (R03 „FRIDAY: MONSTER RAIN.“) | harter Schluss | Blende in eine Texttafel (Nutzerwunsch: „Part 2“) |
+| 9 | **Körpersprache zurückhaltend:** Figuren stehen meist ruhig, die Welt bewegt sich; große Gesten nur bei Pointen | viele ausgeprägte Armposen | Gesten halbieren, Blicke und Kopf statt Arme |
+
+Gleich gut wie die Referenzen: Schnittrhythmus (Ø 2,3 s), Zahlen als Objekte (Lv-Abzeichen), System-Fenster als Texttafel, Cliffhanger.

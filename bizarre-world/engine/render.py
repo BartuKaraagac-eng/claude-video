@@ -46,7 +46,7 @@ def render_shot(sid, procs=4):
     from core import FPS
     sh = shots.SHOTS[sid]
     n = int(round(sh.dur * FPS))
-    OUT, TMP = paths.out_dir("shots"), paths.out_dir("tmp")
+    OUT, TMP = paths.shots_dir(), paths.out_dir("tmp")
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(TMP, exist_ok=True)
     step = (n + procs - 1) // procs
@@ -66,7 +66,7 @@ def render_shot(sid, procs=4):
         got = count_frames(tmp_out)
         if got != n:
             raise RuntimeError(f"{sid}: expected {n} frames, the joined file has {got} - old shot file kept")
-        os.replace(tmp_out, out)                      # atomic: out/shots/<id>.mp4 is either the old or the complete new shot
+        os.replace(tmp_out, out)                      # atomic: out/shots(_draft)/<id>.mp4 is either the old or the complete new shot
     finally:
         for p in [j[3] for j in jobs] + [lst, tmp_out]:
             if os.path.exists(p):

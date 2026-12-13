@@ -867,6 +867,14 @@ def render(sc, cam, L, sky_fn=None, shadow_center=None, freeze=0.0, colored=(), 
     if L.fog_k > 0:
         fg = 1 - np.exp(-np.maximum(s - 25, 0) * L.fog_k)
         col = col * (1 - fg[:, None]) + L.fog * fg[:, None]
+    # optional contour light for chosen owners (L.edge = (owners, rgb, strength)): a fresnel edge that stays
+    # readable through fog, so dark creatures separate from dark rock (EP006). Off unless a Light sets it.
+    edge = getattr(L, "edge", None)
+    for eg in ([edge] if edge and isinstance(edge[0], tuple) and isinstance(edge[0][0], str) else (edge or [])):
+        own_e = np.array([o in eg[0] for o in owners], bool)[prim]       # one entry or a list of (owners, rgb, k)
+        if own_e.any():
+            rimk = (1 - ndv[own_e]) ** 2.6 * (0.35 + 0.65 * ndr[own_e]) * eg[2]
+            col[own_e] += np.array(eg[1], np.float32) * rimk[:, None]
     # self-lit surfaces ignore lights, AO and fog (V10)
     emit = mat == MAT_EMIT
     if emit.any():
@@ -912,7 +920,8 @@ def render(sc, cam, L, sky_fn=None, shadow_center=None, freeze=0.0, colored=(), 
     m = np.clip(m * 1.6, 0, 1)
     o8 = (o8 * (1 - m) + bl * m).astype(np.uint8)
     # vignette
-    if not hasattr(render, "_vig"):
+    if getattr(render, "_vig_size", None) != (W, H):     # cached per size (draft renders use a smaller image)
+        render._vig_size = (W, H)
         vy, vx = np.mgrid[0:H, 0:W]
         render._vig = (1 - 0.28 * np.clip(((vx - W / 2) ** 2 / (W * 0.7) ** 2 + (vy - H / 2) ** 2 / (H * 0.62) ** 2) - 0.25, 0, 1))[..., None].astype(np.float32)
     o8 = (o8 * render._vig).astype(np.uint8)

@@ -1,0 +1,63 @@
+# EP006 Teil 2 "The Weakest Human" - VO Tiko, eleven_v4, Stimme Adam, danach x1.25 beschleunigt. Ein Satz pro Zeile.
+# V3 (12.12., Neufassung nach Nutzer-Brief 0_idee.md, Beats 1_beats.md, Hook Variante C). Alte Fassung: v1_kehrseite/.
+# Regie-Tags stehen als #-Zeilen ueber jeder VO-Zeile (der Check ignoriert #-Zeilen). Beim Generieren den Tag vor den Text setzen.
+# Kein Fluestern, kein [whispers], keine "..." im Satz. Hook V01-V04 nie fluestern. Drache, Kalender, Level-Ding, Klick nur als SFX.
+# === HOOK (Beat 1-3, 0-11,1 s, Bild E01-E04 fertig) ===
+# V01 [confident, matter-of-fact]  (E01, 0,0-3,0 s)
+In this town, hit level zero and you vanish.
+# V02 [deadpan]  (E02 Drache, 3,0-5,0 s)
+Nobody comes back to say where.
+# V03 [dry, a little scared]  (E03 Kletterer, 5,1-7,1 s)
+Well, it's here. And it's crowded.
+# V04 [tense, quick]  (E04 Grossaufnahme, 7,1-9,8 s)
+But I wasn't zero. So what am I?
+# V05 [tense, fast]  (E04 Null-Abzeichen, dann Sprint, 9,8-11,1 s)
+All zeros. I ran.
+# === MUETZE (Beat 4, 11,1-18,5 s) ===
+# V06 [out of breath, quick]  (Stolpern, Muetze fliegt)
+I tripped. My cap flew off.
+# --- STILLE ca. 1,5 s: Kobold bringt die Muetze, legt den Kopf schief. Keine VO. ---
+# V07 [sincere, a little confused]  (Tiko nimmt die Muetze)
+I said thanks. To a monster.
+# V08 [urgent]  (Riss unter Tiko)
+Then the ground tore open.
+# === RUECKKEHR + ENTSCHLUSS (Beat 5, 18,5-31 s) ===
+# V09 [lively, curious]  (Teppich, Controller, blaues Fenster)
+I landed by my controller.
+Then one blue window came back.
+Skip it, you fall.
+This time, I didn't.
+# V10 [amazed, then determined]  (Mitternacht 1 -> 2, Grossaufnahme)
+Midnight. Level two.
+Levels don't go up here. Mine just did.
+I was done being dead last.
+# === MONTAGE 30 TAGE (Beat 6, 31-52,5 s) ===
+# V11 [playful, quick]  (Tag 2, Tag 3, Tag 5)
+Day two: push-up forty-one. Face, meet carpet.
+Still two.
+Day three, I slipped in a puddle. Five.
+Day five, I couldn't lift a spoon.
+My sister fed me. "One dollar."
+# V12 [confident, building]  (Hund, Tag 7, Tag 12; Tag 18 ohne VO, nur Musik-Hit)
+The dog held my feet.
+Day seven: thirteen. Now the dog knows it.
+Day twelve: twenty-eight. My sister's tongue went back in.
+# V13 [smug, then proud]  (Tag 24, Tag 30 Huegel)
+Day twenty-four: fifty-two. Axel's shove turned into a pat.
+Day thirty. Sixty-five.
+# === GESELLSCHAFT (Beat 7, 52,5-59,5 s) ===
+# V14 [amused, a little dry]  (Kantine, Splitscreen Tag 1/Tag 30, Axel allein)
+Kids who laughed at me saved me a seat.
+Same cap. Same hoodie.
+Axel ate alone.
+# === BUERGERMEISTER (Beat 8, 59,5-63,5 s) ===
+# V15 [uneasy, low]  (Balkon, Niesen, Tuer)
+Then I noticed the mayor wasn't clapping.
+He sneezed. Nobody said "Bless you."
+# === KONTROLLRAUM + CLIFFHANGER (Beat 9-10, 63,5-72,5 s) ===
+# V16 [tense, low]  (Aufzug, Bildschirmwand, rote Zeile)
+Under town hall: a room full of levels.
+One red line said "Anomaly."
+That's me.
+# V17 [cold, flat]  (Tastatur 65 -> 0, CONFIRM?, Klick, Schwarzblende)
+He only had to change one number.

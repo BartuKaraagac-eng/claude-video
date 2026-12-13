@@ -5,10 +5,11 @@
   python3 bw.py ep003 timeline                 shot list with start/duration, total length, VO lines vs their windows
   python3 bw.py ep003 vo-import lines.json     save generated VO (mp3 + word timings) into episodes/ep003/vo
   python3 bw.py ep003 sheet out.jpg [S01:0.5 ...|all]   preview contact sheet (the producer approves this)
-  python3 bw.py ep003 render [S01 S02 ...|all] [--procs 4]
+  python3 bw.py ep003 render [S01 S02 ...|all] [--procs 4] [--draft 0.5]   (--draft: low-res test render -> out/shots_draft/)
   python3 bw.py ep003 post [out_dir]           VO placement, SFX, ambience, music, mix, captions, final MP4s
   python3 bw.py ep003 motion-qc [S01 ...]      QC before rendering: head twitch, head whips, elbow range (V10.1)
   python3 bw.py ep003 vo-qc                    VO QC before export: whisper, monotone, artificial pauses, rate, level
+  python3 bw.py ep003 qc-sheet                 QC contact sheets from the rendered (draft) shots -> out/qc/ (for agent bw-qc)
   python3 bw.py ep003 check                    QC: frame counts, VO coverage, final length, loudness
   python3 bw.py ep003 deliver <dir>            copy finished files (+ contact sheet) into a delivery folder
 """
@@ -101,7 +102,7 @@ def cmd_check():
     for sid in shots.ORDER:
         want = round(shots.SHOTS[sid].dur * FPS)
         total += want
-        f = paths.out_dir("shots", sid + ".mp4")
+        f = paths.shots_dir(sid + ".mp4")
         got = frames(f) if os.path.exists(f) else None
         if got != want:
             ok = False
@@ -170,6 +171,38 @@ def cmd_deliver(dst):
     print(f"delivered to {dst}")
 
 
+
+def cmd_qc_sheet():
+    """Contact sheets of the rendered shots for the bw-qc agent: first 3 s every 0.25 s, then every 0.5 s, time stamped."""
+    import shots
+    qc = paths.out_dir("qc")
+    os.makedirs(qc, exist_ok=True)
+    lst = os.path.join(qc, "list.txt")
+    d = paths.out_dir("shots_draft")                 # QC looks at the draft renders when they are complete
+    if not all(os.path.exists(os.path.join(d, s + ".mp4")) for s in shots.ORDER):
+        d = paths.out_dir("shots")
+    print(f"qc-sheet from {d}")
+    with open(lst, "w") as f:
+        for sid in shots.ORDER:
+            f.write(f"file '{os.path.join(d, sid + '.mp4')}'\n")
+    cut = os.path.join(qc, "cut.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", cut], check=True)
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", cut],
+                               capture_output=True, text=True).stdout)
+    font = os.path.join(paths.FONT_DIR, "DejaVuSans-Bold.ttf")
+    stamp = f"drawtext=fontfile={font}:text='%{{pts\\:flt}}s':x=12:y=h-60:fontsize=44:fontcolor=white:box=1:boxcolor=black@0.6"
+    jobs = [("1_first3s", 0.0, min(3.0, dur), 4, "6x2")]
+    t, k = 3.0, 2
+    while t < dur - 0.01:
+        jobs.append((f"{k}_{t:04.1f}s", t, min(dur, t + 6.0), 2, "6x2"))
+        t += 6.0
+        k += 1
+    for name, a, b, fps, tile in jobs:
+        out = os.path.join(qc, name + ".jpg")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-to", f"{b}", "-i", cut, "-vf",
+                        f"setpts=PTS+{a}/TB,tpad=stop_mode=clone:stop_duration=0.5,fps={fps},{stamp},scale=270:-1,tile={tile}", "-frames:v", "1", out], check=True)
+        print(out)
+
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
@@ -177,6 +210,18 @@ def main(argv):
     if argv[0] == "new":
         return cmd_new(argv[1], argv[2] if len(argv) > 2 else "Untitled")
     ep, cmd, rest = argv[0], argv[1], argv[2:]
+    if "--draft" in rest:                            # low-res test run: 3D at a fraction of 1080x1920, overlays sharp
+        i = rest.index("--draft")
+        if cmd not in ("render", "post", "check"):
+            sys.exit(f"--draft only works with render, post and check (not {cmd})")
+        if i + 1 >= len(rest):
+            sys.exit("--draft needs a factor between 0 and 1, e.g. --draft 0.5")
+        os.environ["BW_DRAFT"] = rest[i + 1]
+        rest = rest[:i] + rest[i + 2:]
+    try:
+        draft = paths.draft()                        # also catches a stale or invalid BW_DRAFT from the shell
+    except ValueError as e:
+        sys.exit(str(e))
     paths.setup(ep_path(ep))
     if cmd == "timeline":
         cmd_timeline()
@@ -186,6 +231,18 @@ def main(argv):
         import sheet
         sheet.main(rest)
     elif cmd == "render":
+        if not draft:                                 # full render only after the independent QC (agent bw-qc) gave its OK
+            qc = os.path.join(paths.ep_dir(), "writers", "6_qc.md")
+            lines = open(qc).read().strip().splitlines() if os.path.exists(qc) else []
+            last = lines[-1].strip() if lines else ""
+            newer = [f for f in os.listdir(paths.ep_dir()) if f.endswith(".py") and os.path.exists(qc)
+                     and os.path.getmtime(os.path.join(paths.ep_dir(), f)) > os.path.getmtime(qc)]
+            if newer and "--no-qc" not in rest:      # the release belongs to the shots it saw, not to later edits
+                sys.exit(f"QC release is older than {', '.join(sorted(newer))}: new draft + bw-qc first (--no-qc overrides)")
+            if last != "FREIGABE: JA" and "--no-qc" not in rest:
+                sys.exit("no QC release: run a draft (render ... --draft 0.5), qc-sheet and agent bw-qc first "
+                         "(writers/6_qc.md must end with 'FREIGABE: JA'); --no-qc overrides for old episodes")
+        rest = [a for a in rest if a != "--no-qc"]
         import render
         render.main(rest)
     elif cmd == "post":
@@ -197,6 +254,8 @@ def main(argv):
     elif cmd == "vo-qc":
         import vo_qc
         sys.exit(0 if vo_qc.main(rest) else 1)
+    elif cmd == "qc-sheet":
+        cmd_qc_sheet()
     elif cmd == "check":
         sys.exit(0 if cmd_check() else 1)
     elif cmd == "deliver":

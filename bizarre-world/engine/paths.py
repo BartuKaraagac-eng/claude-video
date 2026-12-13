@@ -33,6 +33,25 @@ def out_dir(*p):
     return os.path.join(ep_dir(), "out", *p)
 
 
+def draft():
+    """Draft factor from BW_DRAFT: a value strictly between 0 and 1, else 0 (= full render). Invalid text raises."""
+    v = os.environ.get("BW_DRAFT", "").strip()
+    if not v:
+        return 0.0
+    try:
+        f = float(v)
+    except ValueError:
+        f = -1.0
+    if not 0 < f < 1:
+        raise ValueError(f"BW_DRAFT={v!r}: a draft factor must be between 0 and 1 (e.g. 0.5)")
+    return f
+
+
+def shots_dir(*p):
+    """Rendered shots: out/shots (full resolution) or out/shots_draft (draft renders never overwrite the real shots)."""
+    return out_dir("shots_draft" if draft() else "shots", *p)
+
+
 def vo_dir():
     return os.path.join(ep_dir(), "vo")
 
