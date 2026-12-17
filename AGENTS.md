@@ -49,3 +49,9 @@ bash skills/watch/scripts/build-skill.sh   # → dist/watch.skill
 - Keep the version in sync across `skills/watch/SKILL.md` (`metadata.version`), `.claude-plugin/plugin.json`, and `.codex-plugin/plugin.json` when cutting a release.
 - Releasing: tag `vX.Y.Z` and push the tag; `.github/workflows/release.yml` builds `dist/watch.skill` and attaches it to the GitHub release.
 - Never commit real API keys or `.env` contents; keys live in `~/.config/watch/.env` (mode `0600`) at runtime.
+
+## Bizarre World (separate project in `bizarre-world/`)
+
+Not part of the watch skill. A vertical-shorts series made with an own numpy renderer. Start with `bizarre-world/HANDOFF.md`
+(state, rules, next step), then `bizarre-world/playbook/REGELN.md`, `SERIES.md`, `ENGINE_CHANGELOG.md`, `RENDER_BENCHMARKS.md`
+and the episode plan (`episodes/epNNN/EPNNN_PLAN.md`). No commit, push or PR without the user's explicit OK.
