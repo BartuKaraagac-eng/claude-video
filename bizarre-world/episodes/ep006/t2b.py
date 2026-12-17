@@ -95,8 +95,8 @@ class M01(Home):
 
     def camera(self, t):
         k = ss(0.0, self.dur, t)
-        return _cam([self.SPOT[0] + lerp(17.0, 15.5, k), 4.2, self.SPOT[1] + lerp(16.0, 14.5, k)], [self.SPOT[0] + 3.0, 1.8, self.SPOT[1]],
-                    40, 0.004)
+        return _cam([self.SPOT[0] + lerp(24.0, 22.0, k), 5.0, self.SPOT[1] + lerp(17.0, 15.5, k)], [self.SPOT[0] + 6.0, 2.6, self.SPOT[1]],
+                    40, 0.004)                                                  # V7 QC: head no longer cut at the right edge
 
     def overlays(self, img, t, info):
         cam = info["cam"]
@@ -243,7 +243,7 @@ class M05(p1w.Sister):
         cam = info["cam"]
         img = E.lv(img, info, cam, "sister", 27, "blue", size=90, lift=2.4)
         g = 1 + 0.3 * math.exp(-((t - self.T_READ + 0.2) / 0.15) ** 2)
-        img = sysui.badge(img, FixedCam(820, 1180), np.zeros(3), 28, lift=0.0, size=int(96 * g), style="gold")    # his badge, off frame right
+        img = sysui.badge(img, FixedCam(870, 530), np.zeros(3), 28, lift=0.0, size=int(96 * g), style="gold")     # his badge, off frame right (V7 QC: off her face)
         return calendar(img, t, 12)
 
 
@@ -251,16 +251,17 @@ class M06(E.Town5):
     """Day 18: forty. No words - he sprints past; two neighbours stop and turn their heads after him."""
     name, dur = "M06", 1.3
     _r = None
+    NB = (("chef", h5.TK[0] + 8.5, h5.TK[1] - 7.0), ("postman", h5.TK[0] + 11.5, h5.TK[1] - 8.0))   # V7 QC: right, deeper
 
     def runner(self):
         if M06._r is None:
-            M06._r = core.Runner([(h5.TK[0] - 8.0, h5.TK[1]), (h5.TK[0] + 40.0, h5.TK[1])], t0=0.0, speed=17.0, y=WYS)
+            M06._r = core.Runner([(h5.TK[0] - 4.0, h5.TK[1]), (h5.TK[0] + 40.0, h5.TK[1])], t0=0.0, speed=17.0, y=WYS)
         return M06._r
 
     def cast(self, t):
         p = TA.sprint_pose(self.runner(), t, face="determined")
         out = [(TIKO, p)]
-        for k, (n, x, z) in enumerate((("chef", h5.TK[0] + 4.0, h5.TK[1] - 6.0), ("postman", h5.TK[0] + 9.0, h5.TK[1] - 7.0))):
+        for k, (n, x, z) in enumerate(self.NB):
             tx = p["x"]
             to = math.degrees(math.atan2(tx - x, h5.TK[1] - z))
             q = stand(t, None, [(0.0, "neutral"), (0.5 + 0.15 * k, "shock")], x=x, y=WYS, z=z, yaw=lerp(0, to, 0.8),
@@ -269,14 +270,16 @@ class M06(E.Town5):
         return out
 
     def camera(self, t):
-        return _cam([h5.TK[0] + 6.0, WYS + 5.5, h5.TK[1] + 24.0], [h5.TK[0] + 4.0, WYS + 5.0, h5.TK[1] - 3.0], 46, 0.006)
+        return _cam([h5.TK[0] + 7.5, WYS + 5.5, h5.TK[1] + 24.0], [h5.TK[0] + 5.5, WYS + 5.0, h5.TK[1] - 3.0], 46, 0.006)
 
     def overlays(self, img, t, info):
         cam = info["cam"]
         img = E.lv(img, info, cam, "tiko", 40, "gold", size=64, lift=2.2)
-        img = E.lv(img, info, cam, "chef", 22, "blue", size=44, lift=2.2)
-        img = E.lv(img, info, cam, "postman", 9, "blue", size=44, lift=2.2)
-        return calendar(img, t, 18)
+        r = self.runner()
+        tx = r.at(r.dist(t))[0]
+        for (n, x, z), lvl in zip(self.NB, (22, 9)):          # their badges step aside while his passes (no badge pile-up)
+            img = E.lv(img, info, cam, n, lvl, "blue", size=44, lift=2.2, alpha=ss(1.5, 3.5, abs(tx - x)))
+        return calendar(img, t, 18, t0=-0.62)                   # V7 QC: card already small - no big card over the neighbours
 
 
 class M07(p2s.Hall):
@@ -297,7 +300,7 @@ class M07(p2s.Hall):
                  la=lerp(18, 70, wind) * (1 - pat) + 12 * pat, lbend=lerp(40, 20, wind))
         p = stand(t, act([(-0.5, 0.3, dict(hpitch=-2)), (self.T_PAT + 0.2, 0.35, dict(hy=-14, hpitch=-6))], 4.0, 56),
                   [(0.0, "serious"), (self.T_PAT + 0.3, "smug")], x=X0, y=0.0, z=1.2, yaw=90)
-        return [(TIKO, p), (AXEL, a)] + p2s.bystanders(t, self.T_PAT, spots=((0.7, -2.3, 20), (-5.2, -2.5, 25)))
+        return [(TIKO, p), (AXEL, a)] + p2s.bystanders(t, self.T_PAT, spots=((7.4, -3.0, -30), (-5.2, -2.5, 25)))  # V7 QC: nerd off the gap
 
     def camera(self, t):
         k = ss(0.0, self.dur, t)
@@ -313,8 +316,8 @@ class M07(p2s.Hall):
 
 class M08(E.Town5Dusk):
     """Day 30: sixty-five. Sunrise over the town, the camera circles low around him; the badge flips to 65 with a hit."""
-    name, dur = "M08", 2.0
-    T_UP = 0.75
+    name, dur = "M08", 3.73
+    T_UP = 2.5                                   # V7: on "sixty-five"; the badge counts 52 -> 64 on "I'd somehow reached"
 
     def cast(self, t):
         p = stand(t, act([(-0.5, 0.3, dict(hpitch=-6, body_lean=-2)), (self.T_UP, 0.3, dict(hpitch=-10, body_lean=-4, pelvis_x=0.03))],
@@ -331,7 +334,8 @@ class M08(E.Town5Dusk):
         pulse = math.exp(-((t - self.T_UP) / 0.18) ** 2)
         img = flash(img, 0.3 * pulse, (180, 230, 255))
         up = t >= self.T_UP
-        img = E.lv(img, info, cam, "tiko", 65 if up else 52, "gold", size=int(96 * (1 + 0.35 * pulse)), lift=2.4)
+        n = 65 if up else 52 + int(12 * ss(0.9, self.T_UP - 0.15, t))
+        img = E.lv(img, info, cam, "tiko", n, "gold", size=int(96 * (1 + 0.35 * pulse)), lift=2.4, alpha=ss(0.55, 0.7, t))  # after the DAY card
         return calendar(img, t, 30)
 
 
@@ -624,8 +628,8 @@ class K02(Control):
         s = H / 1920
         num = "65" if t < 0.35 else ("6" if t < 0.5 else ("" if t < 0.65 else "0"))
         lines = [("ANOMALY:  TIKO", "accent"), ("ASSIGNED:  1", ""), (f"NOW:  {num}" + ("_" if (t * 4) % 1 < 0.5 else " "), "")]
-        img = sysui.window(img, "LEVEL CONTROL", lines, (540, 620), 1.0, style="red", width=900, size=70)
-        img = sysui.window(img, "CONFIRM?", [("65  ->  0", "accent"), ("[ YES ]", "")], (540, 1120), (t - 0.95) / 0.25, style="red",
+        img = sysui.window(img, "LEVEL CONTROL", lines, (540, 500), 1.0, style="red", width=900, size=70)
+        img = sysui.window(img, "CONFIRM?", [("65  ->  0", "accent"), ("[ YES ]", "")], (540, 1050), (t - 0.95) / 0.25, style="red",
                            width=700, size=78)
         return img
 

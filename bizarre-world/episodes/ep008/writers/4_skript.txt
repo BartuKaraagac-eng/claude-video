@@ -1,0 +1,108 @@
+# EP008 "In this town, when you turn 80, you become a tree." - VO Tiko. V1 (Erzaehltext-Agent), Hook-Variante C gesetzt.
+# Erzaehlt wie einem Freund: Regel im Praesens, Geschichte im Praeteritum. Stimme: Adam (Nutzer) x1,20, ca. 3,9 Woerter pro Sprechsekunde.
+# Eine V-Nummer = ein VO-Stueck (Satz oder kurze Satzgruppe), Tags in eckigen Klammern. Namen: nur "Grandma", "Grandpa", "the richest man in town".
+# Bewusste Pausen nur zwei: nach V24 (Enthuellung "eighty-four") und nach V34 (Auspusten und Verwandlung). Sonst Satz an Satz (0,1-0,2 s).
+# === HOOK: REGEL, PREIS, RAETSEL ===
+# V01 [confident, matter-of-fact]
+In this town, when you turn 80, you become a tree.
+# V02 [matter-of-fact] ... [sincere] ab "but you never come home", ohne Pause
+At midnight.
+It doesn't hurt.
+You keep one thing, but you never come home.
+# V03 [curious, confident]  ("whisper" normal sprechen, nicht fluestern)
+Some trees whisper at night.
+Nobody knows why.
+# === LEBEN UNTER DER REGEL: GAGS ===
+# V04 [playful, dry]
+Dogs here pick their trees very carefully.
+# V05 [deadpan]
+Moving away doesn't help.
+He made it to the sign.
+# V06 [playful]
+My best friend swings on his grandpa.
+# === PROFITEUR ===
+# V07 [dry, amused]
+The richest man in town is a hundred and twelve.
+# V08 [deadpan]
+His cake says seventy-nine.
+# V09 [knowing, quick]
+The rule only reads your papers.
+So every year, minutes before midnight, he buys younger ones.
+# === ICH ===
+# V10 [confident, wry]
+Everybody says turning eighty is an honor.
+Except me.
+# V11 [warm, sincere]
+I'm ten, and my favorite person is seventy-nine.
+# === SAATEN ===
+# V12 [playful]
+Grandma writes everything in purple ink.
+# V13 [amused]
+She blows out her candles before anyone can count.
+# V14 [warm]
+My drawing on the fridge says, "Don't be a tree till I'm ten."
+# V15 [tender, amused]
+Every night, she visits Grandpa's tree.
+She says he still talks too much.
+# === STOERUNG ===
+# V16 [serious]
+One evening, Grandma's brass plate arrived.
+# V17 [tense]
+Sunday, midnight, next to Grandpa.
+I had seven days.
+# === ESKALATION ===
+# V18 [determined, quick]
+Six days left, I offered the richest man in town fourteen dollars sixty for younger papers.
+# V19 [mocking]
+He laughed, "Ten thousand, kid, every year."
+# RESERVE (gestrichen fuer die Laufzeit, Kuerzungskandidat aus 2_story B7b): [playful] Four days left, my sister hid every calendar. The rule doesn't read calendars.
+# V20 [tense, quick]
+Two days left, on his birthday, I followed his limo to town hall.
+# V21 [determined]
+My plan: one pencil, one number.
+# === ENTDECKUNG ===
+# V22 [tense]
+Eight minutes to midnight, I found Grandma's drawer.
+# V23 [shocked]
+Then I noticed the ink.
+One number was already purple.
+# === WENDUNG ===
+# V24 [shocked, sincere]
+Grandma wasn't turning eighty.
+She was turning eighty-four.
+# PAUSE ca. 0,8 s (bewusst): Enthuellung, Licht kippt kalt, Musik "stop".
+# V25 [sad, sincere]
+She changed it right after my drawing.
+# V26 [tense, fast]
+Click, he caught me and snatched her papers.
+# V27 [smug]
+"She's just like me. I'll report her."
+# V28 [urgent]
+I pointed at the clock.
+He didn't look.
+# V29 [big, fast]
+Bong, midnight.
+He'd forgotten his own papers.
+# V30 [awed]
+Whoosh, a tree, gold cane and all.
+# V31 [sincere, firm]
+He bought years for himself.
+She borrowed four, for me.
+# === AUFLOESUNG UND ENDE ===
+# V32 [sincere, warm]
+At home, Grandma was waiting up.
+I held out her purple pen, "Change it again."
+# V33 [warm, teary]
+She put her hand on mine.
+"You said ten."
+# V34 [warm]
+On Sunday, she let me count all eighty-four candles.
+# PAUSE ca. 1,0 s (bewusst): Auspusten, lila-goldener Blaetterwirbel, Baum waechst, Licht warm.
+# V35 [tender, awed]
+Her tree has purple blossoms, glasses and all.
+# V36 [warm, sincere]  ("whisper" normal sprechen)
+Now I know why some trees whisper.
+Somebody they love sits with them.
+# V37 [warm, playful]
+Every night, I visit.
+She still talks too much.

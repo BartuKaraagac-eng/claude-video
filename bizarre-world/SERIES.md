@@ -51,6 +51,20 @@ Younger Tiko (flashbacks) = `copy.copy(TIKO)` with uniform `.scale` (6 years 0.5
 - Sets in `engine/stages.py` / `sets_ep.py` / `sets3.py`. **Changing a set means a new `set_name`** (render caches by name).
 - New props as `P_<name>(sc, M, owner=…)` functions in the episode or, if reusable, in `engine/kit.py`.
 - Lighting/skies: `L_DAY`, `L_DUSK`, `L_RAIN`, `L_IN` …, `SKY_DAY`, `SKY_DUSK`, `SKY_RAIN`, `SKY_HIGH`.
+- **Film look** (`engine/film.py`, since EP006/EP007): haze, light shafts, halation, depth of field on Tiko, grade, grain per
+  set (`LOOK`) and per shot (`film`, `film_at(t)`). UI overlays stay crisp on top. `BW_FILM=0` for comparisons.
+- **Dynamic point lights** (`r3d2` V11, `Light.points`): portals, glowing tanks, screens, violet lamps, auras. Use them where a
+  light source is visible in the picture, so it really lights the figures.
+- **VFX** (`engine/vfx.py`): particles, portal, aura, glowing eyes, shock rings - deterministic and depth-tested, never flat stickers.
+- **Light tells the story:** when the danger is over, the light changes with it, not just the grade. Coloured point lights go too
+  (EP007: violet lamps turn warm, portal light dims, dead tanks stop glowing). Rule J12 in `playbook/REGELN.md`.
+
+## Arc "The Weakest Human" (EP005–EP007, finished)
+- EP005 Part 1: the level system, Tiko is Lv.1. EP006 Part 2: 30 days of training to Lv.65, the shadows, the mayor's CONFIRM.
+- **EP007 Part 3 "Rise of the Shadow Monarch"** (finale, no cliffhanger): the system refuses the mayor, the vault under town hall,
+  the forgotten townspeople are the shadows, the prophecy stone, Tiko refuses the stolen levels, the portal, Lv.100 as a reward,
+  hidden class SHADOW MONARCH, the shadows become people again, the system is off. **Tiko stays Lv.100** - it is canon now.
+- Level colours: blue = normal, gold = important adults (mayor 80, Axel 50, baker 30), violet = Tiko's 100 / the shadow class.
 
 ## Sound (audio v2 – sound is part of the staging, not an add-on)
 - **Four independent layers**, each saved as its own stem so any change is a re-mix (`bw.py epNNN post`), never a re-render:

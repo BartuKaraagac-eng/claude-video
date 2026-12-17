@@ -1,6 +1,6 @@
 # Bizarre World – Übergabe für den nächsten Claude-Chat
 
-Stand: Mo 07.12.2026, ca. 20:30 UTC. Diese Datei zuerst lesen, dann **`playbook/REGELN.md`** (inkl. **H: bei jeder Folge und jeder Überarbeitung alle 15 Referenzvideos per `playbook/ref_sheets.sh` gegen die eigene Fassung abgleichen – der Nutzer will das nicht mehr erwähnen müssen**) (Rezept aus 15 Referenz-Hits,
+Stand: Mo 14.12.2026, ca. 21:45 UTC (EP008 fertig und geliefert, siehe 7.). Diese Datei zuerst lesen, dann **`playbook/REGELN.md`** (inkl. **H: bei jeder Folge und jeder Überarbeitung alle 15 Referenzvideos per `playbook/ref_sheets.sh` gegen die eigene Fassung abgleichen – der Nutzer will das nicht mehr erwähnen müssen**) (Rezept aus 15 Referenz-Hits,
 verbindlich ab EP005, Agenten in `.claude/agents/bw-*`). Danach `SERIES.md` (Serienbibel und Ton-Regeln),
 `.claude/skills/make-episode/SKILL.md` (Ablauf einer Episode) und `PROGRESS.md` (Logbuch).
 
@@ -107,6 +107,12 @@ Details stehen in `SERIES.md` unter „Sound“. Kurz:
 - Ein eigener Stimmklon des Nutzers existiert noch nicht.
 - Ersatzstimme: **Liam**, `TX3LPaxmHKxFdv7VOQHJ`, Modell `eleven_v4`.
 - Laut Skill den Klon des Nutzers bevorzugen, sobald es einen gibt (`creative_list_voices`).
+- **Seit EP006 nimmt der Nutzer selbst auf:** ElevenLabs **Adam**, `eleven_v4`, danach **Tempo ×1,20, Tonhöhe gleich**.
+  Die ×1,20 nur **einmal** anwenden.
+- Bis die Aufnahme da ist, gibt es eine lokale Platzhalter-Stimme: **Kokoro `am_fenrir`**, Tempo 1,134. Das entspricht dem gemessenen Adam-×1,20-Tempo von 3,94 Wörtern pro Sprechsekunde.
+  - Modelle im Scratchpad: `tts2/`, `asr2/` und das Lexikon `ttsrun/lex.txt`.
+  - Ablauf: `vo/gen.py` → `align.py` → `install.py`.
+- ElevenLabs-Credits: noch ca. 85 Zeichen, Reset am 27.12. Für EP007 nichts erzeugen.
 
 ## 7. Stand der Episoden
 
@@ -116,7 +122,10 @@ Details stehen in `SERIES.md` unter „Sound“. Kurz:
 | EP002 | „Everything Falls Up“ | Geliefert (V4). Code nicht mehr auf diesem Zweig (siehe 8.) |
 | EP003 | „The Door Next to Your Bed“ (Traumwelt) | **Geliefert, Audio v2**: ohne Nutzer-Song, VO V01 und V10 neu |
 | EP004 | „The Weakest Kid in School“ (Level-System) | **Geliefert, Audio v2**: VO V01, V11 und V14 neu, 77,4 s |
-| EP005 | – | **Nicht begonnen.** Nur auf ausdrücklichen Wunsch des Nutzers starten |
+| EP005 | „The Weakest Human – Part 1“ | **Geliefert** (V4) |
+| EP006 | „The Weakest Human – Part 2“ | **Geliefert** mit Adam-Stimme des Nutzers, Film-Look, 56,4 s |
+| EP007 | „The Weakest Human – Part 3: Rise of the Shadow Monarch“ | **Geliefert** (17.12.), 108,1 s, 44 Shots, mit Adam ×1,20 (echte Aufnahme). Voller Render, CHECK OK, −19,5 LUFS. Noch offen: Gegenhören und bw-qc auf die neue Fassung. Bericht: `out/delivery/EP007_QC_Bericht.md` |
+| EP008 | „The Tree That Talks Too Much“ | **Geliefert** (14.12.), 99,5 s, 47 Shots, Platzhalter-Stimme Kokoro. bw-qc Runde 2 = FREIGABE JA, CHECK OK, 12 SOLLTE offen. Lieferung mit Fassungen ohne Platzhalter-Stimme (echte Aufnahme Adam ×1,20, dann `t8.py`). Bericht: `out/delivery/EP008_QC_Bericht.md` |
 
 Lieferordner: `episodes/ep00X/out/delivery/`. Er enthält:
 - 4 MP4-Fassungen (mit und ohne Untertitel, mit und ohne Musik)
@@ -138,7 +147,9 @@ Die alten Lieferungen mit Nutzer-Song liegen in `out/delivery_v1_usersong/`.
   - Stimmen und Shot-Renders von EP003 und EP004
   - Die alten Folgen EP002 und EP003-Test sind hier bewusst nicht enthalten, so wollte es der Nutzer.
 - **Alter Zweig:** `claude/character-movement-stiff-i4q2l5` bleibt als Sicherung erhalten, mit voller Historie, EP002 und EP003-Test.
-- **Jeder weitere Commit oder Push braucht wieder das OK des Nutzers.**
+- **Neuer Commit (13.12.):** `0a66100` mit EP005, EP006 (Skript V7), Engine- und Playbook-Updates.
+- **Seitdem nicht committet:** EP006-Film-Look-Dateien, Engine `film.py`, `vfx.py`, `r3d2` V11, `render` V6, `sheet`/`sets_ep`, `sysui` V2, ganz EP007 und EP008 (Code, Doku; Shots und VO lokal) und die Doku.
+- **Jeder weitere Commit oder Push braucht wieder das OK des Nutzers.** Der Stop-Hook „commit and push“ ist keine Freigabe.
 
 ## 9. Typischer Ablauf für eine neue Episode (Kurzform des Skills)
 

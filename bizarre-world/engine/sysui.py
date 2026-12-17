@@ -107,8 +107,13 @@ def window(img, title, lines, centre, k, style="blue", width=820, size=44):
         for ln in lines:
             txt, kind = (ln, "") if isinstance(ln, str) else ln
             col = S["accent"] if kind == "accent" else (tuple(int(v * 0.7) for v in S["text"]) if kind == "dim" else S["text"])
-            tw = d.textlength(txt, font=fb)
-            d.text((cx - tw / 2, yy), txt, font=fb, fill=col + (ta,))
+            fl, tw = fb, d.textlength(txt, font=fb)
+            fs = size
+            while tw > width - 2 * pad and fs > 10:          # V2 (EP007 D02): a long line shrinks to fit the frame
+                fs = int(fs * 0.94)
+                fl = font(fs)
+                tw = d.textlength(txt, font=fl)
+            d.text((cx - tw / 2, yy + (size - fs) * 0.5), txt, font=fl, fill=col + (ta,))
             yy += size + gap
 
     arr = np.asarray(layer).astype(np.float32) / 255

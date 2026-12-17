@@ -463,9 +463,31 @@ def render(sc, cam, L, sky_fn=None, shadow_center=None, freeze=0.0, colored=(), 
         if win.any():
             zb[gy[win], gx[win]] = np.minimum(zf[win], zb[gy[win], gx[win]])
             idb[gy[win], gx[win]] = float(k)
-    # textured quads (none in the current sets) keep the old behaviour: painted on top in depth order
+    # textured quads. EP008: per-pixel depth test like the faces (before, they were painted on top of everything, so a
+    # clock hand in front of its dial, or a person in front of a sign, vanished behind the texture). Back to front, with
+    # a small tolerance so a texture still wins over the card, plate or dial it is printed on.
+    TEPS = 0.04
     for jt in np.argsort(-np.array(tex_key), kind="stable") if tex_key else []:
-        fcp(idb, tex_pts[jt], float(NF + 100000 + jt), cv2.LINE_8, SH)
+        pts = tex_pts[jt]
+        x0 = max(0, int(pts[:, 0].min()) >> SH); x1 = min(W, (int(pts[:, 0].max()) >> SH) + 2)
+        y0 = max(0, int(pts[:, 1].min()) >> SH); y1 = min(H, (int(pts[:, 1].max()) >> SH) + 2)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        msk = np.zeros((y1 - y0, x1 - x0), np.uint8)
+        fcp(msk, pts - np.array([x0 << SH, y0 << SH], np.int32), 1, cv2.LINE_8, SH)
+        my, mx = np.nonzero(msk)
+        if len(my) == 0:
+            continue
+        gy, gx = my + y0, mx + x0
+        n_, d_ = tex_attr[jt][0], tex_attr[jt][1]
+        den = n_[0] * RX[gx] + n_[1] * RY[gy] + n_[2]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            zt = d_ / den
+        zt = np.where(np.isfinite(zt) & (zt > NEAR), zt, np.inf)
+        win = zt <= zb[gy, gx] + TEPS
+        if win.any():
+            zb[gy[win], gx[win]] = np.minimum(zt[win], zb[gy[win], gx[win]])
+            idb[gy[win], gx[win]] = float(NF + 100000 + jt)
     # decals: rasterised into their own buffer (in their own order) and only kept on pixels where the
     # visible surface IS the decal's parent prim -> an arm or a curl in front of a print hides it
     if dec_key:
@@ -499,6 +521,18 @@ def render(sc, cam, L, sky_fn=None, shadow_center=None, freeze=0.0, colored=(), 
     PLD[isF] = dc[fF[isF]]
     prim = np.zeros(n, np.int64)
     prim[isF] = PRIM[fF[isF]]
+    # optional screen masks of chosen owners: render.mask_owners = {"name": {owners}} -> render.last_mask {"name": (H, W) bool}.
+    # Off unless an episode sets it (EP006: shadow aura around the creatures, living lava).
+    _mo = getattr(render, "mask_owners", None)
+    if _mo:
+        render.last_mask = {}
+        for _nm, _set in _mo.items():
+            _own = np.array([o in _set for o in owners], bool)
+            _sel = np.zeros(n, bool)
+            _sel[isF] = _own[prim[isF]]
+            _mk = np.zeros((H, W), bool)
+            _mk[yy[_sel], xx[_sel]] = True
+            render.last_mask[_nm] = _mk
     alb = np.zeros((n, 3), np.float32)
     gl = np.zeros(n, np.float32)
     mat = np.zeros(n, np.int8)
@@ -589,7 +623,7 @@ def render(sc, cam, L, sky_fn=None, shadow_center=None, freeze=0.0, colored=(), 
             u = np.clip(d @ e1 / (e1 @ e1), 0, 0.9999)
             v = np.clip(d @ e2 / (e2 @ e2), 0, 0.9999)
             th, tw = rgba.shape[:2]
-            px = rgba[((1 - v) * th).astype(int), (u * tw).astype(int)]
+            px = rgba[np.minimum(((1 - v) * th).astype(int), th - 1), np.minimum((u * tw).astype(int), tw - 1)]   # EP008: v=0 -> row th crashed
             alb[sel] = px[:, :3]
     # normals
     N = np.zeros((n, 3), np.float32)
@@ -863,6 +897,25 @@ def render(sc, cam, L, sky_fn=None, shadow_center=None, freeze=0.0, colored=(), 
     matte = mat == MAT_MATTE
     ks = np.where(matte, 0.15, 1.0) * (0.25 + 0.75 * gl)
     col = diff + (L.key_c * spec_k[:, None] + L.rim_c * spec_r[:, None]) * ks[:, None] + envc * (Fe * gl * gl * np.where(matte, 0.1, 1.0) * np.where(glass, 3.0, 1.0) * (0.35 + 0.65 * ao_full))[:, None]
+    # V11 (EP007): dynamic point lights - L.points = [(pos xyz, rgb 0..1, intensity, range), ...] (portal, aura, screens,
+    # energy tanks). Lambert + Blinn-Phong with Fresnel, inverse-square falloff with a smooth window to zero at `range`,
+    # wrapped a little (soft emitters), dimmed by AO so contact areas stay grounded. No shadow map per point light
+    # (cost); the key light keeps the hard shadows. Empty list = old behaviour, bit for bit.
+    for pl in (getattr(L, "points", None) or ()):
+        pp, pc, pi_, prange = np.asarray(pl[0], np.float32), np.asarray(pl[1], np.float32), float(pl[2]), float(pl[3])
+        dv = pp[None, :] - Pw
+        d2 = (dv * dv).sum(1)
+        dl = np.sqrt(d2) + 1e-6
+        Ld = dv / dl[:, None]
+        win = np.clip(1 - (dl / prange) ** 4, 0, 1) ** 2
+        att = pi_ * win / (1.0 + d2 / (0.12 * prange * prange))
+        if not np.any(att > 1e-4):
+            continue
+        ndp = np.clip(((N * Ld).sum(1) + 0.25) / 1.25, 0, 1)
+        Hp = nrm(Ld + V)
+        sp = ((e + 8) / (8 * math.pi)) * np.clip((N * Hp).sum(1), 0, 1) ** e * (0.04 + 0.96 * (1 - np.clip((V * Hp).sum(1), 0, 1)) ** 5) * ndp
+        k_ = (att * (0.45 + 0.55 * ao_full))[:, None]
+        col += (a_lin * ndp[:, None] + (sp * ks)[:, None]) * pc[None, :] * k_
     # fog by distance
     if L.fog_k > 0:
         fg = 1 - np.exp(-np.maximum(s - 25, 0) * L.fog_k)
@@ -902,6 +955,8 @@ def render(sc, cam, L, sky_fn=None, shadow_center=None, freeze=0.0, colored=(), 
     # depth of field (mild)
     zfull = np.full((H, W), 1e4, np.float32)
     zfull[yy, xx] = s
+    if getattr(render, "keep_depth", False):         # opt-in (EP006 film pass): depth + light of the last frame
+        render.last_depth, render.last_light = zfull, L
     if dof and cam.ap > 0:
         coc = np.clip(np.abs(zfull - cam.focus) / np.maximum(zfull, 1e-3) * cam.ap * 6.0, 0, 2.0)
         b1 = cv2.GaussianBlur(o8, (0, 0), 1.6).astype(np.float32)

@@ -80,3 +80,106 @@
 - Timing-Vorschau aus alten Entwurfs-Shots: `out/preview/EP006_timing_v5_nurStimme.mp4`.
 - Dauerhaft: `playbook/REGELN.md` Abschnitt I (Storytelling und Voiceover), C2/C7/F2 angepasst, Werkzeug `playbook/vo_luecken.py`, Skill Schritt 7.
 - Backups: `writers/4_skript_v4_vor_tempo.txt`, `writers/4_skript_elevenlabs_v4_vor_tempo.md`, `vo_v4_placeholder/`, `out/episode_v5_vor_tempo.py.txt`.
+
+## 13.12.2026 – EP006 V6/V7: Skript, Adam-Stimme, Look, Umtaktung
+- Skript V6 (menschlicher) und V7 (Nutzer-Korrekturen), 202 Wörter. Nutzer nahm V7 selbst mit ElevenLabs Adam (eleven_v4) auf.
+- Nutzer wählte Tempo x1,2 (Originaltonhöhe), in 23 Stücke geteilt → `episodes/ep006/vo/`. Backups `vo_v4_placeholder/`, `vo_v5_placeholder/`.
+- **Ausnahme von Regel I1/I2 (Produzentenentscheidung):** x1,2 ergibt 4,1 W/s und 86 % Sprechanteil (gemessen mit vo_luecken.py).
+  Die Fugen zwischen den Sätzen liegen schon bei etwa 0,22 s. Die restlichen Pausen stecken in der Aufnahme selbst, dazu
+  kommen die bewusste Reveal-Pause nach „sixty-five“ (0,67 s) und 1,55 s Klick/Ende. Ohne das Ende sind es 89 %.
+- Look-Pass `episodes/ep006/fx6.py` für das Schattenland: Lava-Maske über Owner (`r3d2.render.mask_owners`), Funken, Mond, Schatten-Aura.
+- `episodes/ep006/retime6.py`: Zeitkarte pro Shot (neu → alt) auf die Schnittliste `timing_v7.json`. B02 (Nies-Witz) entfällt. SFX und Musik-Cues werden umgerechnet. M08 neu (Zähler 52→65).
+- Entwurf V7, bw-qc: NEIN (6 MUSS). Korrigiert: F02-Kamera (Mütze im Maul sichtbar), M01-Kamera, M05-Badge, M06-Nachbarn und Kalender, M07-Statist, M08-Badge erst nach der Kalenderkarte, K02-Fenster höher.
+- Nichts committet.
+
+## 13.12.2026 – EP006 Final: Film-Look und voller Render
+- **Neu: `episodes/ep006/film6.py`**, ein Film-Look je Set, der vor den UI-Overlays liegt. Er bringt:
+  - Licht: Lichtstrahlen mit Staub, Lichtverlauf von der Seite des Hauptlichts, Halation.
+  - Tiefe: Dunst je nach Entfernung, Tiefenunschärfe mit Fokus auf Tiko.
+  - Farbe und Optik: Split-Toning, S-Kurve, Filmkorn (−25 % nach dem QC), Farbsaum.
+  - Engine: neuer Opt-in-Hook `keep_depth` in `r3d2.render` (Backup in `out/r3d2_vor_depthhook.py.txt`).
+- **QC:**
+  - bw-qc auf Standbildern: JA.
+  - Bewegtbild-Test F02/M03: JA, danach die Korn-Senkung als Nachtrag.
+  - Backups: `writers/6_qc_film_v1_JA.md`, `out/film6_v1_vor_grain.py.txt`.
+- **Render:** voll gerendert, 27 Shots in 1693 Frames (56,4 s). Dauer etwa 1 h 40 min mit 4 Prozessen.
+- **Abschluss:** post → `check`: CHECK OK (−19,5 LUFS, keine Lücken). Danach deliver nach `out/delivery`, mit QC-Bericht und Vorher/Nachher-Bild.
+- Die Entwurfsfassung liegt in `out/final_draft_v7b/`.
+- **Offen:**
+  - F02: Wolf-Badge klein, unten sehr dunkel.
+  - M03: Der Kalender überdeckt einen Teil des Körpers.
+  - motion-qc: 16 Meldungen (kleine Arm-Sprünge).
+  - Die Aussprache ist ungeprüft.
+
+## 13.–14.12.2026 – EP007 „The Weakest Human – Part 3: Rise of the Shadow Monarch“ (autonomer Auftrag)
+- **Grundlage:** Skript (7 Szenen), Platzhalter-Stimme Kokoro `am_fenrir` Tempo 1,134 (entspricht Adam ×1,20; ×1,20 nicht doppelt),
+  Schnitt aus Wortzeiten (`t7.py`, 44 Shots, 95,4 s), Storyboard `EP007_STORYBOARD.md`, Plan `EP007_PLAN.md`.
+- **Engine:** r3d2 V11 (dynamische Punktlichter), render.py V6 (Blöcke, wiederaufnehmbar), `film.py` (Film-Look als Modul),
+  `vfx.py` (Partikel, Portal, Aura, Augen, Schockring). Details: `ENGINE_CHANGELOG.md`.
+- **Prüfbögen c1–c4, r1:** Kameras, Blickrichtungen, Sichtlinien in Massenszenen (`in_view`), UI oben, Tafel-Insert. Korrigiert.
+- **motion-qc:** 43 Meldungen → behoben bis auf die Statue (Stein, absichtlich „eingefroren“, steht im QC-Bericht).
+- **Entwurf 0,5 (44 Shots) fertig** und Shot für Shot als Bildfolge (4 Bilder/s) angesehen. Gefunden und behoben:
+  - `film.py` V2: Schärfe zog auf einen Tiko außerhalb des Bildes, Bürgermeister unscharf (O01, O02, X04) → nur Figuren im Bild,
+    Look-Schlüssel `focus` (O01, M06, Z02).
+  - `vfx.py` V1.1: Aura malte über Figuren vor Tiko (M06) → `in_front()`-Verdeckung.
+  - `w7.big_text`: „SHADOW MONARCH“ ragte aus dem Bild → passt sich an.
+  - H04/R02 violetter Lichtreflex auf den Haaren, V01 Treppengeländer quer durchs Bild, O01 Hinterkopf füllte das Bild,
+    X05 Schwarm verdeckte Tiko, X06 Mützen-Wesen nur von hinten, M06/M07 Gesichter angeschnitten oder im Profil,
+    M07 Wesen vor dem Bürgermeister, Z02 Umarmung ohne Gesichter → neue Kameras, Sichtlinien (`keep=`), 3/4-Staging.
+- **Entwurf 3** (14 Shots, 14.12. 06:09–06:29 UTC) gesichtet: alle Korrekturen sitzen. Dabei neu gefunden:
+  V02 „SENT TO SHADOWLAND“ ragte aus dem Akten-Fenster (`w7.file_window` passt Zeilen jetzt an), M06 Aura durch die neue
+  Verdeckung fast unsichtbar (Bildausschnitt 30 % Richtung Tiko, Aura stärker und breiter). V02, M06, Z02 → Entwurf 4.
+  Alte Entwürfe in `out/shots_draft_v1/`, Backups aller geänderten Dateien in `out/`.
+- `RENDER_BENCHMARKS.md` neu (Entwurfszeiten pro Shot). REGELN J9–J11 neu.
+- **Regel H (Referenzabgleich) beim Entwurf:** Der Schluss Z01–Z05 lag im selben Violett wie die Gefahr. Fix: `Restored`-Mixin in e7c
+  (warme Laternen, `Square.portal_glow` dimmt das Portal-Licht, warmer Look `WARM`, Z01 blendet per `film_at` über). REGEL J12 neu.
+  Entwurf 4 (V02, M06, Z02) und 5 (Z01, Z02, Z03, Z05) gesichtet: ok.
+- **post/check --draft 0.5:** CHECK OK, −19,5 LUFS, keine akustischen Lücken. Sprechanteil 87 %. motion-qc über alle 44 Shots:
+  nur die Steinstatue (absichtlich).
+- **bw-qc Runde 1: FREIGABE NEIN** (4 MUSS, 21 SOLLTE, nur Standbilder). Korrigiert: A01 (Baum verdeckte Tiko → neuer Laufweg),
+  D02 (Zeile zu lang → `sysui.window` V2), O07 (Erinnerung = EP006 F03 Mützen-Übergabe), X06 (Tiko tippt an die Mütze, mehr Abstand),
+  P04 (Tiko links vom Stein, Siegel im Quest-Fenster), dazu H03 (Gesicht), V02 (Fenster höher, J7), Z04 (Totale unter der Decke
+  mit leeren Tanks; ein erster Versuch lag über der Decke und war schwarz). Z05: Portal schließt außerhalb des Bildes, bewusst so.
+  Entwurf 6 (diese 8 Shots) gesichtet (Kachelbilder über den ganzen Shot): X06 Arm schwang nach dem Mützengriff weg → Endpose
+  ra 130 statt 168, neu gerendert, ok. Alte Entwürfe in `out/shots_draft_v3/` und `v4/`. post/check --draft: CHECK OK.
+  REGELN J13 (Gesten über die ganze Bewegung prüfen) und J14 (Kamera gegen Decke/Wände prüfen) neu.
+- **bw-qc Runde 2: FREIGABE JA** (0 MUSS, 13 SOLLTE). SOLLTE „Z04 Tanks leuchten noch“ sofort behoben (kein Tank-Licht und keine
+  Energie, kühles Arbeitslicht), Z04 neu, post/check OK. **bw-qc Runde 3: FREIGABE JA.** Runden 1 und 2 gesichert in `out/`.
+- **Voller Render** gestartet 14.12. 07:58 UTC, detached (`setsid nohup … render all --procs 4`, Log im Scratchpad).
+  Bricht er ab: denselben Befehl neu starten, fertige Blöcke werden übersprungen.
+- **Voller Render fertig:** 14.12. 07:59–10:26 UTC, 2 h 28 min, 44 Shots, 2863 Frames, keine Fehler. Faktor Voll/Entwurf 1,87
+  (Zeiten pro Shot in `RENDER_BENCHMARKS.md`). Die Entwurfs-Fassung liegt gesichert in `out/final_draft_backup/`.
+- **post** (4 min 12 s) und **check: CHECK OK** (2863 Frames, −19,5 LUFS, Spitze −2,3 dBFS, keine akustischen Lücken, vo-qc ok).
+  ffprobe: alle 6 MP4s 1080×1920, 30 fps, 2863 Frames, 95,43 s.
+- **Fertiges Video gesichtet** als Bildfolge (jedes 10. Frame, 9 Bögen) und in zwei Ausschnitten in voller Auflösung: keine neuen
+  Fehler. Helligkeit aller Frames gemessen: kein schwarzes Frame, alle großen Sprünge an Schnitten oder gewollt (H01, H02, D03).
+- **Lieferung** `episodes/ep007/out/delivery/` (16 Dateien plus `audio_stems/`), inkl. `EP007_vs_EP006.jpg` und QC-Bericht.
+  Regel H am fertigen Video: Bewertung wie beim Entwurf, alle 9 Punkte ✔.
+- Nichts committet.
+
+## 14.12.2026 – EP008 Ideenphase (Auftrag vom 13.12., Punkt 5)
+- EP007 ist fertig und geprüft, deshalb beginnt EP008: Agent bw-ideen sucht mindestens 10 Welt-Regeln ohne Level-System
+  (`episodes/ep008/writers/1_idee.md`). Keine ElevenLabs-Generierung bis zum Reset am 27.12. Nichts committet.
+- bw-ideen: 12 Regeln (`writers/1_idee.md`), Empfehlung Nr. 1 „Ziegel für jedes Geheimnis“. **Nicht gewählt:** zu nah an Referenz R15
+  (Lüge = Stein: Ehrlichkeits-Regel, Papa als vermeintlicher Lügner, Autorität prahlt mit Ehrlichkeit). **Gewählt: Nr. 9**
+  „In this town, when you turn 80, you become a tree.“ (Oma im Zentrum, keine Dublette). Begründung in `writers/1_wahl.md`.
+  bw-story baut die Beats (85–100 s).
+- bw-story: 10 Beats für 95 s, 5 Saaten (lila Tinte, Kerzen auspusten, Kinderbild „TILL I'M 10“, Opas flüsternder Baum,
+  der Reiche kauft jüngere Urkunden). Wendung: Oma ist 84, nicht 80 (Familie hat ein Geheimnis, verborgene Güte), der Reiche
+  wird von der eigenen Regel erwischt. Ende: Tränen-Twist mit warmer Auflösung (`writers/2_story.md`). bw-hook läuft.
+- bw-hook: 3 Varianten, gesetzt **C** („…you keep one thing, but you never come home. Some trees whisper at night.“, 33 Wörter,
+  ≈ 9,2 s), Echo zum Ende „Every night, I visit.“ Schals im Geäst gestrichen (keine Stoffe). bw-erzaehltext läuft (Ziel 95 s).
+
+## 14.12.2026 – EP008 fertig und geliefert
+- bw-qc Runde 1: FREIGABE NEIN (4 MUSS). Fixes in e8a/e8b/e8c/w8, 19 Shots neu gerendert. Runde 2: FREIGABE JA (0 MUSS, 12 SOLLTE).
+- Vorschaubogen und Entwurf an den Nutzer geschickt, OK für den vollen Render erhalten.
+- Voller Render, alle 47 Shots (ca. 19:25–21:26 UTC), danach `post` und `check` = CHECK OK: 2986 Frames, 99,5 s, −19,5 LUFS, akustische Lücken: keine.
+- `deliver` und `extras8.py`: 6 MP4-Fassungen, darunter 2 ohne Platzhalter-Stimme, dazu Skript, VO-Timing und QC-Bericht.
+- Sprechanteil 87 % (Ziel 90–95 % nicht erreicht). Aussprache ungeprüft. Kein Commit und kein Push (Nutzer: Nein).
+
+## 17.12.2026 – EP007 mit Adam-Stimme neu gerendert und geliefert
+- Voller Render mit echter Stimme (Adam ×1,20 einmal angewendet): 44/44 Shots, 0 Fehler.
+- `post` dead air: none; `check` CHECK OK (3243 Frames, 108,10 s, −19,5 LUFS).
+- Alter Lieferordner (Kokoro-Platzhalter) nach `out/backup/delivery_platzhalter_kokoro/` verschoben, neu geliefert.
+- QC-Bericht `EP007_QC_Bericht.md` geschrieben. Offen: Gegenhören, bw-qc auf neue Fassung.
+- Nicht committet, nicht gepusht.

@@ -278,7 +278,7 @@ class F02(Shadow4):
         self.mouth = mouth
 
     def camera(self, t):
-        return self.side_cam(t)
+        return self.side_cam(t, 29.0, 26.0, h=7.5, ang=135.0, tk=0.25)    # V7 QC: from the side - Tiko free, cap in the imp's mouth
 
     def overlays(self, img, t, info):
         cam = info["cam"]

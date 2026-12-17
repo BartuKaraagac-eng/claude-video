@@ -94,9 +94,9 @@ def lava_river(sc):
         a = math.degrees(math.atan2(x1 - x0, z1 - z0))
         w = 7.0 + 3.0 * math.sin(z0 * 0.05)
         sc.add("box", (w, 0.1, L + 1.0, 0.05), Mt((x0 + x1) / 2, VALLEY + 0.08, (z0 + z1) / 2) @ My(a), (255, 110, 30), 0.3,
-               mat=MAT_EMIT, shadow=False)
+               mat=MAT_EMIT, shadow=False, owner="lava")
         sc.add("box", (w + 3.0, 0.08, L + 1.0, 0.05), Mt((x0 + x1) / 2, VALLEY + 0.04, (z0 + z1) / 2) @ My(a), (200, 40, 20), 0.3,
-               mat=MAT_EMIT, shadow=False)
+               mat=MAT_EMIT, shadow=False, owner="lava")
     return pts
 
 
@@ -136,7 +136,7 @@ def build_land2(sc):
     rng = np.random.default_rng(17)
     # --- ledge: cracked basalt plates over a glowing seam layer
     W4.box(sc, -70.0, WY - 40.0, LEDGE_Z, 70.0, WY - 0.5, 90.0, (40, 30, 38), 0.3, MAT_MATTE, layer=0)
-    sc.add("box", (140.0, 0.1, 94.0, 0.05), Mt(0.0, WY - 0.45, LEDGE_Z + 47.0), (190, 54, 22), 0.3, mat=MAT_EMIT, shadow=False)
+    sc.add("box", (140.0, 0.1, 94.0, 0.05), Mt(0.0, WY - 0.45, LEDGE_Z + 47.0), (190, 54, 22), 0.3, mat=MAT_EMIT, shadow=False, owner="lava")
     for ix in range(-12, 13):
         for iz in range(0, 15):
             x0, z0 = ix * 4.4 + rng.uniform(-0.4, 0.4), LEDGE_Z + 1.2 + iz * 4.4 + rng.uniform(-0.4, 0.4)

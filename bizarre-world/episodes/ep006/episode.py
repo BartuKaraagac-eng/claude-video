@@ -1,7 +1,7 @@
 """EP006 "The Weakest Human - Part 2" - episode config for engine/post.py (keys: see episodes/_template/episode.py).
 
-VO: PLACEHOLDER voice (Kokoro am_fenrir, Apache-2.0, local; pitch x1.28, tempo x1.25), one file per sentence (V09a ...),
-until the producer records the lines with ElevenLabs Adam (writers/4_skript_elevenlabs.md). Captions word by word.
+VO: the producer's ElevenLabs take (Adam, eleven_v4, script V7), tempo x1.2, split into one file per sentence (V09a ...).
+Shots are retimed to it (retime6.py). Captions word by word.
 Sound: snd6 adds the episode's own SFX kinds (dragon wings, roar, growls, claws, the tear, calendar rip, coin, crowd,
 keys, the CONFIRM click ...) and beds (shadow, square, control, dawn); engine files untouched."""
 import snd6  # noqa: F401  (registers the episode's SFX kinds and ambience beds)
@@ -9,15 +9,13 @@ import snd6  # noqa: F401  (registers the episode's SFX kinds and ambience beds)
 NAME = "EP006"
 TITLE = "The Weakest Human – Part 2"
 
-_ANCH = [  # V5 (13.12.): VO laeuft durch, Shots folgen der Stimme. Plan: writers/7_vo_timing.md
-         ("V01", "In", "E01", 0.0), ("V02", "Nobody", "E02", 0.1), ("V03", "Well,", "E03", 0.1), ("V04", "But", "E04", 0.1),
-         ("V05", "Everyone", "E04", 1.49), ("V06", "I", "F01", 0.97), ("V07", "I", "F02", 1.58), ("V08", "Then", "F03", 1.26),
-         ("V09a", "I", "R01", 0.1), ("V09b", "Then", "R02", 0.1), ("V09c", "Last", "R03", 0.1), ("V10c", "I", "R04", 0.1),
-         ("V10a", "Midnight.", "R05", 0.35), ("V10b", "Levels", "R05", 1.88), ("V11a", "Day", "M01", 0.1), ("V11b", "Day", "M02", 0.1),
-         ("V11c", "Day", "M03", 0.1), ("V12a", "Day", "M04", 0.1), ("V12b", "Day", "M05", 0.1), ("V12c", "Day", "M06", 0.1),
-         ("V13a", "Day", "M07", 0.1), ("V13b", "Day", "M08", 0.1), ("V14a", "Kids", "C01", 0.1), ("V14b", "Axel", "C03", 0.1),
-         ("V15a", "Then", "B01", 0.1), ("V15b", "He", "B02", 0.45), ("V16a", "Under", "K01", 0.1), ("V16b", "One", "K01", 2.89),
-         ("V17", "He", "K02", 0.1),
+_ANCH = [  # V7 (13.12.): Adam-Take x1.2, Stimme fuehrt, Shots folgen (B02 entfaellt). Plan: writers/7_vo_timing.md
+         ("V01", "In", "E01", 0.0), ("V02", "Nobody", "E02", 0.1), ("V03", "Turns", "E03", 0.1), ("V04", "Everyone", "E04", 0.1),
+         ("V05", "So", "F01", 0.05), ("V06", "I", "F01", 0.89), ("V07", "One", "F02", 1.39), ("V08", "Then", "F03", 2.06),
+         ("V09a", "I", "R01", 0.1), ("V09b", "and", "R02", 0.1), ("V09c", "Last", "R03", 0.1), ("V10a", "At", "R05", 0.35),
+         ("V10b", "If", "M01", 0.1), ("V11a", "Push-ups,", "M01", 2.67), ("V11c", "By", "M03", 0.1), ("V12a", "But", "M04", 0.1),
+         ("V12b", "and", "M05", 0.1), ("V13a", "Even", "M06", 0.6), ("V13b", "And", "M08", 0.1), ("V14a", "Kids", "C01", 0.1),
+         ("V15a", "Then", "B01", 0.1), ("V16a", "Later", "K01", 0.1), ("V17", "And", "K02", 0.1),
 ]
 
 
@@ -43,9 +41,9 @@ MUSIC_MOOD = {"E01": "mystic", "E03": "tense", "F02": "rest", "F03": "mystic", "
               "M01": "light", "M06": "epic", "C01": "warm", "B01": "tense", "K01": "tense"}
 MUSIC_CUES = [("E01", 0.32, "hit"), ("E04", 1.3, "riser", 0.3), ("E04", 1.6, "hit"), ("F01", 0.78, "stop", 1.6),
               ("F03", 1.4, "riser", 0.15), ("F03", 1.55, "hit"), ("R05", 0.75, "riser", 0.2), ("R05", 0.95, "hit"),
-              ("M04", 0.95, "hit"), ("M05", 1.45, "hit"), ("M06", 0.0, "hit"), ("M07", 1.25, "hit"), ("M08", 0.75, "hit"),
+              ("M04", 0.95, "hit"), ("M05", 1.45, "hit"), ("M06", 0.0, "hit"), ("M07", 1.25, "hit"), ("M08", 2.2, "riser", 0.3), ("M08", 2.5, "hit"),
               ("B01", 0.0, "stop", 0.4), ("K03", 0.75, "stop", 2.0)]
-VO_INTENT = {v: "placeholder voice (Kokoro, local) until the producer's Adam take; tempo 0.92, no x1.25 (V5: 90 %+ speech coverage)" for v, *_ in _ANCH}
+VO_INTENT = {v: "producer's ElevenLabs take (Adam, eleven_v4), tempo x1.2 by the producer's choice" for v, *_ in _ANCH}
 
 SFX = [
     # hook: the rift, the landing, the dragon, the climbers, the run
@@ -62,7 +60,7 @@ SFX = [
     ("F03", 2.0, "whoosh_fast"), ("F03", 2.5, "magic"),
     # home, the window, the work, midnight
     ("R01", 0.05, "magic"), ("R01", 0.42, "bed_bounce"), ("R01", 1.55, "ui_close"), ("R02", 0.1, "ui_open"),
-    ("R03", 0.3, "react"), ("R03", 1.05, "cloth"), ("R03", 1.6, "cloth"), ("R03", 2.2, "cloth"), ("R03", 1.4, "tick"),
+    ("R03", 0.3, "react"), ("R03", 0.8, "cloth"), ("R03", 1.05, "cloth"), ("R03", 1.6, "cloth"), ("R03", 2.2, "cloth"), ("R03", 1.4, "tick"),
     ("R04", 0.0, "steps"), ("R04", 0.4, "kid_breath"),
     ("R05", 0.2, "tick"), ("R05", 0.35, "tick"), ("R05", 0.95, "pulse_up"),
     # montage: a calendar rip on every day card
@@ -71,11 +69,16 @@ SFX = [
     ("M03", 2.6, "coin"), ("M04", 0.0, "rip_paper"), ("M04", 0.4, "ting2"), ("M04", 1.05, "dog_jump"),
     ("M05", 0.0, "rip_paper"), ("M05", 1.3, "ting2"), ("M05", 1.6, "react"), ("M06", 0.0, "rip_paper"), ("M06", 0.05, "whoosh_fast"),
     ("M06", 0.1, "steps"), ("M07", 0.0, "rip_paper"), ("M07", 1.3, "ting2"), ("M07", 1.95, "cloth"), ("M07", 2.1, "cloth"),
-    ("M08", 0.0, "rip_paper"), ("M08", 0.75, "pulse_up"),
+    ("M08", 0.0, "rip_paper"), ("M08", 2.5, "pulse_up"),
     # society, mayor
     ("C01", 0.0, "kid_steps"), ("C01", 0.9, "cloth"), ("C02", 0.0, "whoosh_split"), ("C03", 0.3, "spoon_clink"),
-    ("B01", 0.0, "crowd_cheer"), ("B02", 0.0, "crowd_cheer"), ("B02", 0.4, "sneeze_hit"),
+    ("B01", 0.0, "crowd_cheer"), ("B01", 1.2, "crowd_cheer"),
     # control room, the click
     ("K01", 0.0, "door"), ("K01", 0.2, "server_hum_up"), ("K01", 1.9, "beep_err"), ("K01", 2.6, "beep_err"),
     ("K02", 0.3, "keys"), ("K02", 0.65, "keys"), ("K02", 0.95, "ui_open"), ("K03", 0.75, "click_big"),
 ]
+
+# V7: SFX and music cues above are written in each shot's OLD time; retime6 maps them onto the new cut (B02 gone).
+import retime6 as _rt  # noqa: E402
+SFX = _rt.remap_events(SFX)
+MUSIC_CUES = _rt.remap_events(MUSIC_CUES)

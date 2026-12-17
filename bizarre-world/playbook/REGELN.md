@@ -83,6 +83,45 @@ die Stimme wartete auf das Bild. EP005 hatte dasselbe Problem (73 %, 4,1 W/s). D
 - [ ] I9 Vor dem Entwurf: Zeitplan mit Shot | von–bis | VO im Shot (siehe `episodes/ep006/writers/7_vo_timing.md`) und eine
       Timing-Vorschau (alte Shots auf die neuen Laengen geschnitten, nur Stimme) ansehen, bevor neu gerendert wird.
 
+## J. Technik-Lehren aus EP007 (seit 14.12.2026, gelten ab sofort für alle Folgen)
+- [ ] J1 **Kamerahöhe für Gesichter:** Der Kopf-Mittelpunkt eines stehenden Tiko liegt bei y ≈ 8,7 über seinem Boden (Axel 9,4,
+      Schwester 7,1). Großaufnahmen zielen auf y 8,7–9,8, nicht auf 11–12, sonst zeigt das Bild die Kappe statt des Gesichts.
+- [ ] J2 **Blickrichtung prüfen:** yaw 0 schaut nach +z. Steht die Kamera bei +z, muss die Figur yaw ≈ 0 haben, sonst sieht man
+      den Hinterkopf. Im Prüfbogen jede Großaufnahme darauf ansehen.
+- [ ] J3 **Massenszenen:** Jede Figur einer Menge ist eine eigene Figur mit eigenem Namen (`copy` + `name = …_i`). Sonst mischt
+      `motion-qc` die Messwerte und Abzeichen/Masken kollidieren. Statisten bekommen Leben (Gesten-Engine oder Sinus-Drift mit
+      eigener Phase), sonst meldet `motion-qc` „frozen“/„mirrored“ zu Recht.
+- [ ] J4 **Sichtlinie frei:** In Mengen werden Wesen, deren gebaute Geometrie (Bounding-Box, auch Flügel und Hörner) die Linie
+      Kamera → Hauptfigur oder Kamera → Kameraziel schneidet, für den **ganzen** Shot weggelassen (Start-, Mitte- und Endkamera),
+      damit nichts aufpoppt (`e7c.in_view`). Grobe Radien reichen nicht: ein Gargoyle-Flügel hat in EP007 M01 alles verdeckt.
+- [ ] J5 **Zeitfenster prüfen:** `ss(a, b, t)` mit a > b springt. Aus Wortzeiten berechnete Fenster (`L(...)`) können sich
+      umdrehen, wenn der Satz kurz ist. Bewegungen in kurzen Shots so planen, dass sie in die Lücke passen (EP007 D01).
+- [ ] J6 **Weiche Impulse:** Pulse auf Wortzeiten (Level-Zähler) als Summe glatter Glocken `(u/τ)²·e^(2(1−u/τ))`, nie als
+      `exp(−u/τ)`, das bei jedem neuen Wort zurückspringt (Kopfzucken in M02). Schreck-Gesten mit `ss` über ≥ 0,4 s statt einer
+      harten Feder, beide Arme zeitversetzt.
+- [ ] J7 **UI-Fenster oben:** System-Fenster und Titel bei y ≤ 600, Untertitel-Band y ≈ 1230–1360 bleibt frei. Das Abzeichen
+      der Hauptfigur weglassen, solange ein großer Titel an derselben Stelle steht.
+- [ ] J8 **Erst Prüfbogen, dann Entwurf:** Für jeden neuen Akt einen Prüfbogen mit 1–2 Bildern pro Shot rendern
+      (`BW_DRAFT=0.5 BW_CELL=360 BW_PER_ROW=6 bw.py <ep> sheet …`) und Bild für Bild ansehen, bevor der Entwurf aller Shots läuft.
+      Code-Änderungen während eines laufenden Renders wirken nicht (die Module sind geladen): betroffene Shots danach neu.
+- [ ] J9 **Schärfe:** Der Film-Look stellt auf Tiko scharf, **wenn er im Bild ist** (film.py V2), sonst auf die nächste Figur im
+      Bild. Bei Über-die-Schulter-Shots die Hauptfigur des Shots setzen: `film = dict(focus="mayor")`. Den Entwurf jedes Shots
+      als Bildfolge ansehen: ein unscharfes Gesicht im Mittelpunkt ist ein Fehler (EP007 O01/O02/X04).
+- [ ] J10 **Vordergrund ist kein Kopf:** Eine Kamera näher als ~8 Einheiten an einem Kopf füllt das halbe Bild. Vor dem Rendern
+      Abstand und Projektion der Kopfbreite prüfen (EP007 O01 V1: nur Hinterkopf im Bild).
+- [ ] J11 **Große Titel passen sich an:** `w7.big_text` verkleinert die Schrift, bis der Titel ≤ 88 % der Bildbreite hat.
+      Neue Titel-Helfer genauso bauen, nie eine feste Größe für lange Wörter („SHADOW MONARCH“ war abgeschnitten).
+      Genauso `w7.file_window`: jede Zeile bleibt im Fensterrahmen (V02 „SENT TO SHADOWLAND“ ragte im Entwurf 2 heraus).
+      Lange UI-Texte immer im Standbild in voller Auflösung prüfen, nicht nur im Kontaktbogen.
+- [ ] J12 **Die Auflösung bekommt ihr eigenes Licht:** Endet eine Folge am selben Ort wie die Gefahr, ändert sich das Licht mit der
+      Wende (EP007 Z01–Z05: Laternen wieder warm, Portal-Licht gedimmt, warme Farbkorrektur über `film_at`). Die Farbkorrektur allein
+      reicht nicht, die farbigen Punktlichter der Szene müssen mit (`portal_glow`, `lamp_violet`). Gefunden beim Regel-H-Abgleich.
+- [ ] J13 **Gesten über die ganze Bewegung prüfen, nicht nur am Zielpunkt:** Eine Arm-Geste wird als Kachelbild über den ganzen Shot
+      angesehen (alle 5 Frames). EP007 X06: Auf dem Standbild saß die Hand an der Mütze, in der Bewegung schwang der Arm danach
+      weit vom Kopf weg, weil der Endwert (ra 168) zu groß war. Den Endwert dort setzen, wo die Hand im Kachelbild richtig sitzt.
+- [ ] J14 **Kamera im Raum lassen:** Die Projektion (`world_to_screen`) prüft nur, ob Punkte im Bild liegen, nicht, ob eine Decke oder
+      Wand davor ist. Kamerahöhe immer gegen Decke und Wände des Sets prüfen (EP007 Z04: Kamera bei y 62 über der Decke y 30 → Bild schwarz).
+
 ## F. Abschluss (zusätzlich zu `bw.py check`)
 - [ ] F1 `python3 playbook/check_script.py --episode epNNN --runtime <s>` meldet 0 FAIL.
 - [ ] F2 Fertiges MP4 einmal mit Ton ansehen: Würde ich nach 3 s weiterscrollen? Gibt es Stellen ohne Text?

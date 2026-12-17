@@ -125,3 +125,53 @@ Tabelle setzen und die Aktionszeiten (`T_…`) mitziehen: E04 Sprint früher, F0
 M06 länger (Tag 18 mit Läufer, Koch und Briefträger), K01 länger (Kamerafahrt). Danach SFX- und Musik-Zeiten in `episode.py` prüfen.
 In der Timing-Vorschau sind verlängerte Shots als Standbild verlängert (M06 +1,35 s, K01 +1,36 s, R05 am Ende) – das ist kein Bildfehler,
 sondern zeigt, wo der Render länger werden muss.
+
+## 4. V7 mit Nutzer-Aufnahme (Adam, eleven_v4, ein Take, x1,2 nach Nutzerwahl, 13.12.2026)
+
+Take 68,6 s roh, mit x1,2 57,2 s. In 23 Stücke an den Satzgrenzen geschnitten (Spracherkennung: alle Stücke vollständig erkannt).
+Sprechzeit 51,24 s, 202 Wörter = 3,94 W/Sprechsekunde (schneller als REGELN I2 2,8–3,2: bewusste Nutzerwahl x1,2).
+B02 (Niesen) entfällt. Pausen über 0,5 s in der Timing-Vorschau: 0,73 s nach „sixty-five“ und 1,54 s am Ende (Klick).
+
+| Shot | neu von–bis | neu Dauer | alt Dauer | Δ | VO im Shot |
+|---|---|---|---|---|---|
+| E01 |  0.00– 2.71 | 2.71 | 2.30 | +0.41 | V01 |
+| E02 |  2.71– 4.37 | 1.66 | 2.80 | -1.14 | V02 |
+| E03 |  4.37– 6.87 | 2.49 | 2.00 | +0.49 | V03 |
+| E04 |  6.87– 9.60 | 2.73 | 4.00 | -1.27 | V04 |
+| F01 |  9.60–11.01 | 1.42 | 1.00 | +0.42 | V05, V06 |
+| F02 | 11.01–13.33 | 2.32 | 3.40 | -1.08 | V07 |
+| F03 | 13.33–16.76 | 3.43 | 2.90 | +0.53 | V08 |
+| R01 | 16.76–18.24 | 1.48 | 2.40 | -0.92 | V09a |
+| R02 | 18.24–19.72 | 1.48 | 2.60 | -1.12 | V09b |
+| R03 | 19.72–21.31 | 1.59 | 2.60 | -1.01 | V09c |
+| R04 | 21.31–22.09 | 0.78 | 1.40 | -0.62 | (läuft weiter) |
+| R05 | 22.09–26.12 | 4.03 | 4.73 | -0.70 | V10a |
+| M01 | 26.12–29.64 | 3.52 | 2.60 | +0.92 | V10b, V11a |
+| M02 | 29.64–31.18 | 1.54 | 1.70 | -0.16 | (läuft weiter) |
+| M03 | 31.18–35.31 | 4.13 | 3.80 | +0.33 | V11c |
+| M04 | 35.31–37.45 | 2.14 | 2.20 | -0.06 | V12a |
+| M05 | 37.45–38.98 | 1.53 | 2.70 | -1.17 | V12b |
+| M06 | 38.98–39.93 | 0.95 | 1.30 | -0.35 | V13a |
+| M07 | 39.93–41.73 | 1.79 | 3.00 | -1.21 | (läuft weiter) |
+| M08 | 41.73–45.47 | 3.75 | 2.00 | +1.75 | V13b |
+| C01 | 45.47–46.23 | 0.76 | 1.80 | -1.04 | V14a |
+| C02 | 46.23–47.25 | 1.02 | 1.60 | -0.58 | (läuft weiter) |
+| C03 | 47.25–48.53 | 1.28 | 1.40 | -0.12 | (läuft weiter) |
+| B01 | 48.53–50.46 | 1.94 | 1.90 | +0.04 | V15a |
+| K01 | 50.46–53.43 | 2.97 | 4.10 | -1.13 | V16a |
+| K02 | 53.43–55.14 | 1.71 | 1.70 | +0.01 | V17 |
+| K03 | 55.14–56.44 | 1.30 | 1.30 | -0.00 | (läuft weiter) |
+
+Laufzeit 56.44 s, Sprechzeit 51.24 s, Abdeckung 91 %, 3.94 W/s
+
+## 5. Umsetzung V7 im Bild (13.12.2026)
+
+- `retime6.py`: Jeder Shot bekommt seine neue Länge aus `timing_v7.json` (bildgenau) und eine stückweise lineare
+  Zeitkarte neu → alt. Die Schlüsselaktion liegt auf dem Wort, das sie nennt (Kommentare in `KEYS`).
+  Innerhalb von `frame()`/`actors()` sieht der Shot seine alte Zeit und alte Dauer; Kamerafahrten bleiben intakt.
+- B02 (Nies-Witz) fällt raus. B01 bekommt einen zweiten Jubel.
+- SFX und Musik-Cues stehen in `episode.py` weiter in alter Shot-Zeit; `retime6.remap_events` rechnet sie um,
+  weggeschnittene Momente fallen weg.
+- R03 endet jetzt vor dem Sit-up-Schnitt: rotes Flackern auf „fell“, Hand zieht zurück, Schnitt zum Lauf („Not this time“).
+- M08 neu nativ 3,73 s: Abzeichen zählt 52 → 64 auf „I'd somehow reached“, LEVEL UP 65 auf „sixty-five“ (Riser + Hit).
+- M01: FLOP auf „how far could I go?“ (Liegestütze langsamer).

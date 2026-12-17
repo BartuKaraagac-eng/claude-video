@@ -1,23 +1,16 @@
-# EP006 Schattenland-Abschnitt, QC Entwurf V4, Runde 2 (E01–E04, 11,1 s)
+# QC EP006, Nachprüfung Film-Look (13.12.2026)
 
-Geprüft: `out/preview/EP006_Schattenland_Entwurf_v4.mp4` (1080x1920, 30 fps, 333 Frames). Selbst gezogen (scratchpad/qc4b): Bogen alle 8 Frames bis 3 s, danach alle 0,5 s, Detailbilder bei 5,6 / 6,0 / 6,3 / 6,5 / 8,8 / 9,4 / 10,0 / 11,0 s, Ausschnitte 9,2–10,3 s und Zoom auf Kobold/Tiko bei 6,3 und 6,5 s. Ton, VO, Untertitel: n/a. Referenzabgleich H nicht neu gemacht.
-
-## Bereiche
+Geprüft: nur die drei Vergleichsbögen `out/qc_film/a.jpg`, `b.jpg`, `c.jpg` (Standbilder, Entwurfsauflösung, 21 Shot-Zeitpunkte, jeweils ohne/mit Look). Blocking und Timing laut Auftrag unverändert gegenüber V7b (`6_qc_v7b_JA.md`, dort FREIGABE: JA) und nicht neu geprüft. NICHT geprüft: Bewegung (Flimmern von Staub/Korn/Strahlen über Zeit), echte Render-Auflösung, Kompression auf dem Handy, Zimmer-Strahlstärke 0,42 (a.jpg zeigt noch 0,50), alle Shots, die nicht auf den Bögen sind.
 
 | Bereich | Urteil | Begründung |
 |---|---|---|
-| R Regeln B/E/G | ✔ | B5 ✔. B1–B4, C, G7 n/a. E1 ✔ (Shots 2,7 / 2,3 / 2,1 / 4,0 s, E04 ist Fahrt). E3 ✔ (Großaufnahme 7,1–8,1 s). E4 ✔ (Kamera in E02–E04 dauernd bewegt). G1 ✔ (Lv.1/0/99, dann Lv.?). G2 ✔ (Kobold steckt nicht mehr in Tiko, siehe X). G3 ✔. G4 ✔ (Angst, Blick über die Schulter). G5 ✔ (E04 weitet sich). G6 ✔. G8 ✘ knapp (E02 ca. 4,5–5,5 s Badge bei ca. 65–70 % Bildhöhe und Schrift ca. 40 px, SOLLTE 1). |
-| H Erste 3 s | ✔ | 0,0 s: Tiko fällt aus großem rosa Riss, Lv.1 → Lv.1 → Lv.99 → Lv.? lesbar bis ca. 0,8 s, Riss bis ca. 1,3 s sichtbar. Tiko ca. 40 % Bildhöhe, Aktion (Fall, Landung, Umschauen) ab 0,0 s. Hook jetzt deutlich besser lesbar als V4a. |
-| L Logik/Kontinuität | ✔ | Kleidung, Frisur, Lv.? durchgängig. E03 → E04: Kamera dreht auf Tikos Gesicht, Wesen kommen von hinten. Badge fehlt ab ca. 9,0 s bis Ende (Lv.? im Rennen nicht mehr sichtbar), kein Widerspruch, aber siehe SOLLTE 4. |
-| K Kamera/Komposition | ✔ | Tiko nie angeschnitten, nie verdeckt. E04: Kamera zieht von Großaufnahme (8,1 s) nach hinten und oben, bei 11,0 s Tiko ca. 15 % Höhe, Weite mit Wesen und Riesen im Hintergrund. E02 ca. 3,0–4,0 s obere Hälfte weiterhin dunkle Felsmasse (SOLLTE 3). Untertitelzone: nur E02-Badge, sonst frei. |
-| B Körpersprache/Hintergrund | ✔ | Kopf dreht sich bei ca. 9,2–9,6 s weg und zurück (Blick über die Schulter, Hinterkopf kurz zur Kamera), danach Rennen mit Armschwung. Wesen reagieren (Kobold hüpft, Köpfe folgen). Mimik in E04 bleibt „o“ (SOLLTE 5). |
-| X Kollisionen | ✔ (mit Resten) | MUSS 1 behoben: Kobold und Brocken stehen bei 5,6–6,5 s links von Tiko, Abstand sichtbar; Kobold-Ohrspitze berührt bei 6,5 s fast Tikos Mütze, durchdringt sie aber nicht. Weißes Band auf der Mütze (5,6–6,3 s) ist jetzt schwächer, liest sich als Mützenschirm. Reste: Brocken-Horn kreuzt bei 6,5 s das Kobold-Gesicht (Monster in Monster, SOLLTE 2); violette Kristallspitze sitzt bei 5,6 s direkt über Tikos Mütze (SOLLTE 6). |
-| S Stumm verständlich | ✔ | Sturz, Level kaputt, Umschauen, Kristallwelt, Wesen steigen auf, Schreck, Blick zurück, Flucht in die Weite: ohne Ton lesbar. |
-
-## Status der MUSS-Mängel aus Runde 1
-
-1. Kobold durchdringt Tiko (E03 5,6–6,5 s): **behoben.**
-2. E04 weitet sich nicht: **behoben** (Kamera weit, Tiko bei 11,0 s klein, Riese im Hintergrund). Einschränkung: die gemeldeten Kletterer an der Kante habe ich in den geprüften Bildern (9,4 / 10,0 / 11,0 s, Ausschnitt oben) nicht erkennen können, siehe SOLLTE 7.
+| R Regeln | ✔ (eingeschränkt) | Look ändert keine Regel-Inhalte (Hook, Text, Blocking). Badges, Fenster, Zahlen bleiben scharf und über dem Look. Ton/Text-Regeln hier nicht prüfbar. |
+| H Erste 3 s | ✔ | E02 (1,0 s): Lv.? und Tiko bleiben lesbar, etwas dunkler, aber Aktion/Figur erkennbar. R01/R05: Gesicht und Lv.2 klar. |
+| L Logik/Kontinuität | ✔ | Alle Level-Zahlen (Lv.2/5/27/28/40/50/52/65/80), Tage (2/3/5/7/12/18/24/30) und Requisiten identisch zur Variante ohne Look. Farbkorrektur pro Set wirkt konsistent (Zimmer warm, Schule bunt, Fantasy rot/violett). |
+| K Kamera/Komposition | ✔ | Komposition unverändert. Strahlen und Dunst legen nichts Neues über Gesichter. Untertitelzone im Bild nicht sichtbar verschmutzt. |
+| B Körpersprache/Hintergrund | ✔ | Unverändert. Schärfentiefe: Nebenfiguren (M07 grüner Junge, B01 Menge) leicht weicher, Tiko scharf, wirkt gewollt. Staub bringt etwas Bewegung (zeitlich nicht prüfbar). |
+| X Kollisionen/Artefakte | ✔ | Keine neuen Überdeckungen oder Artefakte sichtbar. M05 behoben: Lv.28 (870, 530) sitzt unter dem Kalender und neben Lv.27, bei 0,1 s und 0,3 s komplett frei. K02 behoben: "NOW: 0_" frei, LEVEL-CONTROL und CONFIRM sauber getrennt. |
+| S Stumm verständlich | ✔ | Alle Story-Details (Anomaly TIKO 1->65, 65 -> 0, Push-ups 41/100, SPLASH, Lv.-Sprünge) bleiben lesbar. |
 
 ## Mängel
 
@@ -25,15 +18,33 @@ Geprüft: `out/preview/EP006_Schattenland_Entwurf_v4.mp4` (1080x1920, 30 fps, 33
 Keine.
 
 ### SOLLTE
-1. **G8, E02 ca. 4,5–5,5 s:** Badge rutscht bei Tikos Lauf in die Untertitelzone (ca. 65–70 % Höhe), Schrift ca. 40 px. Vorschlag: Badge im Weitwinkel größer skalieren und über 60 % Höhe halten.
-2. **E03 6,3–6,5 s:** Brocken-Horn steckt im Kobold-Gesicht, Kobold-Ohr berührt fast Tikos Mütze. Vorschlag: Brocken eine halbe Körperbreite nach links, Kobold 0,5 Einheit weg von Tiko.
-3. **E02 ca. 3,0–4,0 s:** obere Bildhälfte flach und dunkel. Vorschlag: Lichtstreifen/Glut aufs Gestein.
-4. **E04 9,0–11,1 s:** Badge fehlt. Vorschlag: kleines Lv.? über Tiko wieder einblenden (G1/Kontinuität) oder bewusst weglassen und im Skript so notieren.
-5. **E04 Mimik:** bleibt über die ganze Flucht „o“. Vorschlag: Mund kurz zu, dann weit auf bei ca. 10 s.
-6. **E03 5,6 s:** Kristallspitze direkt über Tikos Mütze wirkt wie Auswuchs. Vorschlag: Kristall um ca. 1 Einheit seitlich schieben.
-7. **E04:** Kletterer an der Kante nicht erkennbar. Vorschlag: 2–3 kleine Silhouetten am rechten Rand/obere Felsen größer oder heller.
-8. **E01 1,7–2,7 s:** kleiner Schritt kaum wahrnehmbar, Tiko wirkt weiter ruhig. Vorschlag: Schritt und Blick nach oben deutlicher.
+1. **E02 (1,0 s), F02 (1,2 s):** Mit Look sind Tiko (E02, unten rechts, klein) und der Wolf/Schatten (F02) dunkler und kontrastärmer. Wolfsaugen noch sichtbar, aber auf dem Handy bei Helligkeit niedrig knapp. Vorschlag: Hook-Shots (E02, F02, E04) Tiefen-Dunst/Vignette ca. 15 % reduzieren oder Tiko minimal aufhellen.
+2. **M05 (0,1 / 0,3 s), M04, M06:** Lichtstrahlen laufen diagonal über die helle Wand hinter Lv.27/Kalender. Lesbar, aber der Kontrast der Badges sinkt etwas. Mit final 0,42 vermutlich ok; im Vorschaubogen der Zimmer-Shots mit 0,42 gegenprüfen.
+3. **M08 (3,0 s), M06:** Violett/rosa Tönung der Schule (Farbsaum, Set-Korrektur) wirkt weich, Gesichter minimal weniger knackig. Vorschlag: Halation in Gesichtsnähe leicht senken, falls im Vollbild milchig.
+4. **Filmkorn/Staub (alle Shots):** Auf Standbildern unkritisch, bewegt unprüfbar. Vorschlag: Beim vollen Render erst 1–2 Shots (z. B. M05, K02) als Bewegtbild ansehen, ob Korn/Staub flimmert oder Komprimierung ruckelt, bevor alles gerendert wird.
 
-Nicht geprüft: Referenzabgleich H1–H3, Ton, Frame-Genauigkeit zu Ton, Aussprache.
+FREIGABE: JA
+
+
+## Nachfreigabe Film-Look (Bewegtbild)
+
+Geprüft: mv.jpg (F02 oben, M03 unten, neu vs. v7b), cons_F02.jpg, cons_M03.jpg (Frames 40–42, 2x). Die MP4s selbst habe ich nicht zerlegt, und ich habe nur diese Stichproben gesehen, keine Vollsequenz.
+
+- (a) Flackern: Auf den drei Folgeframes bleiben Staubpunkte, Lichtstrahlen und Dunst ruhig. Nur das Korn ändert sich von Frame zu Frame, fein und gleichmäßig, ohne Pumpen oder Blinken. Der Messwert 2.9–3.1 (max 5.5) ist Korn, kein Flackern. Auf dem Handy wirkt das als Filmkorn und nicht störend. Ein Restrisiko ist die Kompression: Korn frisst Bitrate, und TikTok/Shorts können es zu Blockrauschen machen. Das ist nicht prüfbar, weil nur Roh-Shots vorliegen.
+- (b) Hook-Shots: F02 ist lesbar. Tiko und das Buch sind klar, der Himmel ist hell orange, und der Wolf mit den roten Augen hebt sich ab. Die untere Bildhälfte ist fast schwarz, was die Untertitelzone sauber hält, aber viel leere Dunkelheit ergibt. Ich sehe den Dunst nicht mehr als Schleier. Die Hook-Shots sind hell genug. Ein direkter Helligkeitsvergleich zum Stand vor der Änderung liegt nicht vor.
+- (c) Neue Probleme: keine harten.
+  - Das Lv.-Badge am Wolf (F02, Mitte und Ende) ist klein und im Handy-Format kaum lesbar. Im vierten Frame sitzt es auf dunklem Rauch. Das war schon vorher so und kommt nicht vom Look.
+  - M03: Der DAY-5-Kalender überdeckt Tikos Körper und die Hand, und Lv.27 sitzt am Kalenderrand. Das ist identisch in der v7b-Fassung, also kein Problem des Looks. Das Gesicht (weinend) bleibt frei und erkennbar.
+  - Tiko ist in beiden Shots scharf, die Unschärfe trifft nur den Rand. Ausgefressene Lichter sehe ich nicht. Die weißen Flächen (Bild, Bett) behalten Zeichnung.
+
+MUSS: keine.
+
+SOLLTE:
+1. Korn leicht senken (um etwa 20–30 %) oder nach dem Encode am Handy prüfen, ob Blockrauschen entsteht.
+2. F02: Das Lv.-Badge am Wolf größer oder heller machen und nicht auf dunklen Rauch setzen.
+3. F02: Die untere Hälfte ist sehr dunkel. Etwas Bodenlicht oder Kamera näher an Tiko, falls Zeit bleibt.
+4. M03: Kalender weiter von Tikos Körper wegsetzen (alt, nicht neu).
+
+Nachtrag: Korn −25 % umgesetzt (nur grain-Werte), Urteil unverändert.
 
 FREIGABE: JA
