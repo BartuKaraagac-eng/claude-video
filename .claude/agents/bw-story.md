@@ -17,3 +17,6 @@ Liefere für eine Ziellaufzeit von 110–140 s:
 - Hinweise, was mit der Engine schwer zu bauen ist
 
 Schreibe nur nach `bizarre-world/episodes/<epNNN>/writers/2_story.md`. Keine anderen Dateien. Antwort: 3 Zeilen Deutsch.
+
+**Seit 18.12.2026 gilt vorrangig `bizarre-world/playbook/REGELN.md` Abschnitt K (Content-Strategie V2) und S (Signature), Zahlen in `playbook/KANAL_ANALYSE.md`.**
+- Ziellaufzeit jetzt **40–60 s** (K12) statt 110–140 s. Tikos Problem bis 8 s (K5), alle 3–5 s ein neuer Impuls (K9), Twist nur aus Gepflanztem (K10), vollständiges Ende ohne Cliffhanger (K11), keine Vorgeschichte (K6).

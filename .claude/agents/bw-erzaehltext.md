@@ -16,3 +16,6 @@ Schreibe den Text als Datei `bizarre-world/episodes/<epNNN>/writers/4_skript.txt
 Prüfe: `cd bizarre-world && python3 playbook/check_script.py episodes/<epNNN>/writers/4_skript.txt --seconds <Ziel>`.
 Überarbeite, bis 0 FAIL; jede verbleibende WARN in `4_vo_zeilen.md` begründen.
 Keine anderen Dateien ändern, nichts generieren (keine ElevenLabs-Aufrufe). Antwort: 3 Zeilen Deutsch mit Wortzahl und Check-Ergebnis.
+
+**Seit 18.12.2026 gilt vorrangig `bizarre-world/playbook/REGELN.md` Abschnitt K (Content-Strategie V2) und S (Signature), Zahlen in `playbook/KANAL_ANALYSE.md`.**
+- Wortzahl jetzt **125–185 Wörter für 40–60 s** (K8: Adam ×1,20 = 3,3 Wörter/s), natürliches amerikanisches Englisch eines 10-Jährigen (K7), keine KI-Floskeln, kein erzwungener Humor (K15). Das Wort BIZARRE im ersten Satz bekommt den Regie-Tag `[dramatic, over-the-top]` (S2).

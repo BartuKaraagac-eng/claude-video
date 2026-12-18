@@ -15,3 +15,6 @@ Liefere 3 Hook-Varianten (Englisch), jede mit:
 Dann EINE empfehlen.
 
 Schreibe nur nach `bizarre-world/episodes/<epNNN>/writers/3_hook.md`. Keine anderen Dateien. Antwort: 3 Zeilen Deutsch.
+
+**Seit 18.12.2026 gilt vorrangig `bizarre-world/playbook/REGELN.md` Abschnitt K (Content-Strategie V2) und S (Signature), Zahlen in `playbook/KANAL_ANALYSE.md`.**
+- Liefere **mindestens fünf unterschiedliche Hooks** (K4): jeweils erste Zeile ab "In this BIZARRE world, ..." (S1), Bild in Frame 0 mit ungewöhnlichem Ereignis (K3), Signature-Variante A/B/C (`playbook/SIGNATURE.md`). Bewerte jeden Hook 1–10 nach Originalität, Verständlichkeit, Neugier, Emotion, Humor, Logik und empfiehl die 2–3 stärksten für Vorschauen.

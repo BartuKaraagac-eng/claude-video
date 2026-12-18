@@ -558,15 +558,17 @@ def main(out_dir):
     print("dead air:", ", ".join(f"{a:.2f}-{b:.2f}s" for a, b in holes) or "none")
     write_timings(os.path.join(out_dir, "timings.csv"), caps)
     ass, srt = os.path.join(out_dir, "captions.ass"), os.path.join(out_dir, "captions.srt")
+    sig = getattr(EP, "SIGNATURE", None)              # REGELN S2: the BIZARRE lettering replaces the burned caption of that word
+    burn = [c for c in caps if not (sig and "bizarre" in c[2].lower() and c[0] < 4.0)] if sig else caps
     if getattr(EP, "CAPTION_MODE", "") == "words":
-        wev = write_subs_words(caps, ass, srt)
+        wev = write_subs_words(burn, ass, srt)
         write_subs([(a, b, t) for a, b, t, _ in wev], ass, srt)
         with open(srt, "w") as f:                     # plain SRT: one cue per chunk (platform captions), not per word
             for i, (a, b, t) in enumerate(chunks(caps), 1):
                 f.write(f"{i}\n{ts_srt(a)} --> {ts_srt(b)}\n{t}\n\n")
         ev = wev
     else:
-        ev = chunks(caps)
+        ev = chunks(burn)
         write_subs(ev, ass, srt)
     lst = os.path.join(out_dir, "concat.txt")
     with open(lst, "w") as f:

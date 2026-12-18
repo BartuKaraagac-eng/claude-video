@@ -92,3 +92,41 @@ Siehe `PROGRESS.md`. Die wichtigsten Stände:
 - `render.py` V5.2 (atomares Zusammenfügen, BrokenProcessPool statt Hängen)
 - Audio v2 (`audio2.py`)
 - `motion_qc` und `vo_qc`
+
+## 18.12.2026 – System 1 `life2.py` (Continuous Life) und System 2 `cinecam.py` (Kino-Kamera)
+- **`engine/life2.py` V1:** eine additive Schicht, die zuschaltbar ist (`life2 = dict(...)` an der Shot-Klasse, `life2.install(SHOTS)`). Sie enthält:
+  - Atmung mit eigener Rate und Phase je Figur (goldener Schnitt)
+  - Gewichtsverlagerung: `pelvis_x` über festen Füßen, Becken-Höhe per IK neu berechnet
+  - Torso- und Schulterdrift, asymmetrische Handbewegungen
+  - unregelmäßiges Blinzeln (Gamma-Intervalle, 15 % Doppelblinzeln, Blinzeln bei Reaktionen). Es ersetzt den periodischen Engine-Blinzler über ein neutrales `face_acting`. Mund und Brauen bleiben dabei identisch, `mfig.py` ist unverändert.
+  - Blickziele (Figur, Punkt oder Funktion): Die Augen führen, der Kopf folgt zu 72 % und ist auf ±55° begrenzt.
+  - Mikro-Sakkaden
+  - Reaktionen (startle, notice, flinch, laugh, slump, lift) mit eigener Reaktionszeit je Figur
+  - Körpersprache je Figur (`NAMED`, z. B. „bill“: breit, Brust raus, Kinn hoch)
+  - eine Bewegungsuntergrenze: Kopf-Ellipse 1,2° × 0,8° bei 0,3 Hz
+  - Prüfungen: `freeze_report` (5-Frame-Regel) und `sync_report`
+
+  Schutz: `_gait`, `hold_*`/`lock_*` und `still` bleiben unangetastet.
+- **`engine/cinecam.py` V1:** Kamera aus Segmenten. Modi:
+  - ESTABLISHING, SLOW_ORBIT, MICRO_DRIFT, DYNAMIC_TRACKING (zustandslos gedämpft, mit Vorlauf)
+  - EMOTIONAL_PUSH_IN, EMOTIONAL_LOCK
+  - COMEDIC_PUNCH_IN (Objektiv-Snap mit Überschwinger, Ziel schwenkt zum Gag)
+  - DRAMATIC_REVEAL (Bogen in die Endeinstellung, Zielschwenk von der Vordergrundfigur)
+  - STATIC
+
+  Weitere Teile:
+  - Drehraten je Modus begrenzt; der Orbit beschleunigt und bremst weich
+  - harte Schnitte oder weiche Blenden
+  - `dist_for` (Bildanteil zu Abstand), Kollisionsboxen und Boden
+  - `choose(beat)`
+  - `qc`: Orbit um das Motiv, Schwenk, Objektiv, Jerk, Richtungsumkehr
+- Neu im Labor: `episodes/lab_life/` (5 Szenen, alt und neu). Erster Einsatz in der Produktion: EP009 `hk9n.py` (H3N).
+- Nachträge V1.1 aus dem Labor (am selben Abend):
+  - Kopfanteil des Blicks von 0,72 auf 0,55 gesenkt, die Augen übernehmen den Rest.
+  - **Cheat zur Kamera:** Ein Blickziel dreht das Gesicht höchstens 55° von der Kamera weg (`CHEAT`, pro Shot `cheat_deg` / `cheat=False`).
+  - Neigungs-Grenze beim Blick nach unten: +7°.
+  - slump schwächer (pull 3,5): Das Gesicht bleibt in der Nahaufnahme sichtbar.
+  - `cinecam.qc`:
+    - Der Orbit wird um das Motiv gemessen, ein Zielschwenk zählt als Pan.
+    - Eine Richtungsumkehr zählt nur, wenn sie innerhalb von 0,5 s erfolgt.
+    - Während einer Blende gilt das Band des vorigen Segments.

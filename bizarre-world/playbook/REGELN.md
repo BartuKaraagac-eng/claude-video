@@ -3,6 +3,106 @@
 Kurzfassung aus `referenzen/ANALYSE.md` (15 Referenzen gegenüber EP003/EP004). Jede Regel ist prüfbar.
 Mit **[auto]** markierte Regeln prüft `python3 playbook/check_script.py`.
 
+> **Vorrang seit 18.12.2026:** Abschnitt K (Content-Strategie V2) und Abschnitt S (Signature) gehen allen älteren Regeln vor.
+> Wo A–J etwas anderes sagen (Laufzeit 110–140 s, „ohne bizarre“, „In this town“), gilt K/S. Anlass und Zahlen:
+> `playbook/KANAL_ANALYSE.md` (EP007: nur 33,6 % angesehen, 50 % Wiedergabe bei 108 s; Part 1 hatte 60,7 %).
+
+## K. Content-Strategie V2 (verbindlich ab 18.12.2026, Vorrang vor A–J)
+Priorität: **Grundidee, Hook und Storytelling vor Technik.** Technische Qualität allein reicht nicht.
+- [ ] K1 **Eigenständige Geschichte.** Kein Vorwissen nötig, keine Fortsetzungen, kein „Part 2/3“, keine Verweise auf frühere Folgen.
+- [ ] K2 **Weltregel in einem Satz verständlich.** Sie darf völlig verrückt sein, muss aber innerhalb der Folge logisch und konsistent funktionieren.
+- [ ] K3 **Frame 0 zeigt schon ein ungewöhnliches Ereignis** (laut Algorithmus-Video entscheiden die ersten ~10 Frames über
+      „angesehen vs. weggewischt“). Kein ruhiger Establishing-Shot, kein Titel.
+- [ ] K4 **Mindestens fünf unterschiedliche Hooks** (andere Bildidee, anderer Einstieg), kritisch bewertet; die 2–3 stärksten als kurze Vorschau.
+- [ ] K5 **Tikos persönliches Problem steht bis 8 s.** Was will er, was fehlt ihm, was tut ihm weh?
+- [ ] K6 **Keine komplexen Erklärungen, keine unnötige Vorgeschichte.** Was das Bild zeigt, muss der Text nicht erklären.
+- [ ] K7 **Natürliches amerikanisches Englisch** aus Tikos Ich-Perspektive (ein 10-Jähriger, kein Erzähler-Pathos).
+- [ ] K8 **VO-Planung bei Adam ×1,20** (einmal angewendet). Gemessen in EP007: **3,3 Wörter pro Sekunde VO-Dauer**,
+      3,2 Wörter pro Sekunde Laufzeit. Also 40 s ≈ 125 Wörter, 50 s ≈ 155 Wörter, 60 s ≈ 185 Wörter (inkl. Hook).
+- [ ] K9 **Regelmäßig neue Impulse:** alle 3–5 s eine neue Entwicklung, Wendung oder Pointe (statt I5 2–4 s gilt beides: kein Leerlauf).
+- [ ] K10 **Plot Twist überraschend, aber logisch:** nur aus Gepflanztem (D6), der Zuschauer kann ihn im Nachhinein nachvollziehen.
+- [ ] K11 **Die Geschichte endet vollständig.** Kein Cliffhanger, kein „Part 2“, kein „Follow for more“.
+- [ ] K12 **Länge 40–60 s** (ersetzt D1 110–140 s). Ziel des durchschnittlich angesehenen Anteils: ≥ 80 %.
+- [ ] K13 **Visuelle Qualität halten** (Film-Look, Licht, Welt, Lebendigkeit wie EP007/EP008).
+- [ ] K14 **Keine großen Engine-Upgrades ohne konkreten Bedarf** einer Szene. Erst die Geschichte, dann nur das bauen, was sie braucht.
+- [ ] K15 **Keine generischen KI-Formulierungen, kein erzwungener Humor** („little did I know“, „buckle up“, „and that's when
+      everything changed“, Wortspiele ohne Anlass). Humor kommt aus der Regel und Tikos Blick darauf.
+- [ ] K16 **Absurder, kreativer, unvorhersehbarer, lustiger.** Tiko bleibt der natürliche, menschliche Gegenpol zur verrückten Welt.
+
+**Produktionsablauf V2** (ersetzt die Reihenfolge im Skill, Schritt 1–5):
+1. Handlung (Beats), **fünf Hook-Varianten**, vollständiges englisches Skript.
+2. Kritische Bewertung je 1–10: Originalität, Verständlichkeit, Neugier, Emotion, Humor, erzählerische Logik (Datei `writers/bewertung.md`).
+3. **Sekundengenaues Storyboard** (Zeit von–bis | Bild | VO | SFX/Signature).
+4. **Kurze Vorschauen der 2–3 stärksten Hooks** (die ersten 3–6 s, Entwurfsqualität, Platzhalterstimme).
+5. Erst wenn die kreative Grundlage überzeugt und der Nutzer OK sagt: Shots, Entwurf, QC, voller Render. **Vorher kein voller Render.**
+6. 48 h nach Upload die Zahlen nach `playbook/KANAL_ANALYSE.md` Abschnitt 4 eintragen.
+
+## S. Signature „In this BIZARRE world…“ (verbindlich ab 18.12.2026)
+- [ ] S1 **Erster Satz jeder Folge beginnt mit „In this BIZARRE world, …“** (ersetzt B1 „In this town“ und das Verbot von „bizarre“).
+      Danach die Regel im selben Satz: „In this BIZARRE world, everyone has a price.“
+- [ ] S2 **BIZARRE wird übertrieben betont** (Stimme: lauter, gedehnt, „bi-ZAAAR-re“; Regie-Tag `[dramatic, over-the-top]` nur für das Wort)
+      und gleichzeitig visuell inszeniert mit `engine/signature.py` (eine der drei Varianten, siehe `playbook/SIGNATURE.md`).
+- [ ] S3 **Kein separates Intro, kein Logo, keine Unterbrechung.** Das Signature-Moment liegt **über** dem ersten Ereignis (Frame 0 zeigt
+      schon die Handlung), dauert ≤ 1,2 s und läuft in die Regel weiter.
+- [ ] S4 **Immer derselbe Signature-Sound** (eigener SFX `signature_sting`, ~0,9 s) – Wiedererkennung entsteht durch Gleichheit.
+- [ ] S5 Manga-/Anime-Anmutung (Speedlines, Rasterpunkte, Schockschrift, Realitätsverzerrung), aber **keine Kopie** fremder Werke,
+      keine fremden Figuren, Schriften oder Zeichen-Logos. **Kein Lila** in der Signature (Lila gehört Oma).
+- [ ] S6 ~~Die Variante darf~~ (bis 18.12. abends) Die Variante durfte je Folge passend zur Stimmung gewählt werden (A Panel-Slam, B Realitätsriss, C Schock-Aura); Ton und Wortbild bleiben gleich.
+
+**Signature V2 – das dauerhafte Wiedererkennungsmerkmal (Nutzer-Entscheid 18.12.2026, Vorrang vor S2/S4/S6):**
+- [ ] S7 **Standard ist Variante „M“ (Manga, Schwarz-Weiß)** in `engine/signature.py`: `signature.apply(img, t - t0, "M", focus)`.
+      Bild kippt in Rasterpunkte und Tusche, Speedlines auf Tikos Gesicht, schräges Panel, **BIZARRE groß** (88 % Bildbreite,
+      1,45-fach gestreckt), Buchstaben schlagen einzeln ein. A/B/C bleiben nur als Archiv, nicht mehr wechseln.
+- [ ] S8 **Kurzer Weg zurück zur Farbe:** ein einziger Blitz-Frame (35 % Weiß), Rückkehr in 0,12 s. Kein langer weißer Übergang.
+- [ ] S9 **Kameraimpuls:** Punch-in mit kleinem Dreh-Kick beim Einschlag, kurzer Rück-Snap am Ende (in Variante M eingebaut,
+      kein Extra-Code pro Folge).
+- [ ] S10 **Manga-Lautwort:** „ドン!“ (dt. etwa „BAMM!“) schlägt unten links ein (Systemschrift IPAGothic). Nur allgemeine
+      Manga-Lautwörter, keine Lautwörter/Posen, die einer bestimmten Serie gehören (z. B. kein „ゴゴゴ“).
+- [ ] S11 **Signature-Sound V2:** `audio2.signature_sting()` (Version 2 = Sting + „Whip“ beim Rück-Snap), Gain 0,42, Start = Beginn
+      des Signature-Effekts (BIZARRE-Anfang − 0,06 s). Immer gleich, nie neu würfeln.
+- [ ] S12 **Frame 0 = Handlung, nicht Titel:** Tiko, sein Problem (z. B. die Anzeige) und das absurde Ereignis sind im ersten Frame
+      sichtbar; die Signature liegt ab ~0,5 s darüber, dauert ≤ 1,1 s und läuft ohne Schnitt in die Regel weiter.
+- [ ] S13 **Identität:** Wir imitieren keine „In this town“-Creator. BizarreWorld = verrückte, aber in sich logische Weltregel +
+      Manga-Moment auf BIZARRE + Tiko als ruhiger, echter Junge mitten im Wahnsinn (natürliche Reaktionen, trockener Humor, echte Gefühle).
+      Absurdität sichtbar steigern (Bildidee, Übertreibung, Zahlen), aber nie auf Kosten der Verständlichkeit.
+
+## L. Lebendigkeit (System 1) und Kino-Kamera (System 2) – seit 18.12.2026, gilt für jede neue Szene
+- [ ] L1 **Jede Szene nutzt `engine/life2.py`:** `life2 = dict(look=…, events=…, calm=…, cfg=…)` an der Shot-Klasse,
+      `life2.install(SHOTS)` in `shots.py`. Es ergänzt jede Hauptaktion um diese Bewegungen:
+      - Atmung (eigene Rate und Phase je Figur) und Gewichtsverlagerung (Hüfte über festen Füßen)
+      - Schultern und Torso, asymmetrische Handbewegungen
+      - unregelmäßiges Blinzeln
+      - Blick mit führenden Augen und Reaktionen mit eigener Reaktionszeit (startle, notice, flinch, laugh, slump, lift)
+- [ ] L2 **Freeze-Regel:** `life2.freeze_report(shot)`: Keine Figur ist länger als 5 Frames numerisch still (Schwelle 0,03° pro Frame).
+      Ausnahme ist nur der gewollte Stillstand mit `still` (Zeitstopp-Effekte).
+      Blickziele drehen das Gesicht höchstens 55° von der Kamera weg (Cheat zur Kamera, `life2.CHEAT`), die Augen übernehmen den Rest.
+      `calm`-Fenster dämpfen die Bewegung, frieren aber nicht ein.
+- [ ] L3 **Keine Gleichschaltung:** `life2.sync_report` im Leerlauf (ohne gemeinsame Reaktion) < 0,5 je Figurenpaar.
+      Reagieren alle auf dasselbe Ereignis, reagieren sie zeitversetzt (0,15–0,4 s) und unterschiedlich stark.
+- [ ] L4 **Aktionen bleiben unangetastet:**
+      - Beim Laufen (`_gait`) bewegen sich nur Kopf, Augen und Lider.
+      - Eine Hand mit Requisit (`hold_*`, `lock_*`) wird nie bewegt.
+      - Füße bleiben stehen, die Hüfte bewegt sich darüber.
+- [ ] L5 **Kamera mit `engine/cinecam.py`:** Der Modus folgt dem Beat (`cinecam.choose`). Drehraten:
+      - Erzählung 2–5°/s
+      - Dialog 0,5–2°/s
+      - Reveal kurz 8–15°/s
+      - Emotion 0–0,5°/s
+      - Schlüsselmoment statisch
+
+      `cinecam.qc(CAM, 0, dur)` muss für jedes Segment `ok` zeigen.
+      Der Schwenk einer Reveal-Bewegung (`from_aim`) wird getrennt angegeben und bleibt unter 30°/s.
+- [ ] L6 **Keine Dauerrotation, keine Bewegung ohne Grund:**
+      - Wechselt der Beat, wird geschnitten statt weitergedreht.
+      - Eine Hook hat mindestens drei Einstellungsgrößen.
+      - Emotionale Momente sind ruhig: LOCK oder PUSH_IN.
+      - Keine Wackelkamera, keine Richtungsumkehr innerhalb von 0,5 s.
+- [ ] L7 **Bildaufteilung:**
+      - Die Figur füllt etwa 70 % der Bildhöhe (Richtwert, die Regie geht vor).
+      - Gesichter liegen nie in der Untertitelzone.
+      - Preisschilder und UI haben über alle Einstellungen eine konstante Bildschirmgröße.
+      - Für mehr Tiefe sorgen Vordergrund-Elemente und Figuren im Hintergrund.
+
 ## A. Idee (vor dem Schreiben)
 - [ ] A1 Regel besteht alle 7 Punkte des Regel-Tests (`ideen/IDEEN.md`).
 - [ ] A2 Regel hat Preis oder Gefahr mit Zahl (Geld, Jahre, Tod, Verschwinden, Familie).
@@ -10,7 +110,7 @@ Mit **[auto]** markierte Regeln prüft `python3 playbook/check_script.py`.
 - [ ] A4 Nicht schon als erfolgreiches „In this town“ im Netz vorhanden (kurze Suche).
 
 ## B. Hook (0–10 s)
-- [ ] B1 **[auto]** Erster Satz beginnt mit „In this town,“ oder „In this world,“, 5–14 Wörter, ohne „bizarre“.
+- [ ] B1 **[auto]** ~~„In this town,“ ohne „bizarre“~~ → seit 18.12.2026: Erster Satz beginnt mit **„In this BIZARRE world,“** (Regel S1), 6–14 Wörter.
 - [ ] B2 Das erste Wort fällt bei 0,0 s. Kein Intro, keine Stille, kein Titel.
 - [ ] B3 **[auto]** In den ersten 15 % stehen Zahl, Preis oder Gefahr.
 - [ ] B4 Bis 10 s gibt es Regel, Preis und eine offene Frage.
@@ -27,7 +127,7 @@ Mit **[auto]** markierte Regeln prüft `python3 playbook/check_script.py`.
 - [ ] C7 Stimme hell (F0 um 180–220 Hz), Tempo ≈ 3 Wörter pro Sprechsekunde (Referenz 3,04; EP003/004 2,4–2,7 zu langsam, EP005/006 mit x1,25 4,1–4,6 zu schnell).
 
 ## D. Storytelling
-- [ ] D1 Laufzeit 110–140 s (Referenz-Median 138 s).
+- [ ] D1 ~~Laufzeit 110–140 s~~ → seit 18.12.2026: **40–60 s** (Regel K12). Die Referenzen waren länger, unsere Zahlen zeigen: zu lang.
 - [ ] D2 3–5 Beispiel-Gags zur Regel in den ersten 20 %.
 - [ ] D3 Tiko ist der Außenseiter der Regel („Except me.“ oder „And me?“).
 - [ ] D4 **[auto]** Störung („One night …“) bei 20–45 %.
@@ -67,7 +167,7 @@ Ursache: Die Stimme war per x1,25 auf **4,6 Woerter pro Sprechsekunde** beschleu
 die Stimme wartete auf das Bild. EP005 hatte dasselbe Problem (73 %, 4,1 W/s). Der Skript-Check rechnet nur Woerter pro Minute und hat es nicht gemerkt.
 - [ ] I1 **Sprechanteil 90–95 %** der Laufzeit, gemessen mit `python3 playbook/vo_luecken.py episodes/epNNN` nach `post`
       (nicht geschaetzt). Bei rund 67 s sind das 60–64 s Sprache.
-- [ ] I2 **Woerter und Tempo zusammen planen:** rund 165–185 Woerter bei 67 s (etwa 2,6–2,8 Woerter pro Sekunde Laufzeit),
+- [ ] I2 (Wortzahl seit 18.12.2026 nach K8: Adam ×1,20, 3,3 W/s.) **Woerter und Tempo zusammen planen:** rund 165–185 Woerter bei 67 s (etwa 2,6–2,8 Woerter pro Sekunde Laufzeit),
       gesprochen mit **2,8–3,2 Woertern pro Sprechsekunde**. Keine pauschale Beschleunigung (x1,25) mehr. Erst die erste Zeile
       aufnehmen, Tempo messen, dann den Faktor waehlen (meist 0,9–1,1).
 - [ ] I3 **Die Stimme fuehrt, das Bild folgt.** Erst die VO-Zeitleiste bauen (Saetze mit 0,1–0,2 s Abstand), dann die Shotlaengen

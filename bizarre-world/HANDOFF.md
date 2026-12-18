@@ -1,6 +1,17 @@
 # Bizarre World – Übergabe für den nächsten Claude-Chat
 
-Stand: Mo 14.12.2026, ca. 21:45 UTC (EP008 fertig und geliefert, siehe 7.). Diese Datei zuerst lesen, dann **`playbook/REGELN.md`** (inkl. **H: bei jeder Folge und jeder Überarbeitung alle 15 Referenzvideos per `playbook/ref_sheets.sh` gegen die eigene Fassung abgleichen – der Nutzer will das nicht mehr erwähnen müssen**) (Rezept aus 15 Referenz-Hits,
+Stand: Fr 18.12.2026 (**neue Content-Strategie V2 + Signature gelten**, EP009 in Arbeit, siehe 7.).
+
+> **Seit 18.12.2026 vorrangig:** `playbook/REGELN.md` Teil **K (Content-Strategie V2)** und **S (Signature)**.
+> **Seit 18.12.2026 spät:** System 1 **`engine/life2.py`** (Lebendigkeit) und System 2 **`engine/cinecam.py`** (Kino-Kamera)
+> sind Pflicht für neue Shots (REGELN **L1–L7**, Labor `episodes/lab_life/`, Beispiel `episodes/ep009/hk9n.py`).
+> Kurz: jede Folge für sich verständlich (keine Teile/Cliffhanger), Regel in einem Satz, ungewöhnliches Ereignis im ersten Bild,
+> mind. 5 Hooks, Tikos Problem bis 8 s, **40–60 s**, VO für Adam ×1,20 geplant (≈ 3,3 Wörter/s), überraschende aber logische
+> Wendung, vollständiges Ende. Erste Zeile immer **„In this BIZARRE world, …“** mit Signature-Effekt (`engine/signature.py`,
+> **Standard seit 18.12. abends: Variante M** = Schwarz-Weiß-Manga, großes BIZARRE, „ドン!“, Kameraimpuls, REGELN S7–S13) und Signature-Sound (`audio2.signature_sting()` V2). Ablauf: erst Story, 5 Hooks, Skript, Bewertung,
+> Storyboard und Hook-Vorschauen, **kein voller Render vor dem OK**. Kanalzahlen: `playbook/KANAL_ANALYSE.md`, Signature: `playbook/SIGNATURE.md`.
+
+Diese Datei zuerst lesen, dann **`playbook/REGELN.md`** (inkl. **H: bei jeder Folge und jeder Überarbeitung alle 15 Referenzvideos per `playbook/ref_sheets.sh` gegen die eigene Fassung abgleichen – der Nutzer will das nicht mehr erwähnen müssen**) (Rezept aus 15 Referenz-Hits,
 verbindlich ab EP005, Agenten in `.claude/agents/bw-*`). Danach `SERIES.md` (Serienbibel und Ton-Regeln),
 `.claude/skills/make-episode/SKILL.md` (Ablauf einer Episode) und `PROGRESS.md` (Logbuch).
 
@@ -126,6 +137,7 @@ Details stehen in `SERIES.md` unter „Sound“. Kurz:
 | EP006 | „The Weakest Human – Part 2“ | **Geliefert** mit Adam-Stimme des Nutzers, Film-Look, 56,4 s |
 | EP007 | „The Weakest Human – Part 3: Rise of the Shadow Monarch“ | **Geliefert** (17.12.), 108,1 s, 44 Shots, mit Adam ×1,20 (echte Aufnahme). Voller Render, CHECK OK, −19,5 LUFS. Noch offen: Gegenhören und bw-qc auf die neue Fassung. Bericht: `out/delivery/EP007_QC_Bericht.md` |
 | EP008 | „The Tree That Talks Too Much“ | **Geliefert** (14.12.), 99,5 s, 47 Shots, Platzhalter-Stimme Kokoro. bw-qc Runde 2 = FREIGABE JA, CHECK OK, 12 SOLLTE offen. Lieferung mit Fassungen ohne Platzhalter-Stimme (echte Aufnahme Adam ×1,20, dann `t8.py`). Bericht: `out/delivery/EP008_QC_Bericht.md` |
+| EP009 | „Everyone Has a Price“ | **In Arbeit** (18.12.), erste Folge nach Strategie V2. Hook jetzt **H3N** (6,9 s, `hk9n.py`): H3M neu gebaut mit System 1 + 2, fünf Einstellungen (Orbit, Reveal über die Schulter, Zweier-Einstellung, Punch-in auf das Schild, emotionaler Push-in), Signature M bleibt. LQ-Vorschau `out/preview/EP009_hook_H3N_LQ.mp4` (Platzhalter-Stimme, Entwurf 0,35). Die Zeile „I always thought that meant I'm worth nothing.“ steht jetzt nach der Hook (Storyboard V3, Shot Z0). H3M bleibt als Vorgänger erhalten. Nächster Schritt nach OK: Aufnahme Adam ×1,20 (Skript V2 unverändert), dann die restlichen Shots mit life2 und cinecam. |
 
 Lieferordner: `episodes/ep00X/out/delivery/`. Er enthält:
 - 4 MP4-Fassungen (mit und ohne Untertitel, mit und ohne Musik)

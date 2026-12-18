@@ -214,11 +214,55 @@ def sfx_v2(kind, s):
         return filt(r.standard_normal(n), lo=200, hi=2500) * np.hanning(n), 0.15
     if kind == "tick":
         return click(s), 0.15
+    if kind == "signature_sting":                               # REGELN S4: THE BIZARRE sound, identical in every episode
+        return signature_sting(), 0.42
     if kind == "impact":                                        # punchy low hit for a twist (SFX layer, survives no-music export)
         t = tvec(0.9)
         x = np.sin(2 * np.pi * np.cumsum(55 * np.exp(-t * 3) + 35) / SR) * env_ad(len(t), 0.004, 0.7)
         return x + filt(r.standard_normal(len(t)), lo=100, hi=2000) * np.exp(-t / 0.04) * 0.4, 0.3
     return None
+
+
+def signature_sting(version=2):
+    """The recognisable BIZARRE sting (about 1.0 s, own synthesis, fixed seed so it never changes):
+    0.00-0.12 s reverse-noise suck-in, 0.12 s impact (sub drop + taiko-like thud + metallic clang),
+    a dissonant brass stab (tritone) falling a tritone (F#4 -> C4) like a cartoon "dun-DUN", and a bright glint on top.
+    Place it so 0.12 s lands on the stressed syllable "ZAR" of BIZARRE."""
+    r = np.random.default_rng(1218)
+    n = secs(1.05)
+    t = tvec(1.05)
+    x = np.zeros(n)
+    i0 = secs(0.12)
+    pre = filt(r.standard_normal(i0), lo=800, hi=9000) * np.linspace(0, 1, i0) ** 3
+    x[:i0] += pre * 0.5
+    u = t[: n - i0]
+    sub = np.sin(2 * np.pi * np.cumsum(70 * np.exp(-u * 9) + 38) / SR) * np.exp(-u / 0.45)
+    thud = filt(r.standard_normal(len(u)), lo=40, hi=400) * np.exp(-u / 0.06) * 0.9
+    clang = sum(np.sin(2 * np.pi * f * u + j) * np.exp(-u / (0.25 / (1 + j * 0.4))) for j, f in enumerate((523, 1187, 1993, 2871, 3517))) * 0.12
+    def saw(f, uu):
+        ph = np.cumsum(np.full(len(uu), f)) / SR
+        return 2 * (ph - np.floor(ph + 0.5))
+    stab_len = secs(0.34)
+    su = u[:stab_len]
+    stab = sum(saw(midi(m), su) for m in (54, 60, 66)) * env_ad(stab_len, 0.004, 0.3)
+    stab = filt(stab, lo=120, hi=2600) * 0.33
+    fall = np.zeros(len(u))
+    j0 = secs(0.36)
+    fu = u[: len(u) - j0]
+    fall[j0:] = filt(sum(saw(midi(m), fu) for m in (48, 54, 60)), lo=90, hi=1800) * np.exp(-fu / 0.22) * 0.3
+    glint = np.sin(2 * np.pi * 4186 * u) * np.exp(-u / 0.05) * 0.15
+    body = sub * 0.9 + thud + clang + fall + glint
+    body[:stab_len] += stab
+    x[i0:] += body
+    if version >= 2:                                            # V2 (18.12.): the camera snap-back gets its own whip
+        j = secs(0.70)
+        wl = secs(0.16)
+        wu = tvec(0.16)
+        whip = filt(r.standard_normal(wl), lo=600, hi=7000) * np.sin(np.pi * wu / 0.16) ** 2 * 0.35
+        whip += np.sin(2 * np.pi * np.cumsum(900 - 3500 * wu) / SR) * env_ad(wl, 0.01, 0.12) * 0.12
+        x[j:j + wl] += whip[:n - j]
+    x = reverb(x, 0.9, 0.22, seed=12)
+    return x / (np.max(np.abs(x)) + 1e-9) * 0.95
 
 
 # ================================================================ 2. adaptive score (own composition)

@@ -10,7 +10,14 @@ Work in `bizarre-world/` (this skill's project folder; `cd` there first). **Read
 and use `episodes/ep004/` as the reference for every pattern (acts, shots, episode.py, VO plan, SFX).
 
 The user is the producer. Talk to them in German, briefly. Episode content (VO, captions) is English.
-There is **exactly one stop**: the preview sheet (step 5). Everything before and after runs without asking,
+**Since 18.12.2026 (REGELN K/S, playbook/KANAL_ANALYSE.md):** creative foundation first. Order: story beats, **five hook
+variants**, full English script → critical score 1–10 per hook and for the script (originality, clarity, curiosity, emotion,
+humour, logic) in `writers/bewertung.md` → second-accurate storyboard `STORYBOARD.md` → short previews (3–6 s, draft) of the
+2–3 strongest hooks with the BIZARRE signature (`engine/signature.py`). **Then stop and send these to the user. No full render
+before the creative foundation is approved.** 40–60 s, standalone story, "In this BIZARRE world, …" first line,
+VO planned at Adam ×1.20 = 3.3 words/s (≈155 words for 50 s).
+
+There are **two stops**: the creative package (hooks, script, storyboard, hook previews) and the preview sheet (step 5). Everything before and after runs without asking,
 unless something is blocked.
 
 ## 1. Idea → story
@@ -20,7 +27,7 @@ unless something is blocked.
 - Input: the user's idea, or none: then invent a new rule that no earlier episode used (`ls episodes/`, read their `STORY.md`).
 - `python3 bw.py new epNNN "Title"` (next free number), then fill `episodes/epNNN/STORY.md`: idea, the rule, beats along
   the SERIES.md structure, VO table, shot list (ID, duration, stage, action, camera).
-- 300–400 words, 110–140 s, grouped into 6–12 VO lines (fewer generations, fluent delivery). Every line must be showable with our engine (minifigs, props, sets) – if a beat
+- ~~300–400 words, 110–140 s~~ 125–185 words, 40–60 s (REGELN K8/K12), grouped into 10–16 VO lines (fewer generations, fluent delivery). Every line must be showable with our engine (minifigs, props, sets) – if a beat
   needs something we can't build convincingly, rewrite the beat.
 
 ## 2. Voice-over (ElevenLabs MCP)
@@ -51,6 +58,13 @@ unless something is blocked.
 - **Camera check while building shots (playbook E4):** at least every third shot is a wide/aerial shot of the world the text names,
   the camera moves in at least half of the shots, close-ups only on feeling and punchline; average shot ≤ 2.5 s (`bw.py epNNN timeline`).
 - Design lock (SERIES.md): never change cast designs, hair, proportions, `mfig.py`, `arm_motion.py`.
+
+## 3a. Life + camera (System 1 + 2, mandatory since 18.12.2026)
+- Every shot class gets `life2 = dict(...)`: gaze targets, events for reactions, `calm` windows for intended stillness.
+- `shots.py` calls `life2.install(SHOTS)`.
+- Camera: a `cinecam.CineCam` plan. Choose the mode by beat (`cinecam.choose`).
+- Before any render, run `life2.freeze_report(shot)`, `life2.sync_report(shot)` and `cinecam.qc(CAM, 0, dur)`. All three must pass (REGELN L1–L7).
+- Example: `episodes/ep009/hk9n.py` (H3N). Lab: `episodes/lab_life/`.
 
 ## 3b. Reference comparison (every episode AND every correction pass – never wait to be asked)
 - `bash playbook/ref_sheets.sh <folder with the 15 reference mp4s> <latest cut.mp4> <scratchpad>/refs`, then look at ALL 15 sheets

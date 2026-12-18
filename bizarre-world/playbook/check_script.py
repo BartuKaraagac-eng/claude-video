@@ -39,9 +39,9 @@ if a.episode:
     lines = [re.sub(r"\[[^\]]*\]\s*", "", v["prompt"]).strip() for v in w.values()]
     durs = [v["dur"] for v in w.values()]
 elif a.script:
-    lines = [l.strip() for l in open(a.script) if l.strip() and not l.startswith("#")]
+    lines = [re.sub(r"\[[^\]]*\]\s*", "", l).strip() for l in open(a.script) if l.strip() and not l.startswith("#")]   # audio tags are not words
 else:
-    lines = [l.strip() for l in sys.stdin if l.strip() and not l.startswith("#")]
+    lines = [re.sub(r"\[[^\]]*\]\s*", "", l).strip() for l in sys.stdin if l.strip() and not l.startswith("#")]
 text = " ".join(lines)
 words = text.split()
 sents = [s for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
@@ -49,14 +49,12 @@ low = text.lower()
 
 # 1 rule line
 first = sents[0]
-if re.match(r"in this (town|world|city|school|family|house|country)\b", first.lower()):
-    out("PASS", f"rule line: {first!r}")
+if re.match(r"\[?[^\]]*\]?\s*in this bizarre world\b", first.lower()) or first.lower().startswith("in this bizarre world"):
+    out("PASS", f"signature rule line (REGELN S1): {first!r}")
 else:
-    out("FAIL", f"first sentence must start 'In this town/world, ...' -> {first!r}")
+    out("FAIL", f"first sentence must start 'In this BIZARRE world, ...' (REGELN S1, since 18.12.2026) -> {first!r}")
 if not RULE_WORDS[0] <= len(first.split()) <= RULE_WORDS[1]:
     out("WARN", f"rule line has {len(first.split())} words (refs {RULE_WORDS[0]}-{RULE_WORDS[1]})")
-if "bizarre" in first.lower():
-    out("WARN", "'bizarre' in the rule line: the refs never say it, the rule itself must be bizarre")
 first20 = " ".join(words[: max(25, len(words) // 6)]).lower()
 if re.search(STAKE, first20):
     out("PASS", "stake/number in the first 15 % (cost, count or danger)")

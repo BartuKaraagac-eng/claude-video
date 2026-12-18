@@ -29,3 +29,6 @@ Schreibe nur `episodes/<ep>/writers/6_qc.md`:
 
 Behaupte nie, etwas gesehen oder geprüft zu haben, das du nicht angesehen hast. Antwort an die Hauptsession: 3 Zeilen Deutsch
 (Freigabe ja/nein, Zahl der MUSS/SOLLTE-Mängel, wichtigster Mangel).
+
+**Seit 18.12.2026 gilt vorrangig `bizarre-world/playbook/REGELN.md` Abschnitt K (Content-Strategie V2) und S (Signature), Zahlen in `playbook/KANAL_ANALYSE.md`.**
+- Prüfe zusätzlich: Frame 0 zeigt ein ungewöhnliches Ereignis (K3), das BIZARRE-Signature-Moment ist lesbar, ≤ 1,2 s, ohne Lila, ohne Unterbrechung (S3, S5).

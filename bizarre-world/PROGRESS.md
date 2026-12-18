@@ -183,3 +183,50 @@
 - Alter Lieferordner (Kokoro-Platzhalter) nach `out/backup/delivery_platzhalter_kokoro/` verschoben, neu geliefert.
 - QC-Bericht `EP007_QC_Bericht.md` geschrieben. Offen: Gegenhören, bw-qc auf neue Fassung.
 - Nicht committet, nicht gepusht.
+
+## 18.12.2026 – Content-Strategie V2, Signature, EP009 „Everyone Has a Price“
+- Kanalbewertung EP007 gegen die Richtwerte aus dem Algorithmus-Video: `playbook/KANAL_ANALYSE.md` (33,6 % angesehen statt 70–90 %,
+  Serie verliert pro Teil Zuschauer, 108 s zu lang). Folgerung: eigenständige Folgen, 40–60 s, starkes erstes Bild.
+- Regeln dauerhaft verankert: `REGELN.md` Teil K (K1–K16 + Produktionsablauf V2) und Teil S (Signature), `SERIES.md`,
+  Skill `make-episode`, `check_script.py` (erste Zeile muss „In this BIZARRE world“ enthalten), alle bw-Agenten, HANDOFF.
+- Signature gebaut: `engine/signature.py` (Varianten A Panel-Slam, B Glitch-Swirl, C Schock-Aura), `audio2.signature_sting()`,
+  `post.py` blendet „BIZARRE“ in den ersten 4 s aus den Untertiteln aus. Doku `playbook/SIGNATURE.md`.
+- EP009: Story, 5 Hooks mit Bewertung, Skript (16 Zeilen, 159 Wörter, ≈ 51 s, check_script 0 FAIL), sekundengenaues Storyboard.
+- Hook-Vorschauen H1 (Bus wendet, A), H5 (Saft-Schwester, A), H3 (Million ins Gesicht, C): `episodes/ep009/hk9.py`, `w9.py`,
+  `preview9.py` → `out/preview/EP009_hook_H*.mp4`. Platzhalter-Stimme Kokoro, nur die Vorschau-Shots gerendert
+  (`--no-qc`, kein bw-qc, weil keine Folge). Kein voller Render der Folge. Nicht committet.
+
+## 18.12.2026 abends – Signature V2 (Variante M) und finale Hook H3M für EP009
+- Nutzer-Entscheid: H3 als Grundlage, dazu die Schwarz-Weiß-Manga-Inszenierung von BIZARRE aus H5; Signature soll dauerhaftes
+  Wiedererkennungsmerkmal werden. Umgesetzt als **Variante M** in `engine/signature.py` (A/B/C bleiben): 1 Blitz-Frame statt
+  weißem Übergang, BIZARRE 88 % breit und 1,45-fach hoch, Punch-in + Dreh-Kick + Rück-Snap, Lautwort „ドン!“ (IPAGothic).
+  `audio2.signature_sting()` V2 mit Whip beim Rück-Snap. Regeln: `REGELN.md` S7–S13, `SIGNATURE.md`, `SERIES.md`.
+- `check_script.py`: Regie-Tags in eckigen Klammern wurden als Wörter gezählt (und ließen die erste Zeile durchfallen) – behoben,
+  Schwellen unverändert.
+- EP009: neuer Hook-Shot `hk9.H3M` (Frame 0 = Tiko, $0, fliegendes Geld; Geld-Laubbläser; Milliardär „$9,999,999,999“;
+  Schild rattert wie ein Spielautomat und schnappt auf $0; Push-in „worth nothing“). Skript V2 (175 Wörter, ≈ 53 s, 0 FAIL),
+  Storyboard V2 (24 Shots). Schwester-Saft-Szene bleibt (S01). Vorschau `out/preview/EP009_hook_H3M.mp4`, Platzhalter-Stimme.
+  Kein voller Render der Folge. Nicht committet.
+
+
+## 18.12.2026 spät – System 1 (life2) + System 2 (cinecam), Labor, Hook H3N
+- Neu: `engine/life2.py` (Lebendigkeit) und `engine/cinecam.py` (Kino-Kamera), siehe ENGINE_CHANGELOG. `mfig.py` und `arm_motion.py` sind unverändert.
+- Labor `episodes/lab_life/`: 5 Szenen jeweils alt und neu (Stand, Dialog, Laufen mit Tracking, emotionale Nahaufnahme,
+  Comedy-Gruppe), Entwurf 0,35, Vergleich nebeneinander `out/preview/LAB_alt_vs_neu.mp4` (`compare.sh`).
+  Messung freeze_report (längster Stillstand in Frames):
+  - alt: 8–10 in 4 von 5 Szenen
+  - neu: 1–5 in allen Szenen
+
+  Gefundene und behobene Fehler:
+  - Dialog: Der Kopf drehte zu weit weg von der Kamera. Der Kopfanteil des Blicks sinkt von 0,72 auf 0,55.
+  - Nahaufnahme: Das Senken des Kopfes verdeckte das Gesicht. Der Pitch ist jetzt begrenzt, die Augen übernehmen.
+  - Comedy: Der Punch-in war zu eng.
+  - Atem-Gleichtakt zweier Figuren: Jede Figur hat jetzt eine eigene Phase (goldener Schnitt).
+- REGELN Teil L (L1–L7), SERIES, Skill (3a), HANDOFF aktualisiert.
+- EP009: Hook H3N (6,9 s) mit beiden Systemen.
+  - Geld fliegt jetzt nach Physik: Luftwiderstand, Endgeschwindigkeit, Flattern; die Scheine bleiben liegen, wo sie landen.
+  - Milliardär: Körpersprache, Rückstoß des Bläsers.
+  - Tiko: Ducken bei Treffern, Hoffnung beim Rattern, Schultern fallen.
+  - Preisschilder: konstante Größe auf dem Bildschirm.
+  - Neue Platzhalter-VO „H3N“.
+  - LQ-Vorschau erstellt. Nur Einzelbilder und Bildstreifen angesehen, kein volles Abspielen mit Ton geprüft.
