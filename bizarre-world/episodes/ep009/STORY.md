@@ -44,3 +44,9 @@ Bill will bar zahlen, Tiko und Papa müssen ihn festhalten (sein eigener Befehl)
 - **Bill:** Kaffee = Lächeln und Schrei in einem Gesicht; Dino = Buchhalter-Anruf, er legt auf (Verdrängung); Vulkan = reine Freude, Quittung küssen.
   Er ist gierig, nicht dumm: sein Befehl an Tiko und Papa bindet auch sie, wenn er selbst zahlen will.
 - **Tiko:** füttert Bills Gier bewusst, ahnt beim Vulkan nichts („How bad could it be?“ mit leichtem Schulterzucken).
+
+## Audio-Entscheidungen (19.12.)
+- Erzähler: Adam, `eleven_v4`, ×1,20 einmal. Papa-Gesang: **eigene, andere Stimme für Papa** (Nutzer hat sie, geändert 19.12., nicht mehr Adam), `[singing] [off-key] …`, **ohne** ×1,20; vom Nutzer erzeugt. Papa hat sonst keine gesprochene Zeile.
+- Das Wort „BIZARRE“ im Signature-Moment: **selbst gemachte Stimme des Nutzers** (Dio-artige, theatralische Betonung, eigene Aufnahme, keine Originalstimme
+  und kein Klon einer fremden Person). Die Datei (ca. 1 s, trocken) legt der Nutzer vor. Einbau: Adams Wort „BIZARRE“ anhand der Wortzeiten herausschneiden
+  oder darunter mischen, die Aufnahme auf den Treffer des großen BIZARRE (Signature M, „ドン!“, Kameraimpuls) legen.

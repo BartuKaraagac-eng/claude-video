@@ -33,3 +33,11 @@ Comedy-Timing, visuelles Storytelling. Das Skript ist **final und freigegeben** 
 - Neues Set braucht neuen `set_name`. Render-Warteschlangen müssen fertige Shots überspringen. Backups vor Änderungen.
 - Bekannte Fehlerarten aus der alten QC (gelten weiter): Sohlen flackern im Sitzen, Aufstehen ohne Gewichtsverlagerung, fehlendes Kopfschütteln bei „no“,
   Objekte, die Schilder oder Gesichter kreuzen, zu kleine Figuren in Totalen.
+
+## Audio-Eingang vom 19.12. (lokal in `vo/eingang_19_12/`, NICHT committet, Stimmproben)
+- `adam_erzaehler_roh_85s.mp3`: Adam („Dominant, Firm“), eleven_v4, **roh, ohne ×1,20**, 85,3 s, −17,3 LUFS, Peak −1,2 dBFS. Mit ×1,20 einmal ≈ 71 s,
+  also **über dem Ziel 40–60 s** (≈ 3,05 Wörter/s gesamt). Entscheidung offen: Text kürzen (siehe STORY.md „Offen“) oder Länge akzeptieren.
+- `fish_6_8s.wav` (6,83 s) und `fish_2_0s.wav` (2,00 s): Fish-Audio-Dateien, beide mit Peak 0,0 dBFS (evtl. übersteuert, prüfen), −12,3 / −10,4 LUFS.
+  **Noch nicht abgehört oder per ASR zugeordnet.** Vermutung: 6,8 s = Papa-Gesang, 2,0 s = Wort „BIZARRE“ (2,0 s ist länger als die geplanten 0,6–1,0 s, müsste gekürzt werden).
+- Die Dateien liegen nur in dieser Container-Sitzung. In einem neuen Chat muss der Nutzer sie erneut hochladen, sonst sind sie weg.
+- Für Wortzeiten: lokales ASR `scratchpad/asr2` (sherpa-onnx zipformer) und Skript `scratchpad/ttsrun/align.py` (erwartet Satz-WAVs plus `sentences.json`; für eine Gesamtdatei anpassen).
