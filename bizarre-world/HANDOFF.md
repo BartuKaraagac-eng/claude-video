@@ -2,9 +2,16 @@
 
 Stand: Fr 18.12.2026 (**neue Content-Strategie V2 + Signature gelten**, EP009 in Arbeit, siehe 7.).
 
+> **Seit 19.12.2026: EP009 hat eine neue Story (V6).** Skript V6 ist **freigegeben und final**. Zuerst `episodes/ep009/NEUE_SITZUNG.md`, `STORY.md` und `playbook/ANIMATION_STAND.md` lesen, den Rest nur bei Bedarf. Wartet auf die Audiodatei des Nutzers (ElevenLabs), vorher keine Animation.
 > **Seit 18.12.2026 vorrangig:** `playbook/REGELN.md` Teil **K (Content-Strategie V2)** und **S (Signature)**.
 > **Seit 18.12.2026 spät:** System 1 **`engine/life2.py`** (Lebendigkeit) und System 2 **`engine/cinecam.py`** (Kino-Kamera)
 > sind Pflicht für neue Shots (REGELN **L1–L7**, Labor `episodes/lab_life/`, Beispiel `episodes/ep009/hk9n.py`).
+> **Seit 18.12.2026 abends:** System 3 **`engine/acting.py`** (Character Acting, REGELN **L8–L10**), Arme nicht mehr im Körper,
+> life2 V2 (Vorzeichenfehler behoben). A/B-Tests: `episodes/lab_life/compare2.sh` (Animation bei gleicher Kamera, Kamera getrennt).
+> H3N muss vor dem Final mit Acting überarbeitet und neu gerendert werden.
+> **Studio (seit 18.12.2026 spät):** Neun Rollen als Subagents in `.claude/agents/` (Repo-Wurzel), Ablauf, Modelle und Aufruf
+> in **`playbook/STUDIO.md`**, Wissen in `playbook/` (animation, kamera, audio, schnitt, qc, research, LESSONS_LEARNED.md).
+> Neue Agenten (bw-research, bw-director, bw-animation, bw-engine, bw-audio, bw-editing) sind erst in einer neuen Sitzung aufrufbar und dort noch zu testen.
 > Kurz: jede Folge für sich verständlich (keine Teile/Cliffhanger), Regel in einem Satz, ungewöhnliches Ereignis im ersten Bild,
 > mind. 5 Hooks, Tikos Problem bis 8 s, **40–60 s**, VO für Adam ×1,20 geplant (≈ 3,3 Wörter/s), überraschende aber logische
 > Wendung, vollständiges Ende. Erste Zeile immer **„In this BIZARRE world, …“** mit Signature-Effekt (`engine/signature.py`,
@@ -137,7 +144,7 @@ Details stehen in `SERIES.md` unter „Sound“. Kurz:
 | EP006 | „The Weakest Human – Part 2“ | **Geliefert** mit Adam-Stimme des Nutzers, Film-Look, 56,4 s |
 | EP007 | „The Weakest Human – Part 3: Rise of the Shadow Monarch“ | **Geliefert** (17.12.), 108,1 s, 44 Shots, mit Adam ×1,20 (echte Aufnahme). Voller Render, CHECK OK, −19,5 LUFS. Noch offen: Gegenhören und bw-qc auf die neue Fassung. Bericht: `out/delivery/EP007_QC_Bericht.md` |
 | EP008 | „The Tree That Talks Too Much“ | **Geliefert** (14.12.), 99,5 s, 47 Shots, Platzhalter-Stimme Kokoro. bw-qc Runde 2 = FREIGABE JA, CHECK OK, 12 SOLLTE offen. Lieferung mit Fassungen ohne Platzhalter-Stimme (echte Aufnahme Adam ×1,20, dann `t8.py`). Bericht: `out/delivery/EP008_QC_Bericht.md` |
-| EP009 | „Everyone Has a Price“ | **In Arbeit** (18.12.), erste Folge nach Strategie V2. Hook jetzt **H3N** (6,9 s, `hk9n.py`): H3M neu gebaut mit System 1 + 2, fünf Einstellungen (Orbit, Reveal über die Schulter, Zweier-Einstellung, Punch-in auf das Schild, emotionaler Push-in), Signature M bleibt. LQ-Vorschau `out/preview/EP009_hook_H3N_LQ.mp4` (Platzhalter-Stimme, Entwurf 0,35). Die Zeile „I always thought that meant I'm worth nothing.“ steht jetzt nach der Hook (Storyboard V3, Shot Z0). H3M bleibt als Vorgänger erhalten. Nächster Schritt nach OK: Aufnahme Adam ×1,20 (Skript V2 unverändert), dann die restlichen Shots mit life2 und cinecam. |
+| EP009 | „Free to a Good Home“ (alt: „Everyone Has a Price“) | **Neustart 19.12.: Skript V6 final und freigegeben** (`episodes/ep009/STORY.md`, `NEUE_SITZUNG.md`, `writers/4_skript_V6.txt`); wartet auf die Audiodatei des Nutzers. Alte Story verworfen, keine Renderarbeit bis zur Freigabe. Neuer Ablauf: Skript, Vertonung (Adam), Storyboard, LQ-Vorschau, QC, Render. Stand der Animationssysteme: `playbook/ANIMATION_STAND.md`. Älterer Stand (18.12.): **In Arbeit**, erste Folge nach Strategie V2. Hook jetzt **H3N** (6,9 s, `hk9n.py`): H3M neu gebaut mit System 1 + 2, fünf Einstellungen (Orbit, Reveal über die Schulter, Zweier-Einstellung, Punch-in auf das Schild, emotionaler Push-in), Signature M bleibt. LQ-Vorschau `out/preview/EP009_hook_H3N_LQ.mp4` (Platzhalter-Stimme, Entwurf 0,35). Die Zeile „I always thought that meant I'm worth nothing.“ steht jetzt nach der Hook (Storyboard V3, Shot Z0). H3M bleibt als Vorgänger erhalten. Nächster Schritt nach OK: Aufnahme Adam ×1,20 (Skript V2 unverändert), dann die restlichen Shots mit life2 und cinecam. |
 
 Lieferordner: `episodes/ep00X/out/delivery/`. Er enthält:
 - 4 MP4-Fassungen (mit und ohne Untertitel, mit und ohne Musik)
