@@ -29,7 +29,7 @@ import mfig
 import motion as M
 import tiko_anim as TA
 
-VERSION = 1
+VERSION = 2   # 18.12. late: lean signs fixed (lean > 0 is BACK), splay starts from the figure, drift/floor knobs
 FPS = 30
 
 # ---------------------------------------------------------------- character table
@@ -47,12 +47,12 @@ PERSONA = {
 NAMED = {
     # the billionaire: slow, wide, chest out, chin up, few blinks (he has nothing to fear)
     "bill": dict(energy=0.8, tempo=0.7, blink=4.8, breath=(0.21, 1.2), weight=0.13, hands=2.0, gaze=0.8, react=0.34,
-                 posture=dict(body_lean=-2.5, hpitch=-4.0, rsplay=-3.0, lsplay=-3.0)),
+                 posture=dict(body_lean=2.5, hpitch=-4.0, rsplay=3.0, lsplay=3.0)),   # lean > 0 = back (chest out)
     "sister": dict(energy=1.2, tempo=1.35, blink=2.6, hands=6.0, react=0.27),
     "passer": dict(react=0.38),
 }
 
-CHEAT = 55.0                      # max angle between face and camera that a gaze turn may create (dialogue cheat)
+CHEAT = 40.0                      # max angle between face and camera that a gaze turn may create (dialogue cheat)
 CHANS = ("body_lean", "body_roll", "twist", "hy", "hpitch", "hroll", "ra", "la", "rh", "lh", "rbend", "lbend",
          "rsplay", "lsplay", "lean", "roll", "pelvis_x", "pelvis_z")
 
@@ -156,12 +156,12 @@ def _angles(src, dst, yaw):
 # ---------------------------------------------------------------- reactions
 REACT = {
     #            head pull  lean   shoulder  blink  look_for  hold   decay
-    "startle": dict(pull=-6.0, lean=-3.5, sh=7.0, look=1.0, hold=0.7, decay=0.9),
+    "startle": dict(pull=-6.0, lean=3.5, sh=7.0, look=1.0, hold=0.7, decay=0.9),
     "notice": dict(pull=0.0, lean=0.0, sh=0.0, look=1.0, hold=1.2, decay=0.8),
-    "flinch": dict(pull=-9.0, lean=-5.0, sh=10.0, look=0.4, hold=0.4, decay=0.6),
-    "laugh": dict(pull=-8.0, lean=-3.0, sh=4.0, look=0.0, hold=1.0, decay=0.6, bob=1.0),
-    "slump": dict(pull=3.5, lean=2.5, sh=-6.0, look=0.0, hold=99.0, decay=1.2),
-    "lift": dict(pull=-3.0, lean=-1.5, sh=3.0, look=1.0, hold=1.0, decay=0.8),
+    "flinch": dict(pull=-9.0, lean=5.0, sh=10.0, look=0.4, hold=0.4, decay=0.6),
+    "laugh": dict(pull=-8.0, lean=3.0, sh=4.0, look=0.0, hold=1.0, decay=0.6, bob=1.0),
+    "slump": dict(pull=3.5, lean=-2.5, sh=-6.0, look=0.0, hold=99.0, decay=1.2),
+    "lift": dict(pull=-3.0, lean=1.5, sh=3.0, look=1.0, hold=1.0, decay=0.8),
 }
 
 
@@ -214,6 +214,8 @@ def apply(f, p, t, ctx, others):
     for a, b in (ctx.get("calm") or {}).get(name, ()):
         calm = max(calm, ss(a - 0.3, a, t) * (1 - ss(b, b + 0.3, t)))
     e = c["energy"] * (1.0 - 0.5 * calm) * float(ctx.get("amt", 1.0))
+    ed = e * float(ctx.get("drift", 1.0))                     # slow random drifts (acting turns them down)
+    floor = 1.0 if ctx.get("floor", True) else 0.0           # forced motion floor (off when an acting layer leads)
     tp = c["tempo"]
 
     def nz(k, rate):
@@ -230,12 +232,12 @@ def apply(f, p, t, ctx, others):
     d = {k: 0.0 for k in CHANS}
     if not walking:
         d["body_lean"] += 0.55 * br * e + off["body_lean"]
-        d["body_roll"] += 1.1 * wsh * e
-        d["twist"] += 1.6 * nz(22, 0.22) * e
+        d["body_roll"] += 1.1 * wsh * ed
+        d["twist"] += 1.6 * nz(22, 0.22) * ed
         if p.get("planted_knees") and "ankle_r" in p:       # feet stay, the hips travel over them
-            d["pelvis_x"] += c["weight"] * wsh * e
+            d["pelvis_x"] += c["weight"] * wsh * ed
         else:
-            d["roll"] += 0.5 * wsh * e
+            d["roll"] += 0.5 * wsh * ed
         sh = 1.2 * br * e + off["sh"]                         # shoulders rise with the breath / with a startle
         if not holds_r:
             d["ra"] += 0.35 * sh + 1.4 * nz(30, 0.3) * e
@@ -249,15 +251,15 @@ def apply(f, p, t, ctx, others):
             d["lbend"] += 1.4 * nz(35, 0.33) * e
         if off["bob"]:                                        # laughing: shoulder bob, irregular
             bob = off["bob"] * (0.6 + 0.4 * nz(36, 2.0))
-            d["body_lean"] += -2.2 * bob * abs(math.sin(t * 15.0 + s))
+            d["body_lean"] += 2.2 * bob * abs(math.sin(t * 15.0 + s))
             d["hpitch"] += -2.0 * bob * abs(math.sin(t * 15.0 + s + 0.4))
     d["hpitch"] += -0.6 * br * e + off["hpitch"] + 0.8 * nz(40, 0.35) * e
     # motion floor: the head drifts on a tiny ellipse (roll 1.2 deg, pitch 0.8 deg, ~0.3 Hz, own phase) - at every moment at
     # least one channel moves > 0.03 deg per frame, so no pose is ever numerically frozen (5-frame rule)
     phq = 2 * math.pi * 0.3 * (t + ph0) + 0.6 * M.noise(t + ph0, s + 95, 0.12)
-    d["hroll"] += -0.9 * wsh * e + 0.7 * nz(41, 0.3) * e + 1.2 * math.cos(phq)
-    d["hpitch"] += 0.8 * math.sin(phq)
-    d["hy"] += 1.2 * nz(42, 0.25) * e
+    d["hroll"] += -0.9 * wsh * ed + 0.7 * nz(41, 0.3) * ed + 1.2 * math.cos(phq) * floor
+    d["hpitch"] += 0.8 * math.sin(phq) * floor
+    d["hy"] += 1.2 * nz(42, 0.25) * ed
     # posture offsets (body language) - eased in from t=0 so they never pop
     for k, v in c["posture"].items():
         if k in ("rsplay", "ra") and holds_r or k in ("lsplay", "la") and holds_l:
@@ -267,42 +269,58 @@ def apply(f, p, t, ctx, others):
     # gaze: explicit target > event target > none (keep the authored look); eyes lead, the head follows to 70 %
     look_spec = (ctx.get("look") or {}).get(name)
     src = head_point(f, p)
-    want = None
     if callable(look_spec):
         look_spec = look_spec(t)
-    if isinstance(look_spec, str):
-        q = others.get(look_spec)
-        if q is not None:
-            want = head_point(*q)
-    elif look_spec is not None:
-        want = np.asarray(look_spec, float)
+    yaw0 = p.get("yaw", 0.0)
+
+    def _ang(spec):                                          # (rel, pitch) of one target spec, None = no target
+        if spec is None:
+            return None
+        if isinstance(spec, str):
+            q = others.get(spec)
+            return _angles(src, head_point(*q), yaw0) if q is not None else None
+        return _angles(src, np.asarray(spec, float), yaw0)
+
+    eye_rel = None
+    if isinstance(look_spec, dict):                          # a gaze change in progress (gaze_keys): blend the ANGLES,
+        A, B = _ang(look_spec.get("a")) or (0.0, 0.0), _ang(look_spec.get("b")) or (0.0, 0.0)   # never the points
+        wh, we = look_spec["w"], look_spec.get("we", look_spec["w"])
+        aw = (A[0] + (B[0] - A[0]) * wh, A[1] + (B[1] - A[1]) * wh)
+        eye_rel = (A[0] + (B[0] - A[0]) * we, A[1] + (B[1] - A[1]) * we)   # the eyes get there first
+        ex_w = 0.0 if look_spec.get("a") is None and look_spec.get("b") is None else 1.0
+    else:
+        aw = _ang(look_spec)
+        ex_w = 1.0 if aw is not None else 0.0
     lx0, ly0 = p.get("look") or (0.0, 0.0)
-    w_ex = 1.0 if want is not None else 0.0
+    w_ex = ex_w
     if w_ex or gw > 0.0:
-        rel_w = pit_w = rel_e = pit_e = 0.0
-        if want is not None:
-            rel_w, pit_w = _angles(src, want, p.get("yaw", 0.0))
+        rel_w, pit_w = aw if aw is not None else (0.0, 0.0)
+        rel_e = pit_e = 0.0
         if tgt is not None:
-            rel_e, pit_e = _angles(src, tgt, p.get("yaw", 0.0))
+            rel_e, pit_e = _angles(src, tgt, yaw0)
         w = max(w_ex, gw)
         rel = (rel_w * w_ex * (1 - gw) + rel_e * gw) / max(1e-6, w_ex * (1 - gw) + gw)
         pit = (pit_w * w_ex * (1 - gw) + pit_e * gw) / max(1e-6, w_ex * (1 - gw) + gw)
         head = max(-55.0, min(55.0, 0.55 * rel * c["gaze"]))   # the eyes do the rest (face stays readable)
+        tw = max(-12.0, min(12.0, 0.18 * rel)) if (not walking and not holds_r and not holds_l) else 0.0
         campos = ctx.get("_cam")
-        if campos is not None and ctx.get("cheat", True):       # cheat to camera: the face never turns more than
-            cam_yaw = math.degrees(math.atan2(campos[0] - src[0], campos[2] - src[2]))   # CHEAT deg away from the lens
-            yaw0 = p.get("yaw", 0.0)
-            off = (yaw0 + head - cam_yaw + 180.0) % 360.0 - 180.0
+        if campos is not None and ctx.get("cheat", True):       # cheat to camera: head + torso turn never take the face
+            cam_yaw = math.degrees(math.atan2(campos[0] - src[0], campos[2] - src[2]))   # more than CHEAT deg off the lens
             lim = ctx.get("cheat_deg", CHEAT)
-            base = (yaw0 + p.get("hy", 0.0) - cam_yaw + 180.0) % 360.0 - 180.0
+            base = (yaw0 + p.get("hy", 0.0) + p.get("twist", 0.0) - cam_yaw + 180.0) % 360.0 - 180.0
+            off = (yaw0 + head + tw + p.get("twist", 0.0) - cam_yaw + 180.0) % 360.0 - 180.0
             if abs(off) > lim and abs(off) > abs(base):           # only limit what the gaze adds, never the authored pose
-                head -= math.copysign(abs(off) - max(lim, abs(base)), off)
+                cut = abs(off) - max(lim, abs(base))
+                ct = min(abs(tw), cut * abs(tw) / max(1e-6, abs(tw) + abs(head)))
+                tw -= math.copysign(ct, tw) if tw else 0.0
+                head -= math.copysign(cut - ct, off)
         d["hy"] += (head - p.get("hy", 0.0)) * w            # the head turns to the target (authored hy fades out)
         d["hpitch"] += max(-14.0, min(7.0, 0.4 * pit)) * w   # the head tips a little, the eyes go the rest (face stays visible)
-        if not walking and not holds_r and not holds_l:
-            d["twist"] += max(-12.0, min(12.0, 0.18 * rel)) * w
-        ex = max(-1.0, min(1.0, (rel - head) / 18.0))      # the eyes cover the rest
-        ey = max(-1.0, min(1.0, -0.6 * pit / 14.0))
+        d["twist"] += tw * w
+        er = eye_rel[0] if eye_rel is not None else rel
+        ep = eye_rel[1] if eye_rel is not None else pit
+        ex = max(-1.0, min(1.0, (er - head - tw) / 18.0))  # the eyes cover the rest
+        ey = max(-1.0, min(1.0, -0.6 * ep / 14.0))
         lx0, ly0 = lx0 * (1 - w) + ex * w, ly0 * (1 - w) + ey * w
     # micro saccades: hold-and-jump, small (keeps a held stare alive)
     k = math.floor(t * (1.6 + 0.8 * _h(2, s)) + _h(3, s))
@@ -312,13 +330,15 @@ def apply(f, p, t, ctx, others):
 
     for kk, v in d.items():
         if v:
-            p[kk] = p.get(kk, 0.0) + v
+            if kk in ("rsplay", "lsplay") and kk not in p:          # no splay yet: start from the figure's own
+                p[kk] = f.splay * (1.0 - 0.7 * min(1.0, max(0.0, p.get("ra" if kk[0] == "r" else "la", 0.0)) / 80.0))
+            p[kk] = p.get(kk, 22.0 if kk.endswith("bend") else 0.0) + v
     if "pelvis_x" in d and d["pelvis_x"] and p.get("planted_knees") and "ankle_r" in p:
         p["pelvis_y"] = min(p.get("pelvis_y", 0.145), TA._pelvis_height(p["ankle_r"], p["ankle_l"], p["pelvis_x"],
                                                                          p.get("pelvis_z", 0.015), target=p.get("pelvis_y", 0.145)))
 
     # irregular blink (replaces the periodic engine blink: face_acting switches it off, mouth/brows stay identical)
-    bl = blink(t, s, c["blink"], tuple(rblinks))
+    bl = blink(t, s, c["blink"], tuple(rblinks) + tuple((ctx.get("_extra_blinks") or {}).get(name, ())))
     p["blink"] = max(float(p.get("blink", 0.0) or 0.0), bl)
     if p.get("face_acting") is None and p.get("face"):
         F = mfig.face_params(p["face"], p.get("face2"), float(p.get("fw", 0.0) or 0.0))
@@ -427,3 +447,30 @@ def sync_report(shot, fps=FPS, skip=()):
             cs = [float(np.corrcoef(dA[:, j], dB[:, j])[0, 1]) for j in range(3) if dA[:, j].std() > 1e-6 and dB[:, j].std() > 1e-6]
             out[(names[a], names[b])] = round(max(cs), 2) if cs else 0.0
     return out
+
+
+def gaze_keys(keys, turn=0.35, reflex=0.16):
+    """Smooth gaze changes for `look`: keys = [(t, target)] or [(t, target, dur)] (target: figure name, point or None).
+    Returns fn(t) for life2 look: the eyes arrive first (60 % of the turn time), the head eases in (smootherstep) with a
+    small overshoot on fast (reflex) turns. A turn shorter than `reflex` s counts as a reflex. Replaces hard switches
+    (which made the head jump ~150 deg in one frame - QC 18.12.)."""
+    ks = [(k[0], k[1], k[2] if len(k) > 2 else turn) for k in keys]
+
+    def fn(t):
+        cur = ks[0][1]
+        for i in range(1, len(ks)):
+            t0, tgt, dur = ks[i]
+            if t < t0:
+                break
+            u = (t - t0) / max(1e-3, dur)
+            if u >= 1.0:
+                cur = tgt
+                continue
+            ue = min(1.0, u / 0.6)
+            we = ue * ue * (3 - 2 * ue)
+            wh = u * u * u * (u * (u * 6 - 15) + 10)
+            if dur <= reflex + 1e-6:
+                wh += 0.06 * math.sin(math.pi * min(1.0, u * 1.25)) * (u > 0.5)
+            return {"a": cur, "b": tgt, "w": wh, "we": we}
+        return cur
+    return fn

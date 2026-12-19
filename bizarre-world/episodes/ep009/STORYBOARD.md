@@ -1,6 +1,6 @@
 # EP009 „Everyone Has a Price“ – sekundengenaues Storyboard V3 (Hook H3N, Signature M, System 1 + 2)
 
-Stand 18.12.2026 spät: Hook H3N (6,9 s) ersetzt H3M (8,9 s), „worth nothing“ wandert in Z0. Ab R01 verschieben sich alle Zeiten um −0,4 s (noch nicht nachgezogen, `t9.py` taktet nach der Aufnahme neu). V2: `writers/STORYBOARD_V2.md`.
+Ab 19.12.: maßgeblich ist der Shotplan `writers/7_shotplan.md` (34 Setups, Timeline aus `writers/8_schnitt_EP009.md`, 49,6 s). Stand 18.12.2026 spät: Hook H3N (6,9 s) ersetzt H3M (8,9 s), „worth nothing“ wandert in Z0. Ab R01 verschieben sich alle Zeiten um −0,4 s (noch nicht nachgezogen, `t9.py` taktet nach der Aufnahme neu). V2: `writers/STORYBOARD_V2.md`.
 Stand davor 18.12.2026 abends. Nutzer-Entscheid: **H3 als Grundlage**, kombiniert mit der Schwarz-Weiß-Manga-Inszenierung von BIZARRE
 (jetzt Signature-Variante **M**). Die Folge beginnt mitten im Höhepunkt (Geld-Laubbläser) und springt dann kurz zurück.
 Die Saft-Schwester (H5) und die Bus-Wende (H1) bleiben als Shots der Welt-Erklärung erhalten. V1: `writers/STORYBOARD_V1.md`.
@@ -21,7 +21,7 @@ taktet `t9.py` alle Shots auf die Wortzeiten neu. **Gesamt ≈ 53,5 s, 24 Shots.
 | B02 | 26,5–27,7 | Er zählt Geld, Großaufnahme Grinsen (meme „money“). | V06b „His hobby? Buying people.“ | Geldscheine rascheln |
 | B03 | 27,7–28,6 | Montage 1: Lehrerin – Geld → SOLD → sie fächelt ihm mit einem Ordner Luft zu. | V07 „He bought my teacher,“ | ui_open + Stempel-Thud |
 | B04 | 28,6–29,3 | Montage 2: Polizist – SOLD → hält ihm salutierend die Tür. | „the cops,“ | Stempel |
-| B06 | 30,2–31,2 | Rathaus-Treppe: Bürgermeister nimmt den Geldkoffer, SOLD. | „Then the mayor.“| Stempel, Musik tense |
+| B05 | 29,3–30,2 | Montage 3: Papa (mit Rasenmäher) – SOLD → mäht dem Milliardär den Rasen. | „and Dad.“ | Stempel, Mäher |
 | B06 | 30,2–31,2 | Rathaus-Treppe: Bürgermeister nimmt den Geldkoffer, SOLD. | V08a „Then he bought the mayor.“ | Stempel, Musik tense |
 | P01 | 31,2–33,6 | Park Totale: Bagger rollt auf den Spielplatz zu, Schild „PARKING – PRIVATE“. Tikos Schaukel im Vordergrund. | V08b „Our park was going to be his parking lot.“ | Bagger-Motor, Piepen |
 | P02 | 33,6–35,8 | Der Milliardär entdeckt Tiko auf der Schaukel, zeigt auf das $0-Schild, lacht. | V09 „Then he saw my tag. "Zero? A freebie!"“ | Lacher (kein Stimmklon, nur SFX) |

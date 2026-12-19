@@ -55,3 +55,5 @@ bash skills/watch/scripts/build-skill.sh   # → dist/watch.skill
 Not part of the watch skill. A vertical-shorts series made with an own numpy renderer. Start with `bizarre-world/HANDOFF.md`
 (state, rules, next step), then `bizarre-world/playbook/REGELN.md`, `SERIES.md`, `ENGINE_CHANGELOG.md`, `RENDER_BENCHMARKS.md`
 and the episode plan (`episodes/epNNN/EPNNN_PLAN.md`). No commit, push or PR without the user's explicit OK.
+The series is run as a small studio of subagents (`.claude/agents/bw-*.md`, nine roles): read `bizarre-world/playbook/STUDIO.md`
+for roles, phases, models and how to call them.

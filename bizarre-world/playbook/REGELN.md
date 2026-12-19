@@ -73,8 +73,11 @@ Priorität: **Grundidee, Hook und Storytelling vor Technik.** Technische Qualit�
       - Schultern und Torso, asymmetrische Handbewegungen
       - unregelmäßiges Blinzeln
       - Blick mit führenden Augen und Reaktionen mit eigener Reaktionszeit (startle, notice, flinch, laugh, slump, lift)
-- [ ] L2 **Freeze-Regel:** `life2.freeze_report(shot)`: Keine Figur ist länger als 5 Frames numerisch still (Schwelle 0,03° pro Frame).
-      Ausnahme ist nur der gewollte Stillstand mit `still` (Zeitstopp-Effekte).
+- [ ] L2 **Keine toten Posen, aber keine erzwungene Bewegung (geändert 18.12. abends):** Natürlichkeit geht vor.
+      Gehaltene Posen sind erlaubt, wenn Atem, Lider und Augen weiterlaufen (`acting.hold_report` zeigt sie nur an).
+      Die alte 5-Frame-Regel (`life2.freeze_report`) ist nur noch ein Hinweis, kein Prüfkriterium. Mit Acting ist die
+      künstliche Mindestbewegung (`floor`) aus.
+      Ausnahme ist der gewollte Stillstand mit `still` (Zeitstopp-Effekte).
       Blickziele drehen das Gesicht höchstens 55° von der Kamera weg (Cheat zur Kamera, `life2.CHEAT`), die Augen übernehmen den Rest.
       `calm`-Fenster dämpfen die Bewegung, frieren aber nicht ein.
 - [ ] L3 **Keine Gleichschaltung:** `life2.sync_report` im Leerlauf (ohne gemeinsame Reaktion) < 0,5 je Figurenpaar.
@@ -102,6 +105,24 @@ Priorität: **Grundidee, Hook und Storytelling vor Technik.** Technische Qualit�
       - Gesichter liegen nie in der Untertitelzone.
       - Preisschilder und UI haben über alle Einstellungen eine konstante Bildschirmgröße.
       - Für mehr Tiefe sorgen Vordergrund-Elemente und Figuren im Hintergrund.
+- [ ] L8 **Character Acting (System 3, `engine/acting.py`) für jede Figur, um die es in der Szene geht:**
+      `acting = dict(intensity=…, tiko=dict(moves=[…], faces=[…], talk=[…], listen_to=[…]))` an der Shot-Klasse,
+      `acting.install(SHOTS)` nach `life2.install`.
+      - Jede Bewegung hat eine Absicht. Bausteine mit Anticipation, Aktion, Overshoot und Settle: weight, startle, exhale,
+        slump, nod, interest, laugh, belly_laugh, take, hop_back, double_take, talk_open, proud, wave, shake, shrug.
+      - Körperteile versetzt (Overlapping): Hüfte, dann Torso, Schulter, Kopf, Ellbogen, Hand. Bei Aufmerksamkeit führt
+        der Kopf. Die Arme schleifen schnellen Torso-Bewegungen nach (Follow-through).
+      - Jede Figur hat ein Profil: Standbein, asymmetrische Arme, Kopfneigung, Tempo, Größe der Gesten, Reaktionszeit.
+      - Gesichter wechseln nie hart: erst Brauen, dann Augen, dann Mund (0,3–0,8 s), Teilausdrücke mit Gewicht
+        (z. B. `("sad", 0.2)`). Bei großen Wechseln blinzelt die Figur.
+      - Zuhörer reagieren aktiv (`listen_to`: unregelmäßiges Nicken, Brauen). Reaktionen mehrerer Figuren zeitversetzt.
+      - Intensität passt zur Situation: leise Emotion 0,6–0,9, normal 1, Comedy 1,4–1,8. Armwinkel skalieren nicht mit
+        (Gelenkgrenzen), Körper und Timing schon.
+- [ ] L9 **Arme nie im Körper:** `acting.arm_clearance` läuft automatisch. Hängende Arme bis 28° Abspreizung
+      (Test: 20° wirkt eingedrückt, 35° zu breit), gehobene bis 42°. `acting.clearance_report(shot)` vor jedem Entwurf:
+      kein Wert unter −0,10. Hände dürfen nie durch Kopf oder Mütze gehen (im Bild prüfen).
+- [ ] L10 **A/B-Prüfung neuer Animation:** Animationsvergleiche immer mit identischer Kamera, Licht und Set. Kamera
+      wird getrennt getestet (gleiche Animation, nur andere Kamera). Bewertet wird nur das sichtbare Ergebnis.
 
 ## A. Idee (vor dem Schreiben)
 - [ ] A1 Regel besteht alle 7 Punkte des Regel-Tests (`ideen/IDEEN.md`).

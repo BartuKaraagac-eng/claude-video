@@ -230,3 +230,19 @@
   - Preisschilder: konstante Größe auf dem Bildschirm.
   - Neue Platzhalter-VO „H3N“.
   - LQ-Vorschau erstellt. Nur Einzelbilder und Bildstreifen angesehen, kein volles Abspielen mit Ton geprüft.
+
+## 18.12.2026 nachts – Character Acting (System 3) und Studio-Struktur
+- **Anlass:** Der Nutzer bewertete LAB_alt_vs_neu als „Verbesserung, aber nicht professionell“. Es fehlte Schauspiel, und die Arme waren zu nah am Körper.
+- **Neu `engine/acting.py`:** Profile, Bewegungsbausteine, Overlap, Gesichtsübergänge, Zuhörer, Gewicht, Intensität und Arm-Abstand.
+- **Arme:** steckten gemessen 0,5–0,9 Einheiten im Torso. Jetzt etwa −0,07 (an der Schulter ist eine Überlappung erlaubt). Bildtest: 28° für hängende Arme.
+- **life2 V2:** Vorzeichen von `body_lean` korrigiert, Abspreizung startet am Figurenwert, keine erzwungene Mindestbewegung mit Acting.
+- **Labor:**
+  - L1–L5 als `_act` (alte Kamera) und `_actcam` (neue Kamera).
+  - `compare2.sh` erzeugt `LAB_AB_animation.mp4` (nur Animation verschieden) und `LAB_AB_kamera.mp4` (nur Kamera verschieden).
+- **Regeln:** L2 entschärft, L8–L10 neu.
+- **Studio:**
+  - Neun Rollen als Subagents (`.claude/agents/`).
+  - Neu: bw-research, bw-director, bw-animation, bw-engine, bw-audio, bw-editing.
+  - Erweitert: bw-qc (jetzt opus, PASS/REJECT), bw-ideen, bw-hook, bw-story, bw-erzaehltext, bw-pruefer.
+  - Ablauf in `playbook/STUDIO.md`, Wissen in `playbook/animation|kamera|audio|schnitt|qc|research`, dazu `LESSONS_LEARNED.md`.
+  - Neue Agenten sind erst in einer neuen Sitzung aufrufbar und dort noch nicht getestet.

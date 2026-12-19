@@ -222,6 +222,57 @@ class CineCam:
         return self.collide(pos, tgt), np.asarray(tgt, float), fov
 
 
+# ---------------------------------------------------------------- composition (18.12.2026 r3)
+def _basis(azim, elev):
+    a, e = math.radians(azim), math.radians(elev)
+    fwd = -np.array([math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e)])
+    right = np.array([math.cos(a), 0.0, -math.sin(a)])
+    up = np.cross(right, fwd)
+    return right, up / np.linalg.norm(up), fwd
+
+
+def compose(items, fov=40.0, azim=0.0, elev=8.0, fill=0.82, gaze=0.0, top=0.10, anchor=0.42, face_max=0.62,
+            feet=True, aspect=9 / 16):
+    """Frame the whole ACTION, not one figure. items: list of (point, kind) with kind
+        "face"  - must stay readable: above `face_max` of the frame height (the subtitle zone is below),
+        "body"  - head top / hands of a relevant figure (inside the frame),
+        "feet"  - only kept in frame when feet=True (cut them for emotion / dialogue: no wasted street),
+        "prop"  - a relevant object (inside the frame).
+    The frame is the smallest one holding every item at `fill` (vertical) / 0.9*fill (horizontal); the content centre sits
+    at `anchor` of the frame height from the top, never with less than `top` headroom, faces never below `face_max`;
+    lead room: `gaze` (-1..1) * 12 % of the frame width; NEGATIVE gaze = free space on camera-right (subject looks right). In 9:16 a wide row of figures forces a
+    wide frame full of floor - stage them in depth instead (a guide for the director, not a law).
+    Returns (target, dist) for Seg(subject=target, dist=dist)."""
+    right, up, fwd = _basis(azim, elev)
+    P = [(np.asarray(p, float), k) for p, k in items if feet or k != "feet"]
+    xs = np.array([p @ right for p, _ in P])
+    ys = np.array([p @ up for p, _ in P])
+    zs = np.array([p @ fwd for p, _ in P])
+    faces = [p @ up for p, k in P if k == "face"]
+    y1, y0 = ys.max(), ys.min()
+    Hf = max((y1 - y0) / fill, (xs.max() - xs.min()) / (0.9 * fill * aspect), 1e-3)
+    if faces:
+        Hf = max(Hf, (y1 - min(faces)) / max(0.1, face_max - top))
+    ftop = (y1 + y0) / 2 + anchor * Hf                      # frame top with the content centre at `anchor`
+    ftop = max(ftop, y1 + top * Hf)                         # headroom
+    if faces:
+        ftop = min(ftop, min(faces) + face_max * Hf)        # faces out of the subtitle zone
+    ftop = max(ftop, y1 + 0.02 * Hf)
+    cy = ftop - Hf / 2
+    cx = (xs.max() + xs.min()) / 2 - gaze * 0.12 * Hf * aspect
+    tgt = right * cx + up * cy + fwd * zs.mean()
+    return tgt, Hf / (2.0 * math.tan(math.radians(fov) / 2.0))
+
+
+def figure_items(x, z, y0, height=10.0, reach=3.2, face=True):
+    """The usual items of a standing figure at (x, y0, z): head top, face, both hands' reach, feet."""
+    it = [((x, y0 + height, z), "body"), ((x - reach, y0 + height * 0.45, z), "body"),
+          ((x + reach, y0 + height * 0.45, z), "body"), ((x, y0, z), "feet")]
+    if face:
+        it.append(((x, y0 + height * 0.74, z), "face"))       # mouth ~7.4 of 10.0 (measured)
+    return it
+
+
 # ---------------------------------------------------------------- QC
 def qc(cam, t0, t1, fps=FPS, cuts=()):
     """Per segment: max orbit rate (bearing of the camera around its aim point), max pan rate (view direction), max lens

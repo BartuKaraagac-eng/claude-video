@@ -130,3 +130,23 @@ Siehe `PROGRESS.md`. Die wichtigsten Stände:
     - Der Orbit wird um das Motiv gemessen, ein Zielschwenk zählt als Pan.
     - Eine Richtungsumkehr zählt nur, wenn sie innerhalb von 0,5 s erfolgt.
     - Während einer Blende gilt das Band des vorigen Segments.
+
+## 18.12.2026 abends – System 3: Character Acting (`engine/acting.py`) und life2 V2
+- **Neu `acting.py`:**
+  - Figurenprofile (Körpersprache).
+  - Bewegungsbausteine mit Anticipation, Overshoot und Settle, abgespielt über eine monotone Hermite-Kurve (Slow-in/Slow-out).
+  - Overlapping und Follow-through.
+  - Gesichtsübergänge pro Merkmal (Brauen, Augen, Mund) mit Teilausdrücken.
+  - Zuhörer-Generator.
+  - Gewichtsverlagerung als Ereignis.
+  - Intensitätsstufen.
+  - Arm-Abstandsprüfung (`arm_clearance`).
+  - QC: `clearance_report` und `hold_report`.
+- **Fund:** Die Arme steckten in allen bisherigen Folgen 0,5–0,9 Einheiten im Oberkörper.
+  - In der alten Engine lag die Abspreizung um 0–7°.
+  - life2 V1 setzte sie zusätzlich auf etwa 0 zurück, wenn kein Wert vorhanden war.
+- **life2 V2:**
+  - Vorzeichen der Oberkörperneigung korrigiert (`body_lean` > 0 ist **hinten**). Vorher sackte „slump“ nach hinten weg, und der Milliardär lehnte nach vorn statt die Brust herauszustrecken.
+  - Die Abspreizung startet am Figurenwert.
+  - Neue Regler `drift` und `floor`. Mit Acting gibt es keine erzwungene Mindestbewegung mehr.
+  - **Wirkung auf H3N:** Die bisherige Vorschau ist mit V1 gerendert. Ein neuer Render sieht anders aus: Bill lehnt jetzt zurück.

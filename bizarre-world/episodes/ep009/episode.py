@@ -24,10 +24,7 @@ TITLE = "Everyone Has a Price"
 
 
 def vo_plan(at):
-    return [
-        ("V01", [("In", at("S01", 0.3))]),
-        ("V02", [("Grandma", at("S02", 0.2))]),
-    ]
+    return []          # filled after the real Adam recording (vo-import); the LQ preview uses fullprev9.py
 
 
 AMB_KIND = {}
@@ -36,6 +33,4 @@ MUSIC = "score"
 MUSIC_MOOD = {"S01": "light"}
 MUSIC_CUES = []
 VO_INTENT = {}
-SFX = [
-    ("S02", 0.4, "ting"),
-]
+SFX = []
