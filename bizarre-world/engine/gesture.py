@@ -8,11 +8,14 @@ DT=1/240
 PROFILES={'tiko':(1.,1.),'grandma':(.8,1.15),'default':(1.,1.)}
 def FWD(d): return -d
 def _ease(u,kind):
-    u=np.clip(u,0,1); return 1-(1-u)**3 if kind=='snap' else u*u*(3-2*u)
+    u=np.clip(u,0,1)
+    if isinstance(kind,(int,float)):   # V12 persona ease: smootherstep on skewed time (kind<1 quick start / long settle, >1 calm wind-up)
+        s=u**kind; return s*s*s*(s*(s*6-15)+10)
+    return 1-(1-u)**3 if kind=='snap' else u*u*(3-2*u)
 class Gesture:
     def __init__(self,keys,t_end,rest=None,profile='default'):
         self.rest=dict(REST,**(rest or {})); self.keys=sorted(keys,key=lambda k:k[0]); self.ts=np.arange(-.5,t_end+.5+DT,DT); self.curves={}
-        speed,damping=PROFILES[profile]
+        speed,damping=profile if isinstance(profile,tuple) else PROFILES[profile]
         for ch,grp in CHANNELS.items():
             delay,f,zeta=GROUPS[grp]; segments=[]
             def value(t):

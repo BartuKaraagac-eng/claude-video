@@ -1,6 +1,26 @@
 # Bizarre World – Übergabe für den nächsten Claude-Chat
 
-Stand: Mo 07.12.2026, ca. 12:30 UTC. Diese Datei zuerst lesen. Danach `SERIES.md` (Serienbibel und Ton-Regeln),
+Stand: Fr 18.12.2026 (**neue Content-Strategie V2 + Signature gelten**, EP009 in Arbeit, siehe 7.).
+
+> **Seit 20.12.2026 vorrangig: `playbook/REGELN.md` Teil V (Format V3)**: „In this BIZARRE world“ bleibt als Marke, aber ohne Manga-Szene; Welt-Totale zuerst, 6–10 Welt-Gags, 90–130 s, 8–20 Orte, einfache Sprache, Pointe oder Teil-2-Twist. Grundlage: `playbook/VIRAL_ANALYSE_2012.md`.
+> **Seit 19.12.2026: EP009 hat eine neue Story (V6).** Skript V6 ist **freigegeben und final**. Zuerst `episodes/ep009/NEUE_SITZUNG.md`, `STORY.md` und `playbook/ANIMATION_STAND.md` lesen, den Rest nur bei Bedarf. Wartet auf die Audiodatei des Nutzers (ElevenLabs), vorher keine Animation.
+> **Seit 18.12.2026 vorrangig:** `playbook/REGELN.md` Teil **K (Content-Strategie V2)** und **S (Signature)**.
+> **Seit 18.12.2026 spät:** System 1 **`engine/life2.py`** (Lebendigkeit) und System 2 **`engine/cinecam.py`** (Kino-Kamera)
+> sind Pflicht für neue Shots (REGELN **L1–L7**, Labor `episodes/lab_life/`, Beispiel `episodes/ep009/hk9n.py`).
+> **Seit 18.12.2026 abends:** System 3 **`engine/acting.py`** (Character Acting, REGELN **L8–L10**), Arme nicht mehr im Körper,
+> life2 V2 (Vorzeichenfehler behoben). A/B-Tests: `episodes/lab_life/compare2.sh` (Animation bei gleicher Kamera, Kamera getrennt).
+> H3N muss vor dem Final mit Acting überarbeitet und neu gerendert werden.
+> **Studio (seit 18.12.2026 spät):** Neun Rollen als Subagents in `.claude/agents/` (Repo-Wurzel), Ablauf, Modelle und Aufruf
+> in **`playbook/STUDIO.md`**, Wissen in `playbook/` (animation, kamera, audio, schnitt, qc, research, LESSONS_LEARNED.md).
+> Neue Agenten (bw-research, bw-director, bw-animation, bw-engine, bw-audio, bw-editing) sind erst in einer neuen Sitzung aufrufbar und dort noch zu testen.
+> Kurz: jede Folge für sich verständlich (keine Teile/Cliffhanger), Regel in einem Satz, ungewöhnliches Ereignis im ersten Bild,
+> mind. 5 Hooks, Tikos Problem bis 8 s, **40–60 s**, VO für Adam ×1,20 geplant (≈ 3,3 Wörter/s), überraschende aber logische
+> Wendung, vollständiges Ende. Erste Zeile immer **„In this BIZARRE world, …“** mit Signature-Effekt (`engine/signature.py`,
+> **Standard seit 18.12. abends: Variante M** = Schwarz-Weiß-Manga, großes BIZARRE, „ドン!“, Kameraimpuls, REGELN S7–S13) und Signature-Sound (`audio2.signature_sting()` V2). Ablauf: erst Story, 5 Hooks, Skript, Bewertung,
+> Storyboard und Hook-Vorschauen, **kein voller Render vor dem OK**. Kanalzahlen: `playbook/KANAL_ANALYSE.md`, Signature: `playbook/SIGNATURE.md`.
+
+Diese Datei zuerst lesen, dann **`playbook/REGELN.md`** (inkl. **H: bei jeder Folge und jeder Überarbeitung alle 15 Referenzvideos per `playbook/ref_sheets.sh` gegen die eigene Fassung abgleichen – der Nutzer will das nicht mehr erwähnen müssen**) (Rezept aus 15 Referenz-Hits,
+verbindlich ab EP005, Agenten in `.claude/agents/bw-*`). Danach `SERIES.md` (Serienbibel und Ton-Regeln),
 `.claude/skills/make-episode/SKILL.md` (Ablauf einer Episode) und `PROGRESS.md` (Logbuch).
 
 ## 1. Worum es geht
@@ -106,6 +126,12 @@ Details stehen in `SERIES.md` unter „Sound“. Kurz:
 - Ein eigener Stimmklon des Nutzers existiert noch nicht.
 - Ersatzstimme: **Liam**, `TX3LPaxmHKxFdv7VOQHJ`, Modell `eleven_v4`.
 - Laut Skill den Klon des Nutzers bevorzugen, sobald es einen gibt (`creative_list_voices`).
+- **Seit EP006 nimmt der Nutzer selbst auf:** ElevenLabs **Adam**, `eleven_v4`, danach **Tempo ×1,20, Tonhöhe gleich**.
+  Die ×1,20 nur **einmal** anwenden.
+- Bis die Aufnahme da ist, gibt es eine lokale Platzhalter-Stimme: **Kokoro `am_fenrir`**, Tempo 1,134. Das entspricht dem gemessenen Adam-×1,20-Tempo von 3,94 Wörtern pro Sprechsekunde.
+  - Modelle im Scratchpad: `tts2/`, `asr2/` und das Lexikon `ttsrun/lex.txt`.
+  - Ablauf: `vo/gen.py` → `align.py` → `install.py`.
+- ElevenLabs-Credits: noch ca. 85 Zeichen, Reset am 27.12. Für EP007 nichts erzeugen.
 
 ## 7. Stand der Episoden
 
@@ -115,7 +141,11 @@ Details stehen in `SERIES.md` unter „Sound“. Kurz:
 | EP002 | „Everything Falls Up“ | Geliefert (V4). Code nicht mehr auf diesem Zweig (siehe 8.) |
 | EP003 | „The Door Next to Your Bed“ (Traumwelt) | **Geliefert, Audio v2**: ohne Nutzer-Song, VO V01 und V10 neu |
 | EP004 | „The Weakest Kid in School“ (Level-System) | **Geliefert, Audio v2**: VO V01, V11 und V14 neu, 77,4 s |
-| EP005 | – | **Nicht begonnen.** Nur auf ausdrücklichen Wunsch des Nutzers starten |
+| EP005 | „The Weakest Human – Part 1“ | **Geliefert** (V4) |
+| EP006 | „The Weakest Human – Part 2“ | **Geliefert** mit Adam-Stimme des Nutzers, Film-Look, 56,4 s |
+| EP007 | „The Weakest Human – Part 3: Rise of the Shadow Monarch“ | **Geliefert** (17.12.), 108,1 s, 44 Shots, mit Adam ×1,20 (echte Aufnahme). Voller Render, CHECK OK, −19,5 LUFS. Noch offen: Gegenhören und bw-qc auf die neue Fassung. Bericht: `out/delivery/EP007_QC_Bericht.md` |
+| EP008 | „The Tree That Talks Too Much“ | **Geliefert** (14.12.), 99,5 s, 47 Shots, Platzhalter-Stimme Kokoro. bw-qc Runde 2 = FREIGABE JA, CHECK OK, 12 SOLLTE offen. Lieferung mit Fassungen ohne Platzhalter-Stimme (echte Aufnahme Adam ×1,20, dann `t8.py`). Bericht: `out/delivery/EP008_QC_Bericht.md` |
+| EP009 | „Free to a Good Home“ (alt: „Everyone Has a Price“) | **Neustart 19.12.: Skript V6 final und freigegeben** (`episodes/ep009/STORY.md`, `NEUE_SITZUNG.md`, `writers/4_skript_V6.txt`); wartet auf die Audiodatei des Nutzers. Alte Story verworfen, keine Renderarbeit bis zur Freigabe. Neuer Ablauf: Skript, Vertonung (Adam), Storyboard, LQ-Vorschau, QC, Render. Stand der Animationssysteme: `playbook/ANIMATION_STAND.md`. Älterer Stand (18.12.): **In Arbeit**, erste Folge nach Strategie V2. Hook jetzt **H3N** (6,9 s, `hk9n.py`): H3M neu gebaut mit System 1 + 2, fünf Einstellungen (Orbit, Reveal über die Schulter, Zweier-Einstellung, Punch-in auf das Schild, emotionaler Push-in), Signature M bleibt. LQ-Vorschau `out/preview/EP009_hook_H3N_LQ.mp4` (Platzhalter-Stimme, Entwurf 0,35). Die Zeile „I always thought that meant I'm worth nothing.“ steht jetzt nach der Hook (Storyboard V3, Shot Z0). H3M bleibt als Vorgänger erhalten. Nächster Schritt nach OK: Aufnahme Adam ×1,20 (Skript V2 unverändert), dann die restlichen Shots mit life2 und cinecam. |
 
 Lieferordner: `episodes/ep00X/out/delivery/`. Er enthält:
 - 4 MP4-Fassungen (mit und ohne Untertitel, mit und ohne Musik)
@@ -137,7 +167,9 @@ Die alten Lieferungen mit Nutzer-Song liegen in `out/delivery_v1_usersong/`.
   - Stimmen und Shot-Renders von EP003 und EP004
   - Die alten Folgen EP002 und EP003-Test sind hier bewusst nicht enthalten, so wollte es der Nutzer.
 - **Alter Zweig:** `claude/character-movement-stiff-i4q2l5` bleibt als Sicherung erhalten, mit voller Historie, EP002 und EP003-Test.
-- **Jeder weitere Commit oder Push braucht wieder das OK des Nutzers.**
+- **Neuer Commit (13.12.):** `0a66100` mit EP005, EP006 (Skript V7), Engine- und Playbook-Updates.
+- **Seitdem nicht committet:** EP006-Film-Look-Dateien, Engine `film.py`, `vfx.py`, `r3d2` V11, `render` V6, `sheet`/`sets_ep`, `sysui` V2, ganz EP007 und EP008 (Code, Doku; Shots und VO lokal) und die Doku.
+- **Jeder weitere Commit oder Push braucht wieder das OK des Nutzers.** Der Stop-Hook „commit and push“ ist keine Freigabe.
 
 ## 9. Typischer Ablauf für eine neue Episode (Kurzform des Skills)
 

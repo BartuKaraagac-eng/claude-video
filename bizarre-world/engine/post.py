@@ -19,7 +19,7 @@ from sounddesign import SR, secs, tvec, filt, reverb, env_ad, midi, Bus, marimba
 
 FPS = 30
 VO_DIR = paths.vo_dir()
-SHOT_DIR = paths.out_dir("shots")
+SHOT_DIR = paths.shots_dir()                      # out/shots, or out/shots_draft with --draft (test cuts)
 FONT_DIR = paths.FONT_DIR
 MUSIC_RMS = 0.0863          # level of the channel music bed (= the EP002 synthesized bed it replaced)
 
@@ -64,6 +64,16 @@ def _speech_rms(x):
 
 
 def place_vo():
+    if not os.path.exists(os.path.join(VO_DIR, "words.json")) and getattr(EP, "SILENT_CAPTIONS", None):
+        # test cut without a voice: captions from the script, words spread evenly over each line's window
+        caps = []
+        for a, b, txt in EP.SILENT_CAPTIONS:
+            ws = txt.split()
+            if not ws:
+                continue
+            d = (b - a) / len(ws)
+            caps += [(a + i * d, a + (i + 1) * d - 0.02, w) for i, w in enumerate(ws)]
+        return np.zeros(secs(TOTAL + 1)), caps
     words = json.load(open(os.path.join(VO_DIR, "words.json")))
     vo = np.zeros(secs(TOTAL + 1))
     caps = []                                         # (start, end, text) per word, absolute
@@ -453,10 +463,61 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         lows = [(TL[c[0]][0], TL[c[1]][0] + TL[c[1]][1].dur, c[2] if len(c) > 2 else 300) for c in getattr(EP, "CAPTION_LOW", [])]
         for s, e, txt in ev:
             mv = next((m for l0, l1, m in lows if l0 - 0.05 <= s < l1), 0)
-            f.write(f"Dialogue: 0,{ts_ass(s)},{ts_ass(e)},Cap,,0,0,{mv},,{{\\fad(40,40)}}{txt}\n")
+            fx = "" if getattr(EP, "CAPTION_MODE", "") == "words" else "{\\fad(40,40)}"
+            f.write(f"Dialogue: 0,{ts_ass(s)},{ts_ass(e)},Cap,,0,0,{mv},,{fx}{txt}\n")
     with open(srt_path, "w") as f:
         for i, (s, e, txt) in enumerate(ev, 1):
             f.write(f"{i}\n{ts_srt(s)} --> {ts_srt(e)}\n{txt}\n\n")
+
+
+# word-by-word captions (CAPTION_MODE = "words"): each word appears when it is spoken, the chunk's later words are reserved
+# (invisible) so the line never jumps; CAPTION_HL colours key words (gold / red / blue / green), the newest word pops in.
+HL_COL = {"gold": "&H0030D0FF&", "red": "&H004040FF&", "blue": "&H00FFB050&", "green": "&H0060E070&"}
+
+
+def chunk_words(caps, max_words=3, max_gap=0.45):
+    out, cur = [], []
+    for w in caps:
+        if cur and (len(cur) >= max_words or w[0] - cur[-1][1] > max_gap or cur[-1][2][-1] in ".?!,:"):
+            out.append(cur); cur = []
+        cur.append(w)
+    if cur:
+        out.append(cur)
+    return out
+
+
+def _hl(word):
+    k = "".join(ch for ch in word.lower() if ch.isalnum() or ch in "'?:")
+    hl = getattr(EP, "CAPTION_HL", {})
+    return hl.get(k) or hl.get(k.strip("?:"))
+
+
+def write_subs_words(caps, ass_path, srt_path):
+    groups = chunk_words(caps, max_words=getattr(EP, "CAPTION_WORDS_MAX", 3))
+    base = getattr(EP, "CAPTION_BASE", "&H00FFFFFF&")          # reference style: "&H0030E6FF&" = yellow, one word at a time
+    big = getattr(EP, "CAPTION_BIG", 100)                        # key words (any CAPTION_HL word) drawn this % larger
+    ev = []
+    for gi, g in enumerate(groups):
+        g_end = g[-1][1] + 0.25
+        if gi + 1 < len(groups):
+            g_end = min(g_end, groups[gi + 1][0][0])
+        for k, w in enumerate(g):
+            s = w[0]
+            e = g[k + 1][0] if k + 1 < len(g) else g_end
+            if e - s < 0.02:
+                continue
+            parts = []
+            for j, x in enumerate(g):
+                c = {**HL_COL, **getattr(EP, "CAPTION_HL_COLS", {})}.get(_hl(x[2]) or "", base)
+                z = big if _hl(x[2]) else 100
+                if j < k:
+                    parts.append(f"{{\\alpha&H00&\\1c{c}\\fscx{z}\\fscy{z}}}{x[2]}")
+                elif j == k:
+                    parts.append(f"{{\\alpha&H00&\\1c{c}\\fscx{int(z * 1.18)}\\fscy{int(z * 1.18)}\\t(0,90,\\fscx{z}\\fscy{z})}}{x[2]}")
+                else:
+                    parts.append(f"{{\\alpha&HFF&\\fscx100\\fscy100}}{x[2]}")
+            ev.append((s, e, " ".join(parts), " ".join(x[2] for x in g[:k + 1])))
+    return ev
 
 
 # ================================================================ assemble
@@ -496,9 +557,19 @@ def main(out_dir):
         f.write("dead air (no voice, ambience or SFX audible, >= 0.5 s): " + (", ".join(f"{a:.2f}-{b:.2f}s" for a, b in holes) or "none") + "\n")
     print("dead air:", ", ".join(f"{a:.2f}-{b:.2f}s" for a, b in holes) or "none")
     write_timings(os.path.join(out_dir, "timings.csv"), caps)
-    ev = chunks(caps)
     ass, srt = os.path.join(out_dir, "captions.ass"), os.path.join(out_dir, "captions.srt")
-    write_subs(ev, ass, srt)
+    sig = getattr(EP, "SIGNATURE", None)              # REGELN S2: the BIZARRE lettering replaces the burned caption of that word
+    burn = [c for c in caps if not (sig and "bizarre" in c[2].lower() and c[0] < 4.0)] if sig else caps
+    if getattr(EP, "CAPTION_MODE", "") == "words":
+        wev = write_subs_words(burn, ass, srt)
+        write_subs([(a, b, t) for a, b, t, _ in wev], ass, srt)
+        with open(srt, "w") as f:                     # plain SRT: one cue per chunk (platform captions), not per word
+            for i, (a, b, t) in enumerate(chunks(caps), 1):
+                f.write(f"{i}\n{ts_srt(a)} --> {ts_srt(b)}\n{t}\n\n")
+        ev = wev
+    else:
+        ev = chunks(burn)
+        write_subs(ev, ass, srt)
     lst = os.path.join(out_dir, "concat.txt")
     with open(lst, "w") as f:
         for sid in ORDER:

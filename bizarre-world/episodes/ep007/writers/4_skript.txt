@@ -1,0 +1,95 @@
+# EP007 Teil 3 "The Weakest Human - Rise of the Shadow Monarch" - VO Tiko. V1 (Erzaehltext-Agent), Trilogie-Finale, kein Cliffhanger.
+# Erzaehlt wie einem Freund, rueckblickend. Stimme: Adam (Produzent) bei 1,20x, ca. 3,9 Woerter pro Sprechsekunde. Eine Zeile = ein VO-Stueck = etwa ein Shot.
+# Spaeteres Wissen markiert: "Turns out" (V03), "He said" (V17). System-Texte stehen im Bild, die VO greift sie nur auf.
+# Bewusste Pausen nur: vor V30 (FINAL QUEST COMPLETED) und nach V40 (Schluss). Sonst Satz an Satz (0,1-0,2 s).
+# === HOOK ===
+# V01 [confident, matter-of-fact]
+In this town, level zero means you disappear.
+# V02 [casual, a bit dark]
+Last night, the mayor tried to set me to zero.
+# V03 [dry, amused]
+Turns out his computer said no. Not even he knew why.
+# V04 [surprised, quick]
+That same second, my quest window popped up, purple this time.
+# === RATHAUS ===
+# V05 [playful]
+Usually it orders push-ups, but this one had an arrow.
+# V06 [curious, tense]
+I followed it to a secret staircase behind the mayor's statue.
+# === KONTROLLRAUM ===
+# V07 [amazed, low]
+Down there, screens tracked everyone in town, beside huge glowing tanks.
+# V08 [tense]
+One file showed a baker, thirty down to zero.
+# V09 [creeped out]
+Then his photo turned into a shadow.
+# V10 [shocked]
+So the shadows I'd met weren't monsters.
+# V11 [quiet, sincere]
+They were people from my town nobody even remembered.
+# === PROPHEZEIUNG ===
+# V12 [curious]
+An old stone showed shadows bowing to a tiny level one.
+# V13 [dry]
+That was me until last month.
+# V14 [slow, serious]
+Under it: "The weakest will rule the forgotten."
+# V15 [surprised]
+My quests had the same symbol, so they were never the mayor's.
+# === ANGEBOT ===
+# V16 [tense, quick]
+He was on the stairs right behind me.
+# V17 [low, uneasy]
+He said it was a fairy tale, until the day I leveled up.
+# V18 [tense, low]
+He nodded at the stolen levels.
+# V19 [cold, tempting]
+"Take them. You'd never be the weakest again."
+# V20 [honest, quiet]
+For a second, I wanted to.
+# V21 [bitter, then soft]
+But I kept seeing Axel laughing, and that shadow with my cap.
+# === ENTSCHEIDUNG ===
+# V22 [calm, determined]
+I said no and touched the old console.
+# V23 [building]
+My quest switched to freeing the forgotten.
+# V24 [big]
+Crack, every tank split open.
+# === PORTAL ===
+# V25 [fast]
+The screens died, and the streetlights turned purple.
+# V26 [awed]
+Then a giant portal ripped open over town hall.
+# V27 [amazed]
+My sister, my dog, even Axel looked up.
+# V28 [tense, excited]
+And out came hundreds of shadows.
+# V29 [warm, surprised]
+That's when I spotted my little cap guy.
+# === TRANSFORMATION ===
+# PAUSE ca. 0,8 s (bewusst): Stille vor FINAL QUEST COMPLETED, nur SFX und Fenster.
+# V30 [quiet, then rising]
+Quest completed, and my badge started climbing.
+# V31 [rising, excited]
+Seventy, eighty, ninety, ninety-nine, one hundred.
+# V32 [clear, matter-of-fact]
+And I didn't steal a single one.
+# V33 [awed]
+I'd unlocked a hidden class: Shadow Monarch.
+# V34 [amazed, a little overwhelmed]
+Every shadow in town bowed to me.
+# V35 [satisfied, dry]
+For once, somebody outranked the mayor, and he couldn't touch me.
+# === FINALE ===
+# V36 [warm, steady]
+I raised my hand, and the shadows became people again.
+# V37 [happy]
+The baker got his thirty back and hugged his kids.
+# V38 [sincere, calm]
+People think I'm Shadow Monarch because I hit a hundred.
+# V39 [sincere]
+Pretty sure it's because I gave the stolen levels back.
+# V40 [quiet, warm]
+Nobody gets being forgotten like a level one.
+# PAUSE ca. 1,2 s (bewusst): Schlussbild halten, SYSTEM OFFLINE, Tiko Lv.100.

@@ -588,6 +588,43 @@ def env_scene(name, builder):
     return _ENV_CACHE[name]
 
 
+# Draft mode (BW_DRAFT=0.5 etc., set by `bw.py <ep> render ... --draft 0.5`): the 3D image is rendered at a fraction of
+# 1080x1920 and scaled up before the overlays, so UI, badges and captions stay sharp and every later step works unchanged.
+import paths as _paths                            # noqa: E402
+DRAFT = _paths.draft()
+
+
+def _draft_render(sc, cam, L, sky, **kw):
+    import r3d2
+    if not 0 < DRAFT < 1:
+        return render(sc, cam, L, sky, **kw)
+    W0, H0 = r3d2.W, r3d2.H
+    r3d2.W, r3d2.H = int(W0 * DRAFT) // 2 * 2, int(H0 * DRAFT) // 2 * 2
+    w, h = r3d2.W, r3d2.H
+
+    def sky_lo(c, fr):                                # sky functions paint full size (and full-size fov): scale down
+        r3d2.W, r3d2.H = W0, H0
+        lo, c.fpx = c.fpx, fpx
+        try:
+            s = sky(c, fr)
+        finally:
+            r3d2.W, r3d2.H = w, h
+            c.fpx = lo
+        return cv2.resize(s, (w, h), interpolation=cv2.INTER_AREA) if s.shape[:2] != (h, w) else s
+
+    fpx = cam.fpx
+    cam.fpx = fpx * h / H0                            # same field of view at the lower resolution
+    try:
+        img = render(sc, cam, L, sky_lo if sky is not None else None, **kw)
+    finally:
+        r3d2.W, r3d2.H = W0, H0
+        cam.fpx = fpx
+    return cv2.resize(img, (W0, H0), interpolation=cv2.INTER_LINEAR)
+
+
+ACTIVE = None                                      # the shot whose frame is being built
+
+
 class Shot:
     """Subclass and implement: dur, set_name, build_set(sc), actors(t) -> [(Fig, pose)], camera(t).
     Optional: props(sc, t), freeze_amt(t), colored, clap_events (list of shot-local clap times + actor name),
@@ -644,6 +681,8 @@ class Shot:
         return sc, info
 
     def frame(self, t):
+        global ACTIVE
+        ACTIVE = self                              # 20.12.: lets camera subjects (e.g. a tracked face) query this shot
         sc, info = self.scene(t)
         cam = self.camera(t)
         fr = self.freeze_amt(t)
@@ -651,15 +690,15 @@ class Shot:
         img = None
         if self.clap_t is not None and 0 <= t - self.clap_t < self.wave_dur and not self.frozen_from_start:
             # time-stop wave: frozen look spreads out in a ring from the clapper's hands
-            a = render(sc, cam, self.light, self.sky, freeze=0.0, **kw)
-            b = render(sc, cam, self.light, self.sky, freeze=1.0, **kw)
+            a = _draft_render(sc, cam, self.light, self.sky, freeze=0.0, **kw)
+            b = _draft_render(sc, cam, self.light, self.sky, freeze=1.0, **kw)
             c = self.clap_center(cam, info)
             d = t - self.clap_t
             img = radial_mix(a, b, c, 30 + 2100 * ease(d / self.wave_dur) ** 0.75, feather=60)
             img = negative_flash(img, d)
             img = shock_ring(img, c, d, 0.5)
         else:
-            img = render(sc, cam, self.light, self.sky, freeze=fr, **kw)
+            img = _draft_render(sc, cam, self.light, self.sky, freeze=fr, **kw)
             if self.clap_t is not None and self.wave_dur <= t - self.clap_t < 0.5:
                 img = shock_ring(img, self.clap_center(cam, info), t - self.clap_t, 0.5)
         if self.unfreeze_t is not None and 0 <= t - self.unfreeze_t < 0.4:

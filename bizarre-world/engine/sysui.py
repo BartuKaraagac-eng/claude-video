@@ -107,8 +107,13 @@ def window(img, title, lines, centre, k, style="blue", width=820, size=44):
         for ln in lines:
             txt, kind = (ln, "") if isinstance(ln, str) else ln
             col = S["accent"] if kind == "accent" else (tuple(int(v * 0.7) for v in S["text"]) if kind == "dim" else S["text"])
-            tw = d.textlength(txt, font=fb)
-            d.text((cx - tw / 2, yy), txt, font=fb, fill=col + (ta,))
+            fl, tw = fb, d.textlength(txt, font=fb)
+            fs = size
+            while tw > width - 2 * pad and fs > 10:          # V2 (EP007 D02): a long line shrinks to fit the frame
+                fs = int(fs * 0.94)
+                fl = font(fs)
+                tw = d.textlength(txt, font=fl)
+            d.text((cx - tw / 2, yy + (size - fs) * 0.5), txt, font=fl, fill=col + (ta,))
             yy += size + gap
 
     arr = np.asarray(layer).astype(np.float32) / 255
@@ -129,12 +134,12 @@ def window(img, title, lines, centre, k, style="blue", width=820, size=44):
 
 
 @_bgr
-def badge(img, cam, head_world, level, gold=False, lift=1.6, size=48, alpha=1.0):
+def badge(img, cam, head_world, level, gold=False, lift=1.6, size=48, alpha=1.0, style=None):
     """Level badge above a head. head_world: top of the head (world); lift: world units above it."""
     (x, y), z = cam.world_to_screen(np.asarray(head_world, float) + np.array([0.0, lift, 0.0]))
     if z <= 0.2 or alpha <= 0:
         return img
-    S = STYLES["gold" if gold else "blue"]
+    S = STYLES[style or ("gold" if gold else "blue")]
     H, W = img.shape[:2]
     f = font(size)
     txt = f"Lv.{level}"
