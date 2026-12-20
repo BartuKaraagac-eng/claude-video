@@ -865,3 +865,223 @@ def P_aviator(sc, Hm, Tm, t, owner="gear"):
         w = math.sin(t * 13 - k * 1.1) * (0.15 + 0.12 * k)
         sc.add("box", (0.7, 0.18, 1.1, 0.08), Tm @ Mt(0.6 + w, 1.5 - 0.12 * k, -1.2 - 1.0 * k) @ My(10 * w) @ Mz(25 * w),
                (250, 250, 248), 0.4, owner=owner, mat=MAT_MATTE)
+
+
+# ================================================================ attachment points (20.12.2026)
+# Accessories sit on MEASURED surfaces of the figure as it is posed in this frame (hair, caps and hairdos included),
+# never on fixed offsets from the head centre - that is what made backpacks cut through hair and hats float on caps.
+def _owner_local(sc, owner, M):
+    """All vertices of `owner`'s prims in the local frame of matrix M (4x4)."""
+    P = [pr[3].reshape(-1, 3) for pr in sc.prims if pr[8] == owner]
+    if not P:
+        return np.zeros((0, 3))
+    P = np.vstack(P)
+    return (np.c_[P, np.ones(len(P))] @ np.linalg.inv(M).T)[:, :3]
+
+
+def top_mount(sc, owner, Hm, ring=0.95):
+    """Matrix for a hat whose base ring (radius `ring`) rests on the head/cap: the ring sits at the highest
+    point of the figure inside the ring's footprint, so it neither floats nor sinks."""
+    L = _owner_local(sc, owner, Hm)
+    rr = np.hypot(L[:, 0], L[:, 2])
+    band = L[(rr > 0.55 * ring) & (rr < ring) & (L[:, 1] > 0)]
+    y = band[:, 1].max() if len(band) else 1.9
+    return Hm @ Mt(0, y, 0)
+
+
+def back_mount(sc, owner, Tm, depth, y0, y1, half_w=1.5, gap=0.12):
+    """Matrix at the centre of a back-carried prop of full `depth`: its front face touches the furthest-back
+    point of torso, hair or hood between local heights y0..y1 (torso frame), plus `gap`."""
+    L = _owner_local(sc, owner, Tm)
+    sel = L[(L[:, 1] > y0) & (L[:, 1] < y1) & (np.abs(L[:, 0]) < half_w)]
+    zb = sel[:, 2].min() if len(sel) else -0.95
+    return Tm @ Mt(0, 0.5 * (y0 + y1), zb - gap - 0.5 * depth)
+
+
+# ================================================================ walk routing around furniture (20.12.2026)
+def _seg_hits_rect(a, b, r, eps=1e-6):
+    """True if segment a-b passes through the open rectangle r = (x0, z0, x1, z1)."""
+    x0, z0, x1, z1 = r[0] + eps, r[1] + eps, r[2] - eps, r[3] - eps
+    (ax, az), (bx, bz) = a, b
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-(bx - ax), ax - x0), (bx - ax, x1 - ax), (-(bz - az), az - z0), (bz - az, z1 - az)):
+        if abs(p) < 1e-12:
+            if q < 0:
+                return False
+            continue
+        u = q / p
+        if p < 0:
+            t0 = max(t0, u)
+        else:
+            t1 = min(t1, u)
+        if t0 > t1:
+            return False
+    return t1 - t0 > 1e-6
+
+
+def route(a, b, rects, margin=1.6):
+    """Waypoints a..b that walk AROUND axis-aligned obstacles (x0, z0, x1, z1) inflated by the figure radius
+    `margin` (feet, hands and carried props stay clear). Shortest detour via the rectangle's corners."""
+    import itertools
+    pts = [tuple(a), tuple(b)]
+    for r in rects:
+        R = (r[0] - margin, r[1] - margin, r[2] + margin, r[3] + margin)
+        C = [(R[0], R[1]), (R[2], R[1]), (R[2], R[3]), (R[0], R[3])]
+        out = [pts[0]]
+        for p, q in zip(pts, pts[1:]):
+            if not _seg_hits_rect(p, q, R):
+                out.append(q)
+                continue
+            best = None
+            for n in (1, 2):
+                for cs in itertools.permutations(C, n):
+                    path = [p, *cs, q]
+                    if any(_seg_hits_rect(u, v, R) for u, v in zip(path, path[1:])):
+                        continue
+                    L = sum(math.dist(u, v) for u, v in zip(path, path[1:]))
+                    if best is None or L < best[0]:
+                        best = (L, list(cs))
+            out += (best[1] if best else []) + [q]
+        pts = out
+    return pts
+
+
+# ---------------------------------------------------------------- handovers: both hands meet, the prop never jumps
+_ARM = {"r": ("ra", "rsplay", "rbend"), "l": ("la", "lsplay", "lbend")}
+_LIM = ((-40.0, 175.0), (-35.0, 85.0), (0.0, 140.0))
+
+
+def arm_val(fig, p, k):
+    """An arm value as mfig.build reads it (splay default depends on the shoulder pitch, bend default 22)."""
+    if k in p:
+        return float(p[k])
+    if k.endswith("splay"):
+        a = p.get("ra" if k[0] == "r" else "la", 0.0)
+        return float(fig.splay * (1.0 - 0.7 * min(1.0, max(0.0, a) / 80.0)))
+    return 22.0 if k.endswith("bend") else 0.0
+
+
+def reach_pose(fig, p, side, target, iters=16):
+    """Numeric arm IK: (shoulder pitch, splay, elbow bend) so the hand reaches `target` (world). Returns the new values."""
+    ks = _ARM[side]
+    x = np.array([arm_val(fig, p, ks[0]), arm_val(fig, p, ks[1]), arm_val(fig, p, ks[2])], float)
+    tgt = np.asarray(target, float)
+
+    def hand(v):
+        q = dict(p); q.update(zip(ks, v))
+        return hand_pos(fig, q, side)
+    for _ in range(iters):
+        h = hand(x); e = tgt - h
+        if np.linalg.norm(e) < 0.05:
+            break
+        J = np.zeros((3, 3))
+        for i in range(3):
+            d = np.zeros(3); d[i] = 2.0
+            J[:, i] = (hand(x + d) - h) / 2.0
+        dx = np.linalg.lstsq(J.T @ J + 1e-4 * np.eye(3), J.T @ e, rcond=None)[0]
+        x = np.array([min(max(v, lo), hi) for v, (lo, hi) in zip(x + np.clip(dx, -25, 25), _LIM)])
+    return dict(zip(ks, x))
+
+
+def apply_handovers(shot, t, actors):
+    """shot.handovers() -> [(t_switch, (giver, side), (receiver, side))]. Around t_switch both arms reach to one meeting
+    point (midway between the two hands at t_switch), so the prop switches hands where they touch."""
+    hos = shot.handovers()
+    if not hos:
+        return actors
+    cache = shot.__dict__.setdefault("_ho_meet", {})
+    figs = {f.name: (f, p) for f, p in actors}
+    for ts, (g, gs), (r, rs) in hos:
+        w = smooth01((t - (ts - 0.5)) / 0.38) * (1.0 - smooth01((t - (ts + 0.12)) / 0.6))
+        if w <= 1e-3 or g not in figs or r not in figs:
+            continue
+        if ts not in cache:
+            A = {f.name: (f, p) for f, p in shot._ho_raw(ts)}
+            SH = {}
+            for who, side in ((g, gs), (r, rs)):            # the meeting point: between the two shoulders, below the lower one
+                f, p = A[who]
+                o = mfig.build(r3d2.Scene(), f, dict(p, hold_r=None, hold_l=None))
+                SH[who] = (o["Tm"] @ np.array([-1.5 if side == "r" else 1.5, 1.05, 0, 1.0]))[:3]
+            m = (SH[g] + SH[r]) / 2
+            m[1] = min(SH[g][1], SH[r][1]) - 0.9
+            steps = {}
+            for who, side in ((g, gs), (r, rs)):            # too far for an arm: that figure steps in (horizontal)
+                f, p = A[who]
+                sh = SH[who]
+                v = np.array([m[0] - sh[0], 0.0, m[2] - sh[2]])
+                L = float(np.linalg.norm(v)); reach = 2.2 * getattr(f, "scale", 1.0)
+                steps[who] = v / L * max(0.0, L - reach) if L > 1e-6 else np.zeros(3)
+            (fg_, pg_), (fr_, pr_) = A[g], A[r]                # never step INTO each other: roots keep >= 3.2 apart
+            d0 = np.array([pr_["x"] - pg_["x"], 0.0, pr_["z"] - pg_["z"]])
+            d1 = d0 + steps[r] - steps[g]
+            dmin = getattr(shot, "handover_gap", 3.2) * 0.5 * (getattr(fg_, "scale", 1.0) + getattr(fr_, "scale", 1.0))
+            n0, n1 = float(np.linalg.norm(d0)), float(np.linalg.norm(d1))
+            if n1 < dmin and n0 > n1:
+                k = max(0.0, (n0 - dmin) / (n0 - n1))
+                steps = {kk: vv * k for kk, vv in steps.items()}
+            cache[ts] = (m, steps)
+        m, steps = cache[ts]
+        wr = smooth01((t - (ts - 0.5)) / 0.38)
+        for who, side in ((g, gs), (r, rs)):
+            f, p = figs[who]
+            st = steps[who] * w
+            p["x"], p["z"] = p["x"] + st[0], p["z"] + st[2]
+            want = math.degrees(math.atan2(m[0] - p["x"], m[2] - p["z"]))       # turn to the meeting point
+            p["yaw"] = p["yaw"] + ((want - p["yaw"] + 180.0) % 360.0 - 180.0) * w * 0.85
+            if np.linalg.norm(steps[who]) > 0.2:             # a small step while moving in / back
+                lift = 0.35 * math.sin(math.pi * (wr if t < ts else 1.0 - w))
+                p["rlift"] = p.get("rlift", 0.0) + max(0.0, lift)
+            key = (ts, who)                                  # solved ONCE at the switch: per-frame solves flipped solutions
+            if key not in cache:
+                A2 = {f_.name: (f_, p_) for f_, p_ in shot._ho_raw(ts)}
+                f2, p2 = A2[who]
+                p2 = dict(p2); p2["x"], p2["z"] = p2["x"] + steps[who][0], p2["z"] + steps[who][2]
+                p2["yaw"] = p2["yaw"] + ((math.degrees(math.atan2(m[0] - p2["x"], m[2] - p2["z"])) - p2["yaw"] + 180.0) % 360.0 - 180.0) * 0.85
+                cache[key] = reach_pose(f2, p2, side, m, iters=24)
+            sol = cache[key]
+            base = {k: arm_val(f, p, k) for k in sol}       # missing keys = mfig's own defaults (no first-frame snap)
+            for k, v in sol.items():
+                p[k] = base[k] + (v - base[k]) * w
+        if abs(t - ts) < 0.16:                              # what the arms can't close, the prop slides over (6 frames)
+            (fg, pg), (fr, pr) = figs[g], figs[r]
+            hg, hr = hand_pos(fg, pg, gs), hand_pos(fr, pr, rs)
+            u = smooth01((t - (ts - 0.12)) / 0.24)
+            tgt = hg + (hr - hg) * u
+            for pp, side, hh in ((pg, gs, hg), (pr, rs, hr)):
+                cb = pp.get("hold_" + side)
+                if cb is not None:
+                    d = tgt - hh
+                    pp["hold_" + side] = (lambda cb_, d_: (lambda sc, Hd, owner: cb_(sc, Mt(*d_) @ Hd, owner)))(cb, d)
+    return actors
+
+
+def smooth01(u):
+    u = min(max(u, 0.0), 1.0)
+    return u * u * (3 - 2 * u)
+
+
+def _dshot_scene2(self, t):
+    env = core.env_scene(self.set_name, self.build_set)
+    sc = r3d2.Scene()
+    sc.static_count = len(env.prims)
+    sc.prims, sc.decals, sc.texq = list(env.prims), list(env.decals), list(env.texq)
+    acts = list(self.actors(t))
+    for _f, _p in acts:                                  # 20.12.: soles were EXACTLY on the floor plane (coplanar = flicker)
+        if not _p.get("sit") and "y" in _p:
+            _p["y"] = _p["y"] + 0.015
+    if getattr(self, "handovers", None):
+        acts = apply_handovers(self, t, acts)
+    info = {}
+    for fig, p in acts:
+        info[fig.name] = (mfig.build(sc, fig, p), p)
+    self.info = info
+    self.props(sc, t)
+    return sc, info
+
+
+def _ho_raw(self, t):
+    return list(self.actors(t))
+
+
+DShot.scene = _dshot_scene2
+DShot._ho_raw = _ho_raw

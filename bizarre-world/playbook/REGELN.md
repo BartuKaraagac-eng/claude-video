@@ -3,9 +3,48 @@
 Kurzfassung aus `referenzen/ANALYSE.md` (15 Referenzen gegenüber EP003/EP004). Jede Regel ist prüfbar.
 Mit **[auto]** markierte Regeln prüft `python3 playbook/check_script.py`.
 
-> **Vorrang seit 18.12.2026:** Abschnitt K (Content-Strategie V2) und Abschnitt S (Signature) gehen allen älteren Regeln vor.
-> Wo A–J etwas anderes sagen (Laufzeit 110–140 s, „ohne bizarre“, „In this town“), gilt K/S. Anlass und Zahlen:
-> `playbook/KANAL_ANALYSE.md` (EP007: nur 33,6 % angesehen, 50 % Wiedergabe bei 108 s; Part 1 hatte 60,7 %).
+> **Vorrang seit 20.12.2026:** Abschnitt **V (Format V3)** geht allen anderen Regeln vor, auch K und S.
+> Danach gelten K und S, soweit V nichts anderes sagt, dann A–J. Anlass: Analyse von 16 viralen Nischenvideos
+> (`playbook/VIRAL_ANALYSE_2012.md`). Ältere Begründung für K/S: `playbook/KANAL_ANALYSE.md`.
+
+## V. Format V3 (verbindlich ab 20.12.2026, Vorrang vor allen anderen Abschnitten)
+Grund: Unsere Grafik ist besser als die der viralen Referenzen. Es fehlen Weltbild, Welt-Gags, Orte, einfache Sprache und Pointe.
+
+**Marke**
+- [ ] V1 **Erster Satz bleibt „In this BIZARRE world, …“**, direkt gefolgt von der Regel, insgesamt höchstens 14 Wörter.
+      BIZARRE ist unser Markenzeichen und hebt uns von den „In this town“-Creatorn ab.
+- [ ] V2 **BIZARRE ohne Manga-Szene:** keine Schwarz-Weiß-Phase, keine Rasterpunkte, kein Panel, kein „ドン!“, kein Schnitt.
+      Stattdessen: Stimme betont BIZARRE deutlich, das Wort steht groß als Untertitel-Wort über der Welt-Totale, dazu der gleiche
+      Signature-Sound (`audio2.signature_sting()`) als Wiedererkennung. Dauer ≤ 0,8 s, das Bild der Welt bleibt durchgehend sichtbar.
+
+**Aufbau**
+- [ ] V3 **Die Regel ist ein Bild, keine Mechanik.** Körperlich und sofort sichtbar (Stadt auf einer Riesenschildkröte, Lügen macht zu
+      Stein, Boden berühren kostet 10 $). Keine Bedingungen, Ausnahmen oder Fristen im ersten Satz. Test: Ein 8-Jähriger versteht
+      sie nach einem Satz und einem Bild.
+- [ ] V4 **Frame 0 = Totale der ganzen Welt**, auf der die Regel zu sehen ist (ersetzt K3 und S12). Größe und Spektakel zuerst,
+      Figuren danach.
+- [ ] V5 **1–35 s: 6–10 Welt-Gags**, die logisch aus der Regel folgen, je Gag eine neue Einstellung (2–4 s), möglichst mit Zahl
+      oder UI-Grafik (Kontostand, Schild, Anzeige). Das ist der Haupt-Retention-Motor.
+- [ ] V6 **Ca. 25–40 s: „My name is Tiko“** und sein persönlicher Nachteil in dieser Welt (ersetzt K5 „Problem bis 8 s“).
+- [ ] V7 **Danach:** Auslöser („Yesterday…“, „One night…“), Eskalation über 3–5 neue Orte, großes körperliches Spektakel als Höhepunkt,
+      eine einfache, echte Gefühlsmotivation (Familie, Freund, Haustier).
+- [ ] V8 **Ende:** Pointe mit Rückgriff auf einen frühen Gag **oder** offener Twist für Teil 2 (ersetzt K1/K11 für Teil-2-Folgen).
+      Auch ein Teil 1 muss für sich verständlich sein und einen befriedigenden Abschnitt haben.
+- [ ] V9 **Länge 90–130 s** (ersetzt K12). VO-Planung weiter nach K8: 3,3 Wörter/s, also 90 s ≈ 300, 130 s ≈ 430 Wörter.
+- [ ] V10 **8–20 Orte/Sets pro Folge.** Viele einfache Sets sind wichtiger als wenige aufwendige; Licht und Render-Look dürfen
+      dafür einfacher werden (K13 nur noch „nicht schlechter als die Referenzen“).
+
+**Sprache und Zuschauer**
+- [ ] V11 **Grundschul-Englisch:** kurze Aussagesätze, viele konkrete Zahlen („300 years“, „4 billion balls“).
+      **Keine Wortspiele als Träger der Handlung** (EP009-Fehler: „a hundred percent off“, „free to a good home“).
+- [ ] V12 **Wiederkehrende Nebenfiguren** als Gag-Lieferanten: dummer Bürgermeister, Oma, ein Tier.
+- [ ] V13 **Zuschauer einbinden:** eine konkrete Kommentar-Frage oder ein Kommentar-Anlass im Video (z. B. Texttafel
+      „WHAT WOULD YOU DO?“ am Ende). Kein „Follow for more“.
+- [ ] V14 **Trends nutzen, wenn sie passen:** Catchphrase-Gags, die sich steigernd wiederholen (Favela-Muster), Tanz-Prüfungen,
+      aktuelle Meme-Sounds nur mit Lizenz oder als eigenes Nachbauen des Musters, nie fremdes Material.
+
+**Was aus K und S nicht mehr gilt:** K3, K5, K11 (bei Teil-2-Folgen), K12; S5, S7–S10, S12 (Manga-Signature).
+Weiter gültig: K2, K4, K6–K10, K13–K16, S1, S4, S11, S13 (ohne „Manga-Moment“).
 
 ## K. Content-Strategie V2 (verbindlich ab 18.12.2026, Vorrang vor A–J)
 Priorität: **Grundidee, Hook und Storytelling vor Technik.** Technische Qualität allein reicht nicht.

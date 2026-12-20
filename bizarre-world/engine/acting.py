@@ -351,6 +351,9 @@ def _m_pose(a, seq=(), drift=0.12, **_):
     for _, P, _ in items:
         names |= set(P)
     keys = [(0.0, {k: 0.0 for k in names})]
+    if items and items[0][0] <= 1e-6:            # 20.12.: a key at t=0 means "the shot STARTS in this pose": hold it from
+        first = {k: items[0][1].get(k, 0.0) for k in names}   # before 0, so the overlap delays never sample rest -> no snap
+        keys = [(-2.0, first)]
     for dt, P, hold in items:
         full = {k: P.get(k, 0.0) for k in names}
         keys.append((dt, full))

@@ -622,6 +622,9 @@ def _draft_render(sc, cam, L, sky, **kw):
     return cv2.resize(img, (W0, H0), interpolation=cv2.INTER_LINEAR)
 
 
+ACTIVE = None                                      # the shot whose frame is being built
+
+
 class Shot:
     """Subclass and implement: dur, set_name, build_set(sc), actors(t) -> [(Fig, pose)], camera(t).
     Optional: props(sc, t), freeze_amt(t), colored, clap_events (list of shot-local clap times + actor name),
@@ -678,6 +681,8 @@ class Shot:
         return sc, info
 
     def frame(self, t):
+        global ACTIVE
+        ACTIVE = self                              # 20.12.: lets camera subjects (e.g. a tracked face) query this shot
         sc, info = self.scene(t)
         cam = self.camera(t)
         fr = self.freeze_amt(t)

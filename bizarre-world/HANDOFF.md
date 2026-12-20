@@ -2,6 +2,7 @@
 
 Stand: Fr 18.12.2026 (**neue Content-Strategie V2 + Signature gelten**, EP009 in Arbeit, siehe 7.).
 
+> **Seit 20.12.2026 vorrangig: `playbook/REGELN.md` Teil V (Format V3)**: „In this BIZARRE world“ bleibt als Marke, aber ohne Manga-Szene; Welt-Totale zuerst, 6–10 Welt-Gags, 90–130 s, 8–20 Orte, einfache Sprache, Pointe oder Teil-2-Twist. Grundlage: `playbook/VIRAL_ANALYSE_2012.md`.
 > **Seit 19.12.2026: EP009 hat eine neue Story (V6).** Skript V6 ist **freigegeben und final**. Zuerst `episodes/ep009/NEUE_SITZUNG.md`, `STORY.md` und `playbook/ANIMATION_STAND.md` lesen, den Rest nur bei Bedarf. Wartet auf die Audiodatei des Nutzers (ElevenLabs), vorher keine Animation.
 > **Seit 18.12.2026 vorrangig:** `playbook/REGELN.md` Teil **K (Content-Strategie V2)** und **S (Signature)**.
 > **Seit 18.12.2026 spät:** System 1 **`engine/life2.py`** (Lebendigkeit) und System 2 **`engine/cinecam.py`** (Kino-Kamera)

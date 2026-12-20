@@ -211,7 +211,7 @@ class Street9(E.Town5):
         raise NotImplementedError
 
 
-def walker_pose(fig_name, t, path, speed, face="neutral", t0=0.0):
+def walker_pose(fig_name, t, path, speed, face="neutral", t0=0.0, y=None):
     import tiko_anim as TA
-    w = core.Walker(path, t0=t0, speed=speed, y=WY)
+    w = core.Walker(path, t0=t0, speed=speed, y=WY if y is None else y)   # 20.12.: floor height of the set, not always street
     return TA.walk_pose(w, t, face=face)

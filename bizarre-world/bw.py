@@ -248,6 +248,16 @@ def main(argv):
     elif cmd == "post":
         import post
         post.main(rest[0] if rest else paths.out_dir("final"))
+    elif cmd == "continuity":                     # 20.12.: teleports, pop-in/out, intersections - every frame, no render
+        import continuity_qc
+        import shots as _S
+        ids = rest or list(getattr(_S, "ORDER", _S.SHOTS))
+        rows = []
+        for sid in ids:
+            S = _S.SHOTS[sid]
+            rows += continuity_qc.check_shot(S() if isinstance(S, type) else S, sid)
+        print(continuity_qc.report(rows))
+        sys.exit(0 if not any(r[6] == "HIGH" for r in rows) else 1)
     elif cmd == "motion-qc":
         import motion_qc
         sys.exit(0 if motion_qc.main(rest) else 1)
